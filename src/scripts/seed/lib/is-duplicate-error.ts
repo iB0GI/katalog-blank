@@ -20,8 +20,11 @@ function isPayloadError(error: unknown): error is PayloadErrorLike {
 }
 
 export function isDuplicateError(error: unknown, field: string): boolean {
-  return (
-    isPayloadError(error) &&
-    error.data.errors.some((err) => err.path === field && /already registered/i.test(err.message))
+  if (!isPayloadError(error)) return false
+
+  return error.data.errors.some(
+    (err) =>
+      err.path === field &&
+      (/already registered/i.test(err.message) || /must be unique/i.test(err.message)),
   )
 }
