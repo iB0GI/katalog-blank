@@ -1,5 +1,6 @@
 import { getPayload } from 'payload'
 import config from '@/payload.config'
+import { isDuplicateError } from '../lib/is-duplicate-error'
 
 export async function seedGroups() {
   const payload = await getPayload({ config })
@@ -10,18 +11,22 @@ export async function seedGroups() {
     { naziv: 'Udruge osoba s invaliditetom u KAŽUP' },
   ]
 
-  try {
-    for (const group of groups) {
-      const created = await payload.create({
+  for (const group of groups) {
+    try {
+      await payload.create({
         collection: 'grupacija',
         data: group,
       })
 
-      console.log('Created group:', created.naziv)
+      console.log('Created group:', group.naziv)
+    } catch (err) {
+      if (isDuplicateError(err, 'naziv')) {
+        console.log('Group already exists:', group.naziv)
+      } else {
+        console.error('Error seeding group:', group.naziv, JSON.stringify(err, null, 2))
+      }
     }
-
-    console.log('Groups seeded successfully')
-  } catch (error) {
-    console.error('Error seeding groups:', error)
   }
+
+  console.log('✅ All groups processed')
 }
