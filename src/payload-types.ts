@@ -69,6 +69,12 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    kategorija: Kategorija;
+    grupacija: Grupacija;
+    'status-osobe': StatusOsobe;
+    pruzatelji: Pruzatelji;
+    'prava-usluge': PravaUsluge;
+    tekst: Tekst;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +84,12 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    kategorija: KategorijaSelect<false> | KategorijaSelect<true>;
+    grupacija: GrupacijaSelect<false> | GrupacijaSelect<true>;
+    'status-osobe': StatusOsobeSelect<false> | StatusOsobeSelect<true>;
+    pruzatelji: PruzateljiSelect<false> | PruzateljiSelect<true>;
+    'prava-usluge': PravaUslugeSelect<false> | PravaUslugeSelect<true>;
+    tekst: TekstSelect<false> | TekstSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -160,6 +172,129 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kategorija".
+ */
+export interface Kategorija {
+  id: number;
+  naziv: string;
+  icon?: (number | null) | Media;
+  slug: string;
+  opis?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  grupacija: number | Grupacija;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grupacija".
+ */
+export interface Grupacija {
+  id: number;
+  naziv: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "status-osobe".
+ */
+export interface StatusOsobe {
+  id: number;
+  naziv: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pruzatelji".
+ */
+export interface Pruzatelji {
+  id: number;
+  institucija?: string | null;
+  adresa?: string | null;
+  mjesto?: string | null;
+  'postanski-broj'?: string | null;
+  'radno-vrijeme-tekst'?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  telefon?: string | null;
+  'telefon-2'?: string | null;
+  mail?: string | null;
+  link?: string | null;
+  predsjednik?: string | null;
+  tajnica?: string | null;
+  tekstovi?: (number | Tekst)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tekst".
+ */
+export interface Tekst {
+  id: number;
+  'prava-i-usluge': number | PravaUsluge;
+  naslov: string;
+  tekst?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  link?: string | null;
+  'status-osobe'?: (number | null) | StatusOsobe;
+  pruzatelji?: (number | Pruzatelji)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prava-usluge".
+ */
+export interface PravaUsluge {
+  id: number;
+  naziv: string;
+  kategorija: number | Kategorija;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -189,6 +324,30 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'kategorija';
+        value: number | Kategorija;
+      } | null)
+    | ({
+        relationTo: 'grupacija';
+        value: number | Grupacija;
+      } | null)
+    | ({
+        relationTo: 'status-osobe';
+        value: number | StatusOsobe;
+      } | null)
+    | ({
+        relationTo: 'pruzatelji';
+        value: number | Pruzatelji;
+      } | null)
+    | ({
+        relationTo: 'prava-usluge';
+        value: number | PravaUsluge;
+      } | null)
+    | ({
+        relationTo: 'tekst';
+        value: number | Tekst;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -271,6 +430,81 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kategorija_select".
+ */
+export interface KategorijaSelect<T extends boolean = true> {
+  naziv?: T;
+  icon?: T;
+  slug?: T;
+  opis?: T;
+  grupacija?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grupacija_select".
+ */
+export interface GrupacijaSelect<T extends boolean = true> {
+  naziv?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "status-osobe_select".
+ */
+export interface StatusOsobeSelect<T extends boolean = true> {
+  naziv?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pruzatelji_select".
+ */
+export interface PruzateljiSelect<T extends boolean = true> {
+  institucija?: T;
+  adresa?: T;
+  mjesto?: T;
+  'postanski-broj'?: T;
+  'radno-vrijeme-tekst'?: T;
+  telefon?: T;
+  'telefon-2'?: T;
+  mail?: T;
+  link?: T;
+  predsjednik?: T;
+  tajnica?: T;
+  tekstovi?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prava-usluge_select".
+ */
+export interface PravaUslugeSelect<T extends boolean = true> {
+  naziv?: T;
+  kategorija?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tekst_select".
+ */
+export interface TekstSelect<T extends boolean = true> {
+  'prava-i-usluge'?: T;
+  naslov?: T;
+  tekst?: T;
+  link?: T;
+  'status-osobe'?: T;
+  pruzatelji?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,11 +1,17 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
+import { Categories } from './collections/Categories/config'
+import { Groups } from './collections/Groups'
+import { PersonStatuses } from './collections/PersonStatuses'
+import { Providers } from './collections/Providers'
+import { Services } from './collections/Services'
+import { Texts } from './collections/Texts'
 import { Media } from './collections/Media'
 import { env } from '@/lib/env'
 
@@ -23,8 +29,10 @@ export default buildConfig({
       password: env.CMS_SEED_ADMIN_PASSWORD,
     },
   },
-  collections: [Users, Media],
-  editor: lexicalEditor(),
+  collections: [Users, Media, Categories, Groups, PersonStatuses, Providers, Services, Texts],
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature()],
+  }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
