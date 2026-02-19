@@ -15,7 +15,7 @@ export function CategoryItem({ category, groupColor }: CategoryItemProps) {
 
   return (
     <Button asChild variant="outline" className="py-4 max-w-[436px] h-fit rounded-[24px]">
-      <Link href={`/categories/${category.slug}`}>
+      <Link href={`/${category.slug}`}>
         {icon && (
           <div className={`p-2 ${groupColor} rounded-md`}>
             <Image
