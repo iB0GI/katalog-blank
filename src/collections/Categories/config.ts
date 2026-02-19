@@ -25,6 +25,11 @@ export const Categories: CollectionConfig = {
       required: true,
     },
     {
+      name: 'icon',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
       name: 'slug',
       type: 'text',
       required: true,
