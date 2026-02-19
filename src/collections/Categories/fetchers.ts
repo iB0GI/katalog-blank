@@ -7,6 +7,13 @@ export async function getCategories(): Promise<Kategorija[]> {
     const { docs: categories } = await payload.find({
       collection: 'kategorija',
       pagination: false,
+      select: {
+        id: true,
+        naziv: true,
+        slug: true,
+        icon: true,
+        grupacija: true,
+      },
     })
     return categories ?? []
   } catch (error) {
