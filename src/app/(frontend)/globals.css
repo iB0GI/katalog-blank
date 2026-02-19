@@ -21,6 +21,7 @@ body {
     Helvetica Neue,
     sans-serif;
   background-color: #f2f2f2;
+  color: #141b1f;
 }
 
 @theme inline {
@@ -31,7 +32,7 @@ body {
   --color-katalog-orange: #fcdbbf;
   --color-katalog-gray: #f2f2f2;
   --color-katalog-white: #ffffff;
-  --color-katalog-black: #000000;
+  --color-katalog-black: #141b1f;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -153,6 +154,9 @@ body {
 
 @utility h1 {
   @apply text-5xl font-bold leading-[1.16] tracking-[-0.02em];
+}
+@utility h2 {
+  @apply text-4xl font-bold leading-[1.16] tracking-[-0.02em];
 }
 
 @utility paragraph-20 {
