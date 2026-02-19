@@ -13,7 +13,7 @@ export function NavMenu() {
         </Button>
       </SheetTrigger>
       <SheetContent
-        className="w-full bg-white text-black ml-[calc((100vw-1440px)/2+30px)] mt-4"
+        className="w-full bg-katalog-white text-black ml-[calc((100vw-1440px)/2+30px)] mt-4"
         side="left"
       >
         <SheetHeader>
