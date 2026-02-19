@@ -1,9 +1,13 @@
 import React from 'react'
-import './styles.css'
+import './globals.css'
+import { Header } from '@/components/header'
+import { Inter } from 'next/font/google'
+
+const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
   description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  title: 'Katalog',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
@@ -12,7 +16,8 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <main>{children}</main>
+        <Header className={inter.className} />
+        <main className={inter.className}>{children}</main>
       </body>
     </html>
   )
