@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -24,6 +24,15 @@ body {
 }
 
 @theme inline {
+  --color-katalog-blue: #b7e2f0;
+  --color-katalog-blue-light: #edf8fb;
+  --color-katalog-blue-button: #2bc0ed;
+  --color-katalog-green: #ccf8d4;
+  --color-katalog-orange: #fcdbbf;
+  --color-katalog-gray: #f2f2f2;
+  --color-katalog-white: #ffffff;
+  --color-katalog-black: #000000;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -140,4 +149,19 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@utility h1 {
+  @apply text-5xl font-bold leading-[1.16] tracking-[-0.02em];
+}
+
+@utility paragraph-20 {
+  @apply text-xl font-medium leading-[1.33];
+}
+@utility paragraph-18 {
+  @apply text-lg leading-[1.33];
+}
+
+@utility paragraph-16 {
+  @apply text-base leading-[1.33];
 }
