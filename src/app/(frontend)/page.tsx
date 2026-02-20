@@ -2,21 +2,22 @@ import React from 'react'
 import './globals.css'
 import { Search } from 'lucide-react'
 import { getCategories } from '@/collections/Categories/fetchers'
+import { getGroups } from '@/collections/Groups/fetchers'
 import { CategoriesDiv } from '@/components/categories-div'
 import { FiltersSelect } from '@/components/filters-select'
 import { InputGroup, InputGroupInput, InputGroupAddon } from '@/components/ui/input-group'
 
 export default async function HomePage() {
+  const groups = await getGroups()
   const categories = await getCategories()
   const filteredCategoriesUdruge = categories.filter(
-    (category) => category.grupacijaNaziv === 'Udruge osoba s invaliditetom u KAŽUP',
-  )
-  const filteredCategoriesInZak = categories.filter(
-    (category) =>
-      category.grupacijaNaziv === 'Institucionalna i zakonska prava na temelju invaliditeta',
+    (category) => category.grupacijaNaziv === groups[0].naziv,
   )
   const filteredCategoriesPraUsg = categories.filter(
-    (category) => category.grupacijaNaziv === 'Prava i usluge u zajednici',
+    (category) => category.grupacijaNaziv === groups[1].naziv,
+  )
+  const filteredCategoriesInZak = categories.filter(
+    (category) => category.grupacijaNaziv === groups[2].naziv,
   )
 
   return (
@@ -55,17 +56,17 @@ export default async function HomePage() {
                 <FiltersSelect />
               </div>
               <CategoriesDiv
-                title="Institucionalna i zakonska prava na temelju invaliditeta"
+                title={groups[2].naziv}
                 categories={filteredCategoriesInZak}
                 groupColor="bg-katalog-blue"
               />
               <CategoriesDiv
-                title="Prava i usluge u zajednici"
+                title={groups[1].naziv}
                 categories={filteredCategoriesPraUsg}
                 groupColor="bg-katalog-green"
               />
               <CategoriesDiv
-                title="Udruge osoba s invaliditetom u Karlovačkoj županiji"
+                title={groups[0].naziv}
                 categories={filteredCategoriesUdruge}
                 groupColor="bg-katalog-orange"
               />
