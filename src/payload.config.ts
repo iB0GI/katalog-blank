@@ -7,7 +7,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Categories } from './collections/Categories/config'
-import { Groups } from './collections/Groups'
+import { Groups } from './collections/Groups/config'
 import { PersonStatuses } from './collections/PersonStatuses'
 import { Providers } from './collections/Providers'
 import { Services } from './collections/Services'
