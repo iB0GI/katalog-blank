@@ -10,6 +10,14 @@ import { InputGroup, InputGroupInput, InputGroupAddon } from '@/components/ui/in
 export default async function HomePage() {
   const groups = await getGroups()
   const categories = await getCategories()
+
+  if (!groups || groups.length < 3) {
+    throw new Error('Grupacije nisu dostupne')
+  }
+
+  if (!categories || categories.length === 0) {
+    throw new Error('Kategorije nisu dostupne')
+  }
   const filteredCategoriesUdruge = categories.filter(
     (category) => category.grupacijaNaziv === groups[0].naziv,
   )
