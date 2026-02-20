@@ -20,7 +20,7 @@ body {
     Droid Sans,
     Helvetica Neue,
     sans-serif;
-  background-color: #f2f2f2;
+  background-color: #ffffff;
   color: #141b1f;
 }
 
@@ -156,7 +156,7 @@ body {
   @apply text-5xl font-bold leading-[1.16] tracking-[-0.02em];
 }
 @utility h2 {
-  @apply text-4xl font-bold leading-[1.16] tracking-[-0.02em];
+  @apply text-[32px] font-bold leading-[1.16] tracking-[-0.02em];
 }
 
 @utility paragraph-20 {
