@@ -33,6 +33,8 @@ body {
   --color-katalog-gray: #f2f2f2;
   --color-katalog-white: #ffffff;
   --color-katalog-black: #141b1f;
+  --color-katalog-gradient: #009ce04d;
+  --color-katalog-gradient-to: #c3c3c300;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
