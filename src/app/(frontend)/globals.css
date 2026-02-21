@@ -169,3 +169,6 @@ body {
 @utility paragraph-16 {
   @apply text-base leading-[1.33];
 }
+@utility paragraph-14 {
+  @apply text-sm;
+}
