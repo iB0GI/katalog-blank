@@ -12,7 +12,7 @@ export function CategoriesDiv({
   title,
   categories,
   className,
-  groupColor = 'bg-amber-400',
+  groupColor = 'bg-katalog-blue',
   ...props
 }: React.ComponentProps<'div'> & CategoriesDivProps) {
   return (
