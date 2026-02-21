@@ -37,6 +37,9 @@ export const Categories: CollectionConfig = {
       hooks: {
         beforeValidate: [generateSlugHook],
       },
+      admin: {
+        description: 'Nije potrebno unijeti, generira se automatski.',
+      },
     },
     {
       name: 'opis',
