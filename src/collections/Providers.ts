@@ -55,6 +55,11 @@ export const Providers: CollectionConfig = {
       maxLength: 50,
     },
     {
+      name: 'fax',
+      type: 'text',
+      maxLength: 50,
+    },
+    {
       name: 'mail',
       type: 'email',
     },
