@@ -2,7 +2,7 @@ import React from 'react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ContactItem } from '@/components/contact-item'
 import { Button } from '@/components/ui/button'
-import { ExternalLink, MapPin, Clock, Phone, Printer, Mail, Copy, Check } from 'lucide-react'
+import { ExternalLink, MapPin, Clock, Phone, Printer, Mail } from 'lucide-react'
 
 export default function ContactPage() {
   return (
