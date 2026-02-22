@@ -1,5 +1,5 @@
 import { getPayloadClient } from '@/lib/payload/client'
-import type { KategorijaWithGrupacijaNaziv } from './types'
+import type { KategorijaWithGrupacijaNaziv, SingleKategorija } from './types'
 
 export async function getCategories(): Promise<KategorijaWithGrupacijaNaziv[]> {
   const payload = await getPayloadClient()
@@ -29,5 +29,33 @@ export async function getCategories(): Promise<KategorijaWithGrupacijaNaziv[]> {
   } catch (error) {
     console.error('Error fetching categories:', error)
     return []
+  }
+}
+
+export async function getSingleCategory(category: string): Promise<SingleKategorija | null> {
+  const payload = await getPayloadClient()
+
+  try {
+    const { docs: cat } = await payload.find({
+      collection: 'kategorija',
+      pagination: false,
+      where: {
+        slug: {
+          equals: category,
+        },
+      },
+      select: {
+        id: true,
+        naziv: true,
+        slug: true,
+        opis: true,
+        icon: true,
+      },
+    })
+
+    return (cat[0] as SingleKategorija) ?? null
+  } catch (error) {
+    console.error('Error fetching category:', error)
+    return null
   }
 }
