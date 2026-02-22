@@ -178,6 +178,9 @@ export interface Kategorija {
   id: number;
   naziv: string;
   icon?: (number | null) | Media;
+  /**
+   * Nije potrebno unijeti, generira se automatski.
+   */
   slug: string;
   opis?: {
     root: {
@@ -245,6 +248,7 @@ export interface Pruzatelji {
   } | null;
   telefon?: string | null;
   'telefon-2'?: string | null;
+  fax?: string | null;
   mail?: string | null;
   link?: string | null;
   predsjednik?: string | null;
@@ -260,7 +264,14 @@ export interface Pruzatelji {
 export interface Tekst {
   id: number;
   'prava-i-usluge': number | PravaUsluge;
+  /**
+   * Nije potrebno unijeti, generira se automatski. Smije se izmijeniti kasnije.
+   */
   naslov: string;
+  /**
+   * Nije potrebno unijeti, generira se automatski.
+   */
+  slug: string;
   tekst?: {
     root: {
       type: string;
@@ -289,6 +300,7 @@ export interface Tekst {
 export interface PravaUsluge {
   id: number;
   naziv: string;
+  slug: string;
   kategorija: number | Kategorija;
   updatedAt: string;
   createdAt: string;
@@ -474,6 +486,7 @@ export interface PruzateljiSelect<T extends boolean = true> {
   'radno-vrijeme-tekst'?: T;
   telefon?: T;
   'telefon-2'?: T;
+  fax?: T;
   mail?: T;
   link?: T;
   predsjednik?: T;
@@ -488,6 +501,7 @@ export interface PruzateljiSelect<T extends boolean = true> {
  */
 export interface PravaUslugeSelect<T extends boolean = true> {
   naziv?: T;
+  slug?: T;
   kategorija?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -499,6 +513,7 @@ export interface PravaUslugeSelect<T extends boolean = true> {
 export interface TekstSelect<T extends boolean = true> {
   'prava-i-usluge'?: T;
   naslov?: T;
+  slug?: T;
   tekst?: T;
   link?: T;
   'status-osobe'?: T;
