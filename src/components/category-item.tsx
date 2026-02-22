@@ -3,17 +3,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import type { KategorijaWithGrupacijaNaziv } from '@/collections/Categories/types'
-import { Media } from '@/payload-types'
+
+import { mediaIsObject } from '@/utils/media-is-object'
 
 const GROUP = 'Udruge osoba s invaliditetom u Karlovačkoj županiji'
 
 interface CategoryItemProps {
   category: KategorijaWithGrupacijaNaziv
   groupColor?: string
-}
-
-function mediaIsObject(media: number | Media | null | undefined): media is Media {
-  return typeof media !== 'number' && media !== null && media !== undefined
 }
 
 export function CategoryItem({ category, groupColor }: CategoryItemProps) {
