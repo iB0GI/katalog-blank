@@ -31,7 +31,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero section */}
-      <section className="bg-katalog-white w-full h-[550px] flex items-center">
+      <section className="bg-linear-to-t from-katalog-gradient to-katalog-gradient-to w-full h-[550px] flex items-center ">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 pt-6">
           <div className="max-w-[762px] mx-auto flex">
             <div className="flex flex-col items-center gap-11">
@@ -43,7 +43,8 @@ export default async function HomePage() {
                   Pretraži po pravima i uslugama, ili po mjestu prebivališta.
                 </p>
               </div>
-              <InputGroup className="max-w-135">
+              {/* TODO: Add search */}
+              <InputGroup className="max-w-135 bg-katalog-white">
                 <InputGroupInput placeholder="Pretraži katalog" />
                 <InputGroupAddon align="inline-end">
                   <Search className="h-4 w-4" />
@@ -55,7 +56,7 @@ export default async function HomePage() {
       </section>
       {/* Categories section */}
       <section className="bg-katalog-white w-full">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 pt-6">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 pt-16">
           <div className="flex flex-col gap-8">
             <h2 className="h2">Pregled kataloga</h2>
             <div className="flex flex-col gap-4">
