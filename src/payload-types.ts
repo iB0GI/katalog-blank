@@ -227,10 +227,29 @@ export interface StatusOsobe {
  */
 export interface Pruzatelji {
   id: number;
+  /**
+   * Razlikovanje istih pružatelja. Naziv koji se puni u slučaju da pružatelj ima različite uvjete za različite usluge.
+   */
+  naziv?: string | null;
   institucija?: string | null;
   adresa?: string | null;
   mjesto?: string | null;
   'postanski-broj'?: string | null;
+  'uvjeti-pruzanja-usluge'?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   'radno-vrijeme-tekst'?: {
     root: {
       type: string;
@@ -479,10 +498,12 @@ export interface StatusOsobeSelect<T extends boolean = true> {
  * via the `definition` "pruzatelji_select".
  */
 export interface PruzateljiSelect<T extends boolean = true> {
+  naziv?: T;
   institucija?: T;
   adresa?: T;
   mjesto?: T;
   'postanski-broj'?: T;
+  'uvjeti-pruzanja-usluge'?: T;
   'radno-vrijeme-tekst'?: T;
   telefon?: T;
   'telefon-2'?: T;

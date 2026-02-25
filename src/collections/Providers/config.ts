@@ -2,7 +2,6 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '@/access/anyone'
 import { authenticated } from '@/access/authenticated'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 
 export const Providers: CollectionConfig = {
   slug: 'pruzatelji',
@@ -17,9 +16,18 @@ export const Providers: CollectionConfig = {
     update: authenticated,
   },
   admin: {
-    useAsTitle: 'institucija',
+    useAsTitle: 'naziv',
   },
   fields: [
+    {
+      name: 'naziv',
+      type: 'text',
+      maxLength: 255,
+      admin: {
+        description:
+          'Razlikovanje istih pružatelja. Naziv koji se puni u slučaju da pružatelj ima različite uvjete za različite usluge.',
+      },
+    },
     {
       name: 'institucija',
       type: 'text',
@@ -39,6 +47,10 @@ export const Providers: CollectionConfig = {
       name: 'postanski-broj',
       type: 'text',
       maxLength: 20,
+    },
+    {
+      name: 'uvjeti-pruzanja-usluge',
+      type: 'richText',
     },
     {
       name: 'radno-vrijeme-tekst',
