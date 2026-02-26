@@ -1,31 +1,72 @@
-import Link from 'next/link'
-import { Menu } from 'lucide-react'
+'use client'
+
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { CategoryItem } from './category-item'
+import { KategorijaWithGrupacijaNaziv } from '@/collections/Categories/types'
+import Link from 'next/link'
+import { BookOpenIcon } from '@/components/icons/book-open'
 
-export function NavMenu() {
+interface NavMenuProps {
+  categoriesGroupUdruge: KategorijaWithGrupacijaNaziv[]
+  categoriesGroupPraUsg: KategorijaWithGrupacijaNaziv[]
+  categoriesGroupInZak: KategorijaWithGrupacijaNaziv[]
+}
+
+export function NavMenu({
+  categoriesGroupUdruge,
+  categoriesGroupPraUsg,
+  categoriesGroupInZak,
+}: NavMenuProps) {
+  const [open, setOpen] = useState(false)
+
+  const handleCategoryClick = () => {
+    setOpen(false)
+  }
+
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="lg" className="px-6! font-semibold">
-          <Menu className="h-6 w-6" />
+        <Button variant="outline" size="lg" className="paragraph-14 px-8! font-semibold">
+          <BookOpenIcon className="size-3.5" />
           Katalog
         </Button>
       </SheetTrigger>
       <SheetContent
-        className="w-full bg-katalog-white text-black ml-[calc((100vw-1440px)/2+30px)] mt-4"
+        className="bg-katalog-white mt-4 ml-[calc((100vw-1440px)/2+30px)] max-h-screen w-full overflow-y-auto text-black"
         side="left"
       >
         <SheetHeader>
-          <SheetTitle className="text-left">Katalog</SheetTitle>
-        </SheetHeader>
-        <div className="mt-6 space-y-3">
-          <Link
-            className="block px-3 py-2 rounded-md text-20px-semibold transition-colors"
-            href="/"
-          >
-            Katalog
+          <Link href="/" onClick={handleCategoryClick}>
+            <SheetTitle className="text-left">Katalog - početna</SheetTitle>
           </Link>
+        </SheetHeader>
+        <div className="space-y-2">
+          {categoriesGroupInZak.map((category) => (
+            <CategoryItem
+              key={category.id}
+              category={category}
+              groupColor="bg-katalog-blue"
+              onClick={handleCategoryClick}
+            />
+          ))}
+          {categoriesGroupPraUsg.map((category) => (
+            <CategoryItem
+              key={category.id}
+              category={category}
+              groupColor="bg-katalog-green"
+              onClick={handleCategoryClick}
+            />
+          ))}
+          {categoriesGroupUdruge.map((category) => (
+            <CategoryItem
+              key={category.id}
+              category={category}
+              groupColor="bg-katalog-orange"
+              onClick={handleCategoryClick}
+            />
+          ))}
         </div>
       </SheetContent>
     </Sheet>
