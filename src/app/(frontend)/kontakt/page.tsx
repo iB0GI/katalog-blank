@@ -2,7 +2,13 @@ import React from 'react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ContactItem } from '@/components/contact-item'
 import { Button } from '@/components/ui/button'
-import { ExternalLink, MapPin, Clock, Phone, Printer, Mail } from 'lucide-react'
+import { ShareIcon } from '@/components/icons/share'
+import { ClockIcon } from '@/components/icons/clock'
+import { PrinterIcon } from '@/components/icons/printer'
+import { MailIcon } from '@/components/icons/mail'
+import { PhoneIcon } from '@/components/icons/phone'
+import { MapPinIcon } from '@/components/icons/map-pin'
+import Link from 'next/link'
 
 export default function ContactPage() {
   return (
@@ -19,38 +25,39 @@ export default function ContactPage() {
             </div>
             <TooltipProvider>
               <div className="bg-katalog-gray w-full rounded-[16px] p-6">
-                <div className="mb-4 flex items-center gap-2">
+                <div className="mb-4 flex items-center">
                   <h3 className="paragraph-16">
                     Savez Udruga osoba sa invaliditetom Karlovačke županije
                   </h3>
-                  {/* //TODO implement share */}
-                  <Button variant="ghost" size="icon-xs" className="shrink-0 p-0">
-                    <ExternalLink className="size-4" />
+                  <Button variant="ghost" size="icon-sm" className="shrink-0" asChild>
+                    <Link href="https://suoikz.hr" target="_blank" rel="noopener noreferrer">
+                      <ShareIcon className="fill-katalog-black size-3.5" />
+                    </Link>
                   </Button>
                 </div>
                 <div className="mb-27 space-y-3">
                   <div className="flex items-center gap-2">
-                    <MapPin className="size-3.5" />
+                    <MapPinIcon className="size-3.5" />
                     <span>Banjavčićeva 20, 47000 Karlovac</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="size-3.5" />
+                    <ClockIcon className="size-3.5" />
                     <span>Radno vrijeme: Pon - pet: 7:00 do 15:00h</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <ContactItem value="047/615-062">
-                    <Phone className="size-3.5" />
+                    <PhoneIcon className="size-3.5" />
                   </ContactItem>
                   <ContactItem value="047/612- 820">
-                    <Phone className="size-3.5" />
+                    <PhoneIcon className="size-3.5" />
                   </ContactItem>
                   <ContactItem value="047/615-062">
-                    <Printer className="size-3.5" />
+                    <PrinterIcon className="size-3.5" />
                   </ContactItem>
                   <ContactItem value="suoikz@gmail.com">
-                    <Mail className="size-3.5" />
+                    <MailIcon className="size-3.5" />
                   </ContactItem>
                 </div>
               </div>

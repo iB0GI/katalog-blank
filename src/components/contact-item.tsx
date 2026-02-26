@@ -1,8 +1,9 @@
 'use client'
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
-import { Check, Copy } from 'lucide-react'
+import { CopyIcon } from '@/components/icons/copy'
+import { Check } from 'lucide-react'
 import { useState } from 'react'
 interface ContactItemProps {
   children: React.ReactNode
@@ -23,15 +24,19 @@ export function ContactItem({ children, value }: ContactItemProps) {
   }
 
   return (
-    <div className="bg-katalog-white rounded-[8px] p-4 flex items-center justify-between">
+    <div className="bg-katalog-white flex items-center justify-between rounded-[8px] p-4">
       <div className="flex items-center gap-2">
         {children}
         <span className="paragraph-14 font-semibold">{value}</span>
       </div>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCopy}>
-            {copied ? <Check className="size-3.5 text-green-600" /> : <Copy className="size-3.5" />}
+          <Button variant="ghost" size="icon" className="size-8 p-0" onClick={handleCopy}>
+            {copied ? (
+              <Check className="size-3.5 text-green-600" />
+            ) : (
+              <CopyIcon className="size-3.5" />
+            )}
           </Button>
         </TooltipTrigger>
         <TooltipContent>{copied ? 'Kopirano!' : 'Kopiraj'}</TooltipContent>
