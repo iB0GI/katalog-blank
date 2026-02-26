@@ -1,5 +1,5 @@
 import { getPayloadClient } from '@/lib/payload/client'
-import type { KategorijaWithGrupacijaNaziv, SingleKategorija } from './types'
+import type { KategorijaWithGrupacijaNaziv, KategorijaSummary } from './types'
 import { Kategorija } from '@/payload-types'
 
 export async function getCategories(): Promise<Kategorija[]> {
@@ -54,7 +54,7 @@ export async function getCategoriesWithGroupNaziv(): Promise<KategorijaWithGrupa
   }
 }
 
-export async function getSingleCategory(category: string): Promise<SingleKategorija | null> {
+export async function getSingleCategory(category: string): Promise<KategorijaSummary | null> {
   const payload = await getPayloadClient()
 
   try {

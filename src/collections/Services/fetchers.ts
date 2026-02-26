@@ -38,3 +38,31 @@ export async function getServicesForCategory(categoryId: number): Promise<PravaU
     return []
   }
 }
+
+export async function getServicesBySearch(query: string): Promise<PravaUsluge[]> {
+  const payload = await getPayloadClient()
+
+  try {
+    const { docs: services } = await payload.find({
+      collection: 'prava-usluge',
+      pagination: false,
+      where: {
+        naziv: {
+          contains: query,
+        },
+      },
+      select: {
+        id: true,
+        naziv: true,
+        slug: true,
+        kategorija: true,
+      },
+      depth: 2,
+    })
+
+    return services || []
+  } catch (error) {
+    console.error('Error fetching services:', error)
+    return []
+  }
+}

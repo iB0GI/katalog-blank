@@ -1,3 +1,3 @@
 import { Tekst } from '@/payload-types'
 
-export type TekstPick = Pick<Tekst, 'id' | 'naslov' | 'slug' | 'tekst' | 'link'> | null
+export type TekstSummary = Pick<Tekst, 'id' | 'naslov' | 'slug' | 'tekst' | 'link'> | null
