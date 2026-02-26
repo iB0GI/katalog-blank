@@ -6,16 +6,20 @@ export function NewsletterDiv({ className, ...props }: React.ComponentProps<'div
   return (
     <div className={className} {...props}>
       <Card className="bg-katalog-white h-full rounded-[40px] p-0">
-        <CardContent className="lg:p-12 p-8 flex flex-col gap-8">
+        <CardContent className="flex flex-col gap-8 p-8 lg:p-12">
           <div className="space-y-4">
             <h2 className="h2">Prvi saznaj za nova prava i usluge</h2>
-            <p className="paragraph-16">
+            <p className="paragraph-16 font-medium">
               Ostavi nam email adresu i obavijesti ćemo te o promjenama i novostima u katalogu.
             </p>
           </div>
           <div className="space-y-4">
             <NewsletterForm />
-            <p className="text-xs text-muted-foreground">GDPR tekst...</p>
+            {/*//TODO dodati link na kolacice*/}
+            <p className="paragraph-16">
+              Pretplatom dajete privolu za primanje e-novosti. Odjaviti se možete bilo kada klikom
+              na link za odjavu u našim mailovima. Više informacija pogledajte ovdje.
+            </p>
           </div>
         </CardContent>
       </Card>
