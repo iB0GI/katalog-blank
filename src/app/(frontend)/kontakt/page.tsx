@@ -2,7 +2,7 @@ import React from 'react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ContactItem } from '@/components/contact-item'
 import { Button } from '@/components/ui/button'
-import { ShareIcon } from '@/components/icons/share'
+import { ExternalLinkIcon } from '@/components/icons/external-link'
 import { ClockIcon } from '@/components/icons/clock'
 import { PrinterIcon } from '@/components/icons/printer'
 import { MailIcon } from '@/components/icons/mail'
@@ -31,7 +31,7 @@ export default function ContactPage() {
                   </h3>
                   <Button variant="ghost" size="icon-sm" className="shrink-0" asChild>
                     <Link href="https://suoikz.hr" target="_blank" rel="noopener noreferrer">
-                      <ShareIcon className="fill-katalog-black size-3.5" />
+                      <ExternalLinkIcon className="fill-katalog-black size-3.5" />
                     </Link>
                   </Button>
                 </div>

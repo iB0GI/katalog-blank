@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-export const ShareIcon = (props: ComponentProps<'svg'>) => (
+export const ExternalLinkIcon = (props: ComponentProps<'svg'>) => (
   <svg
     aria-hidden="true"
     viewBox="0 0 13 13"
