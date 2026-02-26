@@ -7,8 +7,8 @@ import { ExternalLink, MapPin, Clock, Phone, Printer, Mail } from 'lucide-react'
 export default function ContactPage() {
   return (
     <section className="bg-katalog-katalog-bg-katalog-white w-full">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 pt-16">
-        <div className="flex flex-col lg:flex-row gap-16 lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 lg:px-16">
+        <div className="flex flex-col gap-16 lg:flex-row lg:px-16">
           {/* LEFT */}
           <div className="flex flex-col gap-8 lg:min-w-[560px]">
             <div className="flex flex-col gap-4">
@@ -18,8 +18,8 @@ export default function ContactPage() {
               </p>
             </div>
             <TooltipProvider>
-              <div className="bg-katalog-gray rounded-[16px] p-6 w-full">
-                <div className="flex items-center gap-2 mb-4">
+              <div className="bg-katalog-gray w-full rounded-[16px] p-6">
+                <div className="mb-4 flex items-center gap-2">
                   <h3 className="paragraph-16">
                     Savez Udruga osoba sa invaliditetom Karlovačke županije
                   </h3>
@@ -28,7 +28,7 @@ export default function ContactPage() {
                     <ExternalLink className="size-4" />
                   </Button>
                 </div>
-                <div className="space-y-3 mb-27">
+                <div className="mb-27 space-y-3">
                   <div className="flex items-center gap-2">
                     <MapPin className="size-3.5" />
                     <span>Banjavčićeva 20, 47000 Karlovac</span>
@@ -39,7 +39,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <ContactItem value="047/615-062">
                     <Phone className="size-3.5" />
                   </ContactItem>
@@ -58,12 +58,12 @@ export default function ContactPage() {
           </div>
 
           {/* RIGHT */}
-          <div className="flex flex-1 rounded-[16px] overflow-hidden">
-            <div className="embed-map-responsive ">
+          <div className="flex flex-1 overflow-hidden rounded-[16px]">
+            <div className="embed-map-responsive">
               <div className="embed-map-container">
                 <iframe
                   className="embed-map-frame"
-                  src="https://maps.google.com/maps?width=560&height=466&hl=en&q=Ul.%20Ivana%20Banjav%C4%8Di%C4%87a%2020&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+                  src="https://maps.google.com/maps?width=560&height=466&hl=en&q=Banjav%C4%8Di%C4%87eva%2020%2C%2047000%20Karlovac&t=&z=17&ie=UTF8&iwloc=B&output=embed"
                 ></iframe>
               </div>
               <style>{`.embed-map-responsive{position:relative;text-align:right;width:100%;height:100%;padding-bottom:66.66666666666666%;}.embed-map-container{overflow:hidden;background:none!important;width:100%;height:100%;position:absolute;top:0;left:0;}.embed-map-frame{width:100%!important;height:100%!important;position:absolute;top:0;left:0;}`}</style>
