@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { KategorijaWithGrupacijaNaziv } from '@/collections/Categories/types'
 import { mediaIsObject } from '@/utils/media-is-object'
-import { ArrowUpRightIcon } from './icons/arrow-up-right'
+import { ArrowUpRightIcon } from '@/components/icons/arrow-up-right'
 
 const GROUP = 'Udruge osoba s invaliditetom u Karlovačkoj županiji'
 
