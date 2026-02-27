@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '@/access/anyone'
 import { authenticated } from '@/access/authenticated'
+import { generateProviderSearchText } from './hooks/generate-search-text-hook'
 
 export const Providers: CollectionConfig = {
   slug: 'pruzatelji',
@@ -18,6 +19,9 @@ export const Providers: CollectionConfig = {
   admin: {
     useAsTitle: 'naziv',
   },
+  hooks: {
+    beforeValidate: [generateProviderSearchText],
+  },
   fields: [
     {
       name: 'naziv',
@@ -32,6 +36,7 @@ export const Providers: CollectionConfig = {
       name: 'institucija',
       type: 'text',
       maxLength: 255,
+      required: true,
     },
     {
       name: 'adresa',
@@ -55,6 +60,14 @@ export const Providers: CollectionConfig = {
     {
       name: 'radno-vrijeme-tekst',
       type: 'richText',
+    },
+    {
+      name: 'uvjeti-search',
+      type: 'text',
+      admin: {
+        description:
+          'Auto-generated plain text version of uvjeti-pruzanja-usluge for searching. Do not edit manually.',
+      },
     },
     {
       name: 'telefon',
