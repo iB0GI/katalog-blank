@@ -1,6 +1,6 @@
 import { getPayloadClient } from '@/lib/payload/client'
-import { Tekst } from '@/payload-types'
-import type { TekstSummary } from './types'
+import type { TekstSearchResult, TekstSummary } from './types'
+import { sql } from '@payloadcms/db-postgres'
 
 export async function getTextForService(serviceId: number): Promise<TekstSummary> {
   const payload = await getPayloadClient()
@@ -31,24 +31,31 @@ export async function getTextForService(serviceId: number): Promise<TekstSummary
   }
 }
 
-export async function getTextsBySearch(query: string): Promise<Tekst[]> {
+export async function getTextsBySearch(query: string): Promise<TekstSearchResult[]> {
   const payload = await getPayloadClient()
+  const db = payload.db.drizzle
 
   try {
-    const { docs: texts } = await payload.find({
-      collection: 'tekst',
-      pagination: false,
-      select: {
-        id: true,
-        naslov: true,
-        tekst: true,
-        slug: true,
-        'prava-i-usluge': true,
-      },
-      limit: 1000,
-    })
+    const searchTerm = `%${query}%`
 
-    return texts || []
+    const result = await db.execute(sql`
+      SELECT 
+        t.id, 
+        t.naslov, 
+        t.tekst, 
+        t.slug,
+        pu.id AS prava_i_usluge_id,
+        k.id AS kategorija_id,
+        k.slug AS kategorija_slug
+      FROM tekst t
+      LEFT JOIN prava_usluge pu ON t.prava_i_usluge_id = pu.id
+      LEFT JOIN kategorija k ON pu.kategorija_id = k.id
+      WHERE 
+        t.naslov ILIKE ${searchTerm} 
+        OR COALESCE(t.tekst_search, '') ILIKE ${searchTerm}
+      LIMIT 1000
+    `)
+    return result.rows as unknown as TekstSearchResult[]
   } catch (error) {
     console.error('Error fetching texts:', error)
     return []

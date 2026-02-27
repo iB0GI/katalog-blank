@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '@/access/anyone'
 import { authenticated } from '@/access/authenticated'
-import { generateTekstFields } from './hooks/generate-heading-slug-hook'
+import { generateHeadingSlugTekstFields } from './hooks/generate-heading-slug-search-texts-hook'
 
 export const Texts: CollectionConfig = {
   slug: 'tekst',
@@ -17,7 +17,7 @@ export const Texts: CollectionConfig = {
     update: authenticated,
   },
   hooks: {
-    beforeValidate: [generateTekstFields],
+    beforeValidate: [generateHeadingSlugTekstFields],
   },
   admin: {
     useAsTitle: 'naslov',
@@ -43,13 +43,18 @@ export const Texts: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
-      admin: {
-        description: 'Nije potrebno unijeti, generira se automatski.',
-      },
     },
     {
       name: 'tekst',
       type: 'richText',
+    },
+    {
+      name: 'tekstSearch',
+      type: 'text',
+      admin: {
+        description:
+          'Auto-generated plain text version of tekst for searching. Do not edit manually.',
+      },
     },
     {
       name: 'link',
