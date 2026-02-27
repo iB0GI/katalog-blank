@@ -231,7 +231,7 @@ export interface Pruzatelji {
    * Razlikovanje istih pružatelja. Naziv koji se puni u slučaju da pružatelj ima različite uvjete za različite usluge.
    */
   naziv?: string | null;
-  institucija?: string | null;
+  institucija: string;
   adresa?: string | null;
   mjesto?: string | null;
   'postanski-broj'?: string | null;
@@ -265,6 +265,10 @@ export interface Pruzatelji {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Auto-generated plain text version of uvjeti-pruzanja-usluge for searching. Do not edit manually.
+   */
+  'uvjeti-search'?: string | null;
   telefon?: string | null;
   'telefon-2'?: string | null;
   fax?: string | null;
@@ -287,9 +291,6 @@ export interface Tekst {
    * Nije potrebno unijeti, generira se automatski. Smije se izmijeniti kasnije.
    */
   naslov: string;
-  /**
-   * Nije potrebno unijeti, generira se automatski.
-   */
   slug: string;
   tekst?: {
     root: {
@@ -306,6 +307,10 @@ export interface Tekst {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Auto-generated plain text version of tekst for searching. Do not edit manually.
+   */
+  tekstSearch?: string | null;
   link?: string | null;
   'status-osobe'?: (number | null) | StatusOsobe;
   pruzatelji?: (number | Pruzatelji)[] | null;
@@ -505,6 +510,7 @@ export interface PruzateljiSelect<T extends boolean = true> {
   'postanski-broj'?: T;
   'uvjeti-pruzanja-usluge'?: T;
   'radno-vrijeme-tekst'?: T;
+  'uvjeti-search'?: T;
   telefon?: T;
   'telefon-2'?: T;
   fax?: T;
@@ -536,6 +542,7 @@ export interface TekstSelect<T extends boolean = true> {
   naslov?: T;
   slug?: T;
   tekst?: T;
+  tekstSearch?: T;
   link?: T;
   'status-osobe'?: T;
   pruzatelji?: T;
