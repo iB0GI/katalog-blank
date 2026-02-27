@@ -1,10 +1,9 @@
 import React from 'react'
-import Link from 'next/link'
 import { extractTextFromLexical } from '@/utils/extract-from-lexical'
 import { filterByQuery } from '@/utils/filter-by-query'
 import { highlightSearchQuery } from '@/utils/highlight-search-query'
 import { extractMatchText } from '@/utils/extract-match-text'
-import { ArrowRightIcon } from '@/components/icons/arrow-right'
+import { SearchPageItem } from '@/components/search-page-item'
 import { getCategories } from '@/collections/Categories/fetchers'
 import { getProvidersBySearch } from '@/collections/Providers/fetchers'
 import { getTextsBySearch } from '@/collections/Texts/fetchers'
@@ -14,6 +13,7 @@ interface SearchPageParams {
     q?: string
   }>
 }
+
 function highlightSearchText(lexicalText: any, query: string) {
   const plainText = extractTextFromLexical(lexicalText)
   const contextText = extractMatchText(plainText, query)
@@ -82,100 +82,35 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
           </div>
         ) : (
           <div className="space-y-5">
-            {/* Categories */}
-            {results.categories.length > 0 && (
-              <div className="space-y-4">
-                <h2 className="paragraph-20 text-katalog-black font-bold">
-                  Kategorije ({results.categories.length})
-                </h2>
-                <div className="space-y-2">
-                  {results.categories.map((category) => (
-                    <Link
-                      key={category.id}
-                      href={`/${category.slug}`}
-                      className="bg-katalog-gray block rounded-[12px] px-8 py-4.5"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="text-katalog-black/60 flex flex-1 flex-col gap-4 font-semibold">
-                          <h3 className="paragraph-18">
-                            {highlightSearchQuery(category.naziv, query)}
-                          </h3>
-                          {category.opis && (
-                            <p className="paragraph-16 line-clamp-2">
-                              {highlightSearchText(category.opis, query)}
-                            </p>
-                          )}
-                        </div>
-                        <ArrowRightIcon className="text-katalog-black mt-1 size-4 flex-shrink-0" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            {/* Texts */}
-            {results.texts.length > 0 && (
-              <div className="space-y-4">
-                <h2 className="paragraph-20 text-katalog-black font-bold">
-                  Prava i usluge ({results.texts.length})
-                </h2>
-                <div className="space-y-2">
-                  {results.texts.map((text) => (
-                    <Link
-                      key={text.id}
-                      href={`/${text.kategorija_slug}/${text.slug}`}
-                      className="bg-katalog-gray block rounded-[12px] px-8 py-4.5"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="text-katalog-black/60 flex flex-1 flex-col gap-4 font-semibold">
-                          <h3 className="paragraph-18">
-                            {highlightSearchQuery(text.naslov, query)}
-                          </h3>
-                          {text.tekst && (
-                            <p className="paragraph-16 line-clamp-2">
-                              {highlightSearchText(text.tekst, query)}
-                            </p>
-                          )}
-                        </div>
-                        <ArrowRightIcon className="text-katalog-black mt-1 size-4 flex-shrink-0" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            <SearchPageItem
+              title="Kategorije"
+              items={results.categories}
+              titleField="naziv"
+              descriptionField="opis"
+              query={query}
+              getHref={(item) => `/${item.slug}`}
+              renderDescription={(opis, q) => highlightSearchText(opis, q)}
+            />
 
-            {/* Providers */}
-            {results.providers.length > 0 && (
-              <div className="space-y-4">
-                <h2 className="paragraph-20 text-katalog-black font-bold">
-                  Pružatelji usluga ({results.providers.length})
-                </h2>
-                <div className="space-y-2">
-                  {results.providers.map((provider) => (
-                    <Link
-                      key={provider.id}
-                      href={`/${provider.kategorija_slug}/${provider.tekst_slug}`}
-                      className="bg-katalog-gray block rounded-[12px] px-8 py-4.5"
-                    >
-                      <div className="flex items-start justify-between">
-                        <div className="text-katalog-black/60 flex flex-col justify-between gap-4 font-semibold">
-                          <h3 className="paragraph-18">
-                            {highlightSearchQuery(provider.institucija, query)}
-                          </h3>
-                          {provider.uvjeti_pruzanja_usluge && (
-                            <p className="paragraph-16 line-clamp-2">
-                              {highlightSearchText(provider.uvjeti_pruzanja_usluge, query)}
-                            </p>
-                          )}
-                        </div>
-                        <ArrowRightIcon className="text-katalog-black mt-1 size-4 flex-shrink-0" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            <SearchPageItem
+              title="Prava i usluge"
+              items={results.texts}
+              titleField="naslov"
+              descriptionField="tekst"
+              query={query}
+              getHref={(item) => `/${item.kategorija_slug}/${item.slug}`}
+              renderDescription={(tekst, q) => highlightSearchText(tekst, q)}
+            />
+
+            <SearchPageItem
+              title="Pružatelji usluga"
+              items={results.providers}
+              titleField="institucija"
+              descriptionField="uvjeti_pruzanja_usluge"
+              query={query}
+              getHref={(item) => `/${item.kategorija_slug}/${item.tekst_slug}`}
+              renderDescription={(uvjeti, q) => highlightSearchText(uvjeti, q)}
+            />
           </div>
         )}
       </div>
