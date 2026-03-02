@@ -24,35 +24,6 @@ export async function getProvidersForText(textId: number): Promise<Pruzatelji[]>
   }
 }
 
-// export async function getProvidersBySearch(query: string): Promise<Pruzatelji[]> {
-//   const payload = await getPayloadClient()
-
-//   try {
-//     const { docs: providers } = await payload.find({
-//       collection: 'pruzatelji',
-//       pagination: false,
-//       where: {
-//         institucija: {
-//           contains: query,
-//         },
-//       },
-//       select: {
-//         id: true,
-//         institucija: true,
-//         'uvjeti-pruzanja-usluge': true,
-//         tekstovi: true,
-//       },
-//       depth: 3,
-//       limit: 1000,
-//     })
-
-//     return providers || []
-//   } catch (error) {
-//     console.error('Error fetching providers:', error)
-//     return []
-//   }
-// }
-
 export async function getProvidersBySearch(query: string): Promise<ProviderSearchResult[]> {
   const payload = await getPayloadClient()
   const db = payload.db.drizzle
