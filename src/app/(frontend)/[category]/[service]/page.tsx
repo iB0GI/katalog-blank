@@ -17,11 +17,14 @@ import { TextContactCard } from '@/components/text-contact-card'
 import { getProvidersForText } from '@/collections/Providers/fetchers'
 import { RichText } from '@/lib/payload/components/rich-text'
 
-export default async function ServicePage({
-  params,
-}: {
-  params: Promise<{ category: string; service: string }>
-}) {
+interface ServicePageProps {
+  params: Promise<{
+    category: string
+    service: string
+  }>
+}
+
+export default async function ServicePage({ params }: ServicePageProps) {
   const { category, service } = await params
 
   // 1. Get category to find the ID
@@ -122,6 +125,7 @@ export default async function ServicePage({
                     </div>
 
                     {text.tekst && <RichText lexicalData={text.tekst} />}
+                    {/*//TODO - type*/}
                     {providers &&
                       providers.map((p) => (
                         <TextContactCard
