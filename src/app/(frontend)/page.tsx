@@ -1,16 +1,15 @@
 import React from 'react'
 import './globals.css'
-import { SearchIcon } from '@/components/icons/search'
 import { ArrowUpRightIcon } from '@/components/icons/arrow-up-right'
-import { getCategories } from '@/collections/Categories/fetchers'
+import { getCategoriesWithGroupNaziv } from '@/collections/Categories/fetchers'
 import { getGroups } from '@/collections/Groups/fetchers'
 import { CategoriesDiv } from '@/components/categories-div'
 import { FiltersSelect } from '@/components/filters-select'
-import { InputGroup, InputGroupInput, InputGroupButton } from '@/components/ui/input-group'
+import { SearchGroup } from '@/components/search-group'
 import Link from 'next/link'
 export default async function HomePage() {
   const groups = await getGroups()
-  const categories = await getCategories()
+  const categories = await getCategoriesWithGroupNaziv()
 
   if (!groups || groups.length < 3) {
     throw new Error('Grupacije nisu dostupne')
@@ -44,17 +43,8 @@ export default async function HomePage() {
                   Pretraži po pravima i uslugama, ili po mjestu prebivališta.
                 </p>
               </div>
-              {/* TODO: Add search */}
               <div className="flex w-full flex-col items-center justify-center gap-3">
-                <InputGroup className="bg-katalog-white max-w-135 px-5 py-4">
-                  <InputGroupInput
-                    placeholder="Pretraži katalog"
-                    className="paragraph-16! text-katalog-black! placeholder:text-katalog-black! h-full! font-semibold!"
-                  />
-                  <InputGroupButton variant="ghost" className="p-0 pr-3!">
-                    <SearchIcon className="size-4" />
-                  </InputGroupButton>
-                </InputGroup>
+                <SearchGroup />
                 <div className="text-katalog-black/80 flex flex-row gap-4">
                   npr.
                   <Link
