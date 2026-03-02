@@ -77,7 +77,7 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
         {totalResults === 0 ? (
           <div className="py-12 text-center">
             <p className="paragraph-20 text-katalog-black/60">
-              Nema rezultata za "{query}". Pokušajte s drugim ključnom riječju.
+              Nema rezultata za "{query}". Pokušajte s drugom ključnom riječju.
             </p>
           </div>
         ) : (
