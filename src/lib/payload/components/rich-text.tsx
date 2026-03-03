@@ -11,6 +11,11 @@ const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({ defaultConvert
 
 export const RichText: React.FC<{
   lexicalData: SerializedEditorState
-}> = ({ lexicalData }) => {
-  return <PayloadRichText converters={jsxConverters} data={lexicalData} />
+  className?: string
+}> = ({ lexicalData, className }) => {
+  return (
+    <div className={`rich-text-content ${className ?? ''}`}>
+      <PayloadRichText converters={jsxConverters} data={lexicalData} />
+    </div>
+  )
 }

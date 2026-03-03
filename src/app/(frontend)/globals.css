@@ -156,6 +156,30 @@ body {
   }
 }
 
+@layer components {
+  .rich-text-content h1 {
+    @apply h1 mb-6;
+  }
+  .rich-text-content h2 {
+    @apply h2 mt-4 mb-4;
+  }
+  .rich-text-content h3 {
+    @apply h3 mt-3 mb-3;
+  }
+  .rich-text-content p {
+    @apply paragraph-16 last:mb-0;
+  }
+  .rich-text-content ul {
+    @apply mb-4 list-disc pl-5;
+  }
+  .rich-text-content li {
+    @apply paragraph-16 mb-2;
+  }
+  .rich-text-content strong {
+    @apply font-bold;
+  }
+}
+
 @utility shadow-small {
   @apply shadow-[0px_2px_20px_0px_#0000000D];
 }
@@ -169,6 +193,9 @@ body {
 }
 @utility h2 {
   @apply text-[32px] leading-[1.16] font-bold tracking-[-0.02em];
+}
+@utility h3 {
+  @apply text-[24px] leading-[1.16] font-bold tracking-[-0.02em];
 }
 
 @utility paragraph-20 {
