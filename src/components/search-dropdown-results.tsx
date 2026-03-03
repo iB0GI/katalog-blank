@@ -1,14 +1,14 @@
 import React from 'react'
 import { SearchDropdownItem } from '@/components/search-dropdown-item'
 import { Spinner } from '@/components/ui/spinner'
-import { KategorijaSummary } from '@/collections/Categories/types'
+import { CategorySummary } from '@/collections/Categories/types'
 import { ProviderSearchResult } from '@/collections/Providers/types'
 import { TekstSearchResult } from '@/collections/Texts/types'
 import { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 
 interface SearchDropdownResultsProps {
   results: {
-    categories: KategorijaSummary[]
+    categories: CategorySummary[]
     providers: ProviderSearchResult[]
     texts: TekstSearchResult[]
   }
