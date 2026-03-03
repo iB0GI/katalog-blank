@@ -64,7 +64,7 @@ export function SearchGroup({ className, inputClassName }: SearchGroupProps) {
   }, [])
 
   return (
-    <div className={`relative w-full ${className}`} ref={searchRef}>
+    <div className={`relative w-full rounded-[12px] ${className}`} ref={searchRef}>
       <InputGroup
         className={`bg-katalog-white px-5 py-4 ${inputClassName} ${isOpen ? 'rounded-b-none' : ''}`}
       >

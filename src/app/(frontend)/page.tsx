@@ -1,7 +1,7 @@
 import React from 'react'
 import './globals.css'
 import { ArrowUpRightIcon } from '@/components/icons/arrow-up-right'
-import { getCategoriesWithGroupNaziv } from '@/collections/Categories/fetchers'
+import { getCategoriesWithServiceCount } from '@/collections/Categories/fetchers'
 import { getGroups } from '@/collections/Groups/fetchers'
 import { CategoriesDiv } from '@/components/categories-div'
 import { FiltersSelect } from '@/components/filters-select'
@@ -9,7 +9,7 @@ import { SearchGroup } from '@/components/search-group'
 import Link from 'next/link'
 export default async function HomePage() {
   const groups = await getGroups()
-  const categories = await getCategoriesWithGroupNaziv()
+  const categories = await getCategoriesWithServiceCount()
 
   if (!groups || groups.length < 3) {
     throw new Error('Grupacije nisu dostupne')
@@ -19,13 +19,13 @@ export default async function HomePage() {
     throw new Error('Kategorije nisu dostupne')
   }
   const filteredCategoriesUdruge = categories.filter(
-    (category) => category.grupacijaNaziv === groups[0].naziv,
+    (category) => category.grupacija_naziv === groups[0].naziv,
   )
   const filteredCategoriesPraUsg = categories.filter(
-    (category) => category.grupacijaNaziv === groups[1].naziv,
+    (category) => category.grupacija_naziv === groups[1].naziv,
   )
   const filteredCategoriesInZak = categories.filter(
-    (category) => category.grupacijaNaziv === groups[2].naziv,
+    (category) => category.grupacija_naziv === groups[2].naziv,
   )
 
   return (

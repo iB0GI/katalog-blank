@@ -1,9 +1,9 @@
-import type { KategorijaWithGrupacijaNaziv } from '@/collections/Categories/types'
+import type { KategorijaWithServiceCount } from '@/collections/Categories/types'
 import { CategoryItem } from '@/components/category-item'
 
 interface CategoriesDivProps {
   title: string
-  categories: KategorijaWithGrupacijaNaziv[]
+  categories: KategorijaWithServiceCount[]
   className?: string
   groupColor?: string
 }

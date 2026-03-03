@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import { NavMenu } from '@/components/nav-menu'
 import { Button } from '@/components/ui/button'
-import { getCategoriesWithGroupNaziv } from '@/collections/Categories/fetchers'
+import { getCategoriesWithServiceCount } from '@/collections/Categories/fetchers'
 import { getGroups } from '@/collections/Groups/fetchers'
 import { HeaderSearchWrapper } from './header-search-wrapper'
 
 export async function Header({ className, ...props }: React.ComponentProps<'nav'>) {
   const groups = await getGroups()
-  const categories = await getCategoriesWithGroupNaziv()
+  const categories = await getCategoriesWithServiceCount()
 
   if (!groups || groups.length < 3) {
     throw new Error('Grupacije nisu dostupne')
@@ -17,13 +17,13 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
     throw new Error('Kategorije nisu dostupne')
   }
   const filteredCategoriesUdruge = categories.filter(
-    (category) => category.grupacijaNaziv === groups[0].naziv,
+    (category) => category.grupacija_naziv === groups[0].naziv,
   )
   const filteredCategoriesPraUsg = categories.filter(
-    (category) => category.grupacijaNaziv === groups[1].naziv,
+    (category) => category.grupacija_naziv === groups[1].naziv,
   )
   const filteredCategoriesInZak = categories.filter(
-    (category) => category.grupacijaNaziv === groups[2].naziv,
+    (category) => category.grupacija_naziv === groups[2].naziv,
   )
 
   return (
