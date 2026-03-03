@@ -44,7 +44,7 @@ export default async function HomePage() {
                 </p>
               </div>
               <div className="flex w-full flex-col items-center justify-center gap-3">
-                <SearchGroup />
+                <SearchGroup className="max-w-135" inputClassName="max-h-12.5 shadow-small" />
                 <div className="text-katalog-black/80 flex flex-row gap-4">
                   npr.
                   <Link

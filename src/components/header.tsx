@@ -3,6 +3,7 @@ import { NavMenu } from '@/components/nav-menu'
 import { Button } from '@/components/ui/button'
 import { getCategoriesWithGroupNaziv } from '@/collections/Categories/fetchers'
 import { getGroups } from '@/collections/Groups/fetchers'
+import { HeaderSearchWrapper } from './header-search-wrapper'
 
 export async function Header({ className, ...props }: React.ComponentProps<'nav'>) {
   const groups = await getGroups()
@@ -35,6 +36,8 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
             categoriesGroupPraUsg={filteredCategoriesPraUsg}
             categoriesGroupInZak={filteredCategoriesInZak}
           />
+          <HeaderSearchWrapper />
+
           <div className="hidden items-center gap-4 lg:flex">
             <Button variant="outline" size="lg" className="paragraph-14 shadow-large font-semibold">
               <Link href="/o-katalogu">O katalogu</Link>

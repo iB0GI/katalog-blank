@@ -7,7 +7,12 @@ import { XIcon } from '@/components/icons/x'
 import { InputGroup, InputGroupInput, InputGroupButton } from '@/components/ui/input-group'
 import { SearchDropdownResults } from '@/components/search-dropdown-results'
 
-export function SearchGroup() {
+interface SearchGroupProps {
+  className?: string
+  inputClassName?: string
+}
+
+export function SearchGroup({ className, inputClassName }: SearchGroupProps) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState({ categories: [], providers: [], texts: [] })
   const [isOpen, setIsOpen] = useState(false)
@@ -59,8 +64,10 @@ export function SearchGroup() {
   }, [])
 
   return (
-    <div className="relative w-full max-w-135" ref={searchRef}>
-      <InputGroup className={`bg-katalog-white px-5 py-4 ${isOpen ? 'rounded-b-none' : ''}`}>
+    <div className={`relative w-full ${className}`} ref={searchRef}>
+      <InputGroup
+        className={`bg-katalog-white px-5 py-4 ${inputClassName} ${isOpen ? 'rounded-b-none' : ''}`}
+      >
         <InputGroupInput
           placeholder="Pretraži katalog"
           className="paragraph-16! text-katalog-black! placeholder:text-katalog-black! h-full! font-semibold!"
