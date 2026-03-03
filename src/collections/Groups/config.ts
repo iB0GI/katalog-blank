@@ -25,5 +25,15 @@ export const Groups: CollectionConfig = {
       required: true,
       unique: true,
     },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      admin: {
+        readOnly: true,
+        hidden: true,
+      },
+    },
   ],
 }
