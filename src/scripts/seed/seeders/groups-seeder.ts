@@ -6,9 +6,12 @@ export async function seedGroups() {
   const payload = await getPayload({ config })
 
   const groups = [
-    { naziv: 'Institucionalna i zakonska prava na temelju invaliditeta' },
-    { naziv: 'Prava i usluge u zajednici' },
-    { naziv: 'Udruge osoba s invaliditetom u KAŽUP' },
+    {
+      naziv: 'Institucionalna i zakonska prava na temelju invaliditeta',
+      slug: 'institucionalna-i-zakonska-prava',
+    },
+    { naziv: 'Prava i usluge u zajednici', slug: 'prava-i-usluge' },
+    { naziv: 'Udruge osoba s invaliditetom u KAŽUP', slug: 'udruge-osoba-s-invaliditetom' },
   ]
 
   for (const group of groups) {

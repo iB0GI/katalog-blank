@@ -12,7 +12,7 @@ export async function seedCategories() {
     // ===============================
     {
       grupacija: 'Institucionalna i zakonska prava na temelju invaliditeta',
-      naziv: 'Izvanredne situacije, humanitarne krize i katastrofe',
+      naziv: 'Izvanredne situacije i katastrofe',
     },
     {
       grupacija: 'Institucionalna i zakonska prava na temelju invaliditeta',
@@ -73,8 +73,7 @@ export async function seedCategories() {
     },
     {
       grupacija: 'Udruge osoba s invaliditetom u KAŽUP',
-      naziv:
-        'Rajska ptica - Udruga za pomoć osobama s intelektualnim teškoćama Karlovačke županije',
+      naziv: 'Rajska ptica - Udruga za pomoć osobama s intelektualnim teškoćama',
     },
     {
       grupacija: 'Udruge osoba s invaliditetom u KAŽUP',
