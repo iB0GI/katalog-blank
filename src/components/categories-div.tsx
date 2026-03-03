@@ -1,22 +1,22 @@
-import type { KategorijaWithServiceCount } from '@/collections/Categories/types'
+import type { CategoryWithServiceCount } from '@/collections/Categories/types'
 import { CategoryItem } from '@/components/category-item'
+import { getGroupColors } from '@/utils/group-colors'
 
 interface CategoriesDivProps {
   title: string
-  categories: KategorijaWithServiceCount[]
+  categories: CategoryWithServiceCount[]
   className?: string
-  groupColor?: string
-  groupHoverColor?: string
 }
 
 export function CategoriesDiv({
   title,
   categories,
   className,
-  groupColor = 'bg-katalog-blue',
-  groupHoverColor = 'hover:bg-katalog-blue-hover',
   ...props
 }: React.ComponentProps<'div'> & CategoriesDivProps) {
+  const slug = categories[0]?.grupacija_slug || ''
+  const { bg: groupColor, hover: groupHoverColor } = getGroupColors(slug)
+
   return (
     <div className={className} {...props}>
       <div className="bg-katalog-gray flex items-center justify-between rounded-t-[24px] p-6">
@@ -26,7 +26,7 @@ export function CategoriesDiv({
         </div>
         <span className="paragraph-18 font-bold">{categories.length}</span>
       </div>
-      <div className="bg-katalog-gray grid grid-cols-3 gap-4 rounded-b-[24px] p-4">
+      <div className="bg-katalog-gray grid grid-cols-3 gap-4 rounded-b-[24px] p-4 pt-0">
         {categories.map((category) => (
           <CategoryItem
             key={category.id}

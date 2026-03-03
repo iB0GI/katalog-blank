@@ -6,27 +6,26 @@ import { getGroups } from '@/collections/Groups/fetchers'
 import { CategoriesDiv } from '@/components/categories-div'
 import { FiltersSelect } from '@/components/filters-select'
 import { SearchGroup } from '@/components/search-group'
+import { GROUP_SLUGS } from '@/collections/Groups/constants'
 import Link from 'next/link'
+
 export default async function HomePage() {
   const groups = await getGroups()
   const categories = await getCategoriesWithServiceCount()
 
-  if (!groups || groups.length < 3) {
-    throw new Error('Grupacije nisu dostupne')
+  if (!groups || !categories) {
+    throw new Error('Podaci nisu ispravno učitani. Baza nedostupna.')
   }
 
-  if (!categories || categories.length === 0) {
-    throw new Error('Kategorije nisu dostupne')
-  }
-  const filteredCategoriesUdruge = categories.filter(
-    (category) => category.grupacija_naziv === groups[0].naziv,
-  )
-  const filteredCategoriesPraUsg = categories.filter(
-    (category) => category.grupacija_naziv === groups[1].naziv,
-  )
-  const filteredCategoriesInZak = categories.filter(
-    (category) => category.grupacija_naziv === groups[2].naziv,
-  )
+  const groupZakoni = groups.find((g) => g.slug === GROUP_SLUGS.ZAKON)
+  const groupPrava = groups.find((g) => g.slug === GROUP_SLUGS.PRAVA)
+  const groupUdruge = groups.find((g) => g.slug === GROUP_SLUGS.UDRUGE)
+
+  const filteredZakoni = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.ZAKON)
+  const filteredPrava = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.PRAVA)
+  const filteredUdruge = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.UDRUGE)
+
+  const hasAnyCategories = categories.length > 0
 
   return (
     <>
@@ -74,35 +73,39 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       {/* Categories section */}
       <section className="bg-katalog-white w-full">
-        <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-16">
           <div className="flex flex-col gap-8">
             <h2 className="h2">Pregled kataloga</h2>
-            <div className="flex flex-col gap-4">
-              <div className="bg-katalog-gray flex items-center justify-between rounded-[40px] px-6 py-4">
-                <p className="paragraph-18 font-bold">Sve kategorije</p>
-                <FiltersSelect />
+
+            {hasAnyCategories ? (
+              <div className="flex flex-col gap-4">
+                <div className="bg-katalog-gray flex items-center justify-between rounded-[40px] px-6 py-4">
+                  <p className="paragraph-18 font-bold">Sve kategorije</p>
+                  <FiltersSelect />
+                </div>
+
+                {groupZakoni && filteredZakoni.length > 0 && (
+                  <CategoriesDiv title={groupZakoni.naziv} categories={filteredZakoni} />
+                )}
+
+                {groupPrava && filteredPrava.length > 0 && (
+                  <CategoriesDiv title={groupPrava.naziv} categories={filteredPrava} />
+                )}
+
+                {groupUdruge && filteredUdruge.length > 0 && (
+                  <CategoriesDiv title={groupUdruge.naziv} categories={filteredUdruge} />
+                )}
               </div>
-              <CategoriesDiv
-                title={groups[2].naziv}
-                categories={filteredCategoriesInZak}
-                groupColor="bg-katalog-blue"
-                groupHoverColor="hover:!bg-katalog-blue-hover"
-              />
-              <CategoriesDiv
-                title={groups[1].naziv}
-                categories={filteredCategoriesPraUsg}
-                groupColor="bg-katalog-green"
-                groupHoverColor="hover:!bg-katalog-green-hover"
-              />
-              <CategoriesDiv
-                title={groups[0].naziv}
-                categories={filteredCategoriesUdruge}
-                groupColor="bg-katalog-orange"
-                groupHoverColor="hover:!bg-katalog-orange-hover"
-              />
-            </div>
+            ) : (
+              <div className="bg-katalog-gray rounded-[24px] p-20 text-center">
+                <p className="paragraph-20 text-katalog-black/60 font-medium">
+                  Trenutno nema dostupnih kategorija u katalogu.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
