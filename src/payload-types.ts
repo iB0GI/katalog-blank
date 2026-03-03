@@ -208,6 +208,7 @@ export interface Kategorija {
 export interface Grupacija {
   id: number;
   naziv: string;
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -486,6 +487,7 @@ export interface KategorijaSelect<T extends boolean = true> {
  */
 export interface GrupacijaSelect<T extends boolean = true> {
   naziv?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
