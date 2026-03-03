@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { KategorijaWithServiceCount } from '@/collections/Categories/types'
-import { mediaIsObject } from '@/utils/media-is-object'
 import { ArrowUpRightIcon } from '@/components/icons/arrow-up-right'
 
 const GROUP = 'Udruge osoba s invaliditetom u Karlovačkoj županiji'
@@ -10,15 +9,21 @@ const GROUP = 'Udruge osoba s invaliditetom u Karlovačkoj županiji'
 interface CategoryItemProps {
   category: KategorijaWithServiceCount
   groupColor?: string
+  groupHoverColor?: string
   onClick?: () => void
 }
 
-export function CategoryItem({ category, groupColor, onClick }: CategoryItemProps) {
+export function CategoryItem({
+  category,
+  groupColor,
+  groupHoverColor,
+  onClick,
+}: CategoryItemProps) {
   return (
     <Button
       asChild
       variant="outline"
-      className="h-fit w-full max-w-[436px] rounded-[24px] py-4 shadow-none"
+      className={`h-fit w-full max-w-[436px] rounded-[24px] py-4 shadow-none transition-all duration-300 ${groupHoverColor}`}
     >
       <Link href={`/${category.slug}`} onClick={onClick} className="flex items-center gap-4">
         {category.icon && (

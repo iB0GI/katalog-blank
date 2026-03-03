@@ -6,6 +6,7 @@ interface CategoriesDivProps {
   categories: KategorijaWithServiceCount[]
   className?: string
   groupColor?: string
+  groupHoverColor?: string
 }
 
 export function CategoriesDiv({
@@ -13,6 +14,7 @@ export function CategoriesDiv({
   categories,
   className,
   groupColor = 'bg-katalog-blue',
+  groupHoverColor = 'hover:bg-katalog-blue-hover',
   ...props
 }: React.ComponentProps<'div'> & CategoriesDivProps) {
   return (
@@ -26,7 +28,12 @@ export function CategoriesDiv({
       </div>
       <div className="bg-katalog-gray grid grid-cols-3 gap-4 rounded-b-[24px] p-4">
         {categories.map((category) => (
-          <CategoryItem key={category.id} category={category} groupColor={groupColor} />
+          <CategoryItem
+            key={category.id}
+            category={category}
+            groupColor={groupColor}
+            groupHoverColor={groupHoverColor}
+          />
         ))}
       </div>
     </div>

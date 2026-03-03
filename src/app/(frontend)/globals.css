@@ -26,10 +26,12 @@ body {
 
 @theme inline {
   --color-katalog-blue: #b7e2f0;
-  --color-katalog-blue-light: #edf8fb;
+  --color-katalog-blue-hover: #edf8fb;
   --color-katalog-blue-button: #2bc0ed;
   --color-katalog-green: #ccf8d4;
+  --color-katalog-green-hover: #f2fdf4;
   --color-katalog-orange: #fcdbbf;
+  --color-katalog-orange-hover: #fef6ef;
   --color-katalog-gray: #f2f2f2;
   --color-katalog-white: #ffffff;
   --color-katalog-black: #141b1f;

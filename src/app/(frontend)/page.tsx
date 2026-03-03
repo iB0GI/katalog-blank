@@ -31,8 +31,8 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero section */}
-      <section className="from-katalog-gradient to-katalog-gradient-to flex h-[550px] w-full items-center bg-linear-to-t">
-        <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-16">
+      <section className="from-katalog-gradient to-katalog-gradient-to flex h-[550px] w-full bg-linear-to-t">
+        <div className="mx-auto max-w-[1440px] px-4 pt-12.5 sm:px-6 lg:px-16">
           <div className="mx-auto flex max-w-[762px]">
             <div className="flex flex-col items-center gap-11">
               <div className="flex flex-col gap-6 text-center">
@@ -88,16 +88,19 @@ export default async function HomePage() {
                 title={groups[2].naziv}
                 categories={filteredCategoriesInZak}
                 groupColor="bg-katalog-blue"
+                groupHoverColor="hover:!bg-katalog-blue-hover"
               />
               <CategoriesDiv
                 title={groups[1].naziv}
                 categories={filteredCategoriesPraUsg}
                 groupColor="bg-katalog-green"
+                groupHoverColor="hover:!bg-katalog-green-hover"
               />
               <CategoriesDiv
                 title={groups[0].naziv}
                 categories={filteredCategoriesUdruge}
                 groupColor="bg-katalog-orange"
+                groupHoverColor="hover:!bg-katalog-orange-hover"
               />
             </div>
           </div>
