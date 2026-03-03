@@ -12,11 +12,21 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
         const email = new FormData(form).get('email')
         console.log(email)
       }}
-      className={`flex flex-col sm:flex-row gap-2 w-full max-w-2xl ${className}`}
+      className={`flex w-full max-w-2xl flex-col gap-2 sm:flex-row ${className}`}
       {...props}
     >
-      <Input name="email" type="email" placeholder="Tvoj email" required />
-      <Button type="submit" size="lg" className="bg-katalog-blue-button font-bold uppercase">
+      <Input
+        name="email"
+        type="email"
+        className="placeholder:text-katalog-black! shadow-large paragraph-20! h-14 px-8! font-medium!"
+        placeholder="Tvoj email "
+        required
+      />
+      <Button
+        type="submit"
+        size="lg"
+        className="bg-katalog-blue-button hover:bg-katalog-blue-button/80! shadow-large! h-14 px-8! py-4.5! font-bold uppercase"
+      >
         POŠALJI
       </Button>
     </form>

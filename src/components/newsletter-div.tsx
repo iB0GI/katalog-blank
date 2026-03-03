@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { NewsletterForm } from './newsletter-form'
+import Link from 'next/link'
 
 export function NewsletterDiv({ className, ...props }: React.ComponentProps<'div'>) {
   return (
@@ -15,10 +16,12 @@ export function NewsletterDiv({ className, ...props }: React.ComponentProps<'div
           </div>
           <div className="space-y-4">
             <NewsletterForm />
-            {/*//TODO dodati link na kolacice*/}
-            <p className="paragraph-16">
+            <p className="paragraph-16 text-katalog-black/70 font-medium">
               Pretplatom dajete privolu za primanje e-novosti. Odjaviti se možete bilo kada klikom
-              na link za odjavu u našim mailovima. Više informacija pogledajte ovdje.
+              na link za odjavu u našim mailovima. Više informacija pogledajte{' '}
+              <Link href="/politika-kolacica" className="underline">
+                ovdje
+              </Link>
             </p>
           </div>
         </CardContent>
