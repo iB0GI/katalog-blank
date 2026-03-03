@@ -1,9 +1,5 @@
 import { getPayloadClient } from '@/lib/payload/client'
-import type {
-  KategorijaWithGrupacijaNaziv,
-  KategorijaSummary,
-  KategorijaWithServiceCount,
-} from './types'
+import type { KategorijaSummary, KategorijaWithServiceCount } from './types'
 import { Kategorija } from '@/payload-types'
 import { sql } from '@payloadcms/db-postgres'
 
