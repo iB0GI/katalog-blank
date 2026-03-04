@@ -10,12 +10,17 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb'
 import Link from 'next/link'
-import { mediaIsObject } from '@/utils/media-is-object'
-import { Phone, Printer, Share } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { TextContactCard } from '@/components/text-contact-card'
 import { getProvidersForText } from '@/collections/Providers/fetchers'
 import { RichText } from '@/lib/payload/components/rich-text'
+import { getGroupColors } from '@/utils/group-colors'
+import { notFound } from 'next/navigation'
+import { PhoneIcon } from '@/components/icons/phone'
+import { ExternalLinkIcon } from '@/components/icons/external-link'
+import { PrinterIcon } from '@/components/icons/printer'
+import { ServiceSidebarNav } from '@/components/service-sidebar-nav'
+import { ShareIcon } from '@/components/icons/share'
 
 interface ServicePageProps {
   params: Promise<{
@@ -26,59 +31,65 @@ interface ServicePageProps {
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { category, service } = await params
-
-  // 1. Get category to find the ID
   const cat = await getSingleCategory(category)
-  if (!cat) return <p>Kategorija nije pronađena</p>
-  const icon = mediaIsObject(cat.icon) ? cat.icon : null
-  // 2. Get services for this category and find the one matching the URL slug
+
+  if (!cat) {
+    notFound()
+  }
+
+  const {
+    bg: groupColor,
+    light: groupLightColor,
+    border: groupBorderColor,
+  } = getGroupColors(cat?.grupacija_slug)
+
   const allServices = await getServicesForCategory(cat.id)
   const currentService = allServices.find((s) => s.slug === service)
 
   if (!currentService) {
-    return <p className="text-gray-500">Odaberite uslugu s lijeve strane ili usluga ne postoji.</p>
+    notFound()
   }
   const text = await getTextForService(currentService.id)
   const providers = text ? await getProvidersForText(text.id) : []
+
   return (
     <section className="bg-katalog-white">
       <div className="mx-auto max-w-[1440px] px-6 pt-16 lg:px-16">
         <div className="flex flex-row gap-4">
           <div className="flex min-w-[416px] flex-col gap-8">
             <div className="flex flex-row items-center gap-4">
-              {icon && (
-                <div className={`bg-katalog-blue rounded-md p-2`}>
+              {cat.icon && (
+                <div className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-md p-2`}>
+                  {/* TODO : add placeholder */}
                   <Image
-                    src={icon.url || '/placeholder-icon.png'}
-                    alt={icon.alt || cat.naziv}
-                    width={icon.width || 24}
-                    height={icon.height || 24}
-                    className="size-8"
+                    src={cat.icon.url || ''}
+                    alt={cat.icon.alt || 'Category icon'}
+                    width={Number(cat.icon.width) || 24}
+                    height={Number(cat.icon.height) || 24}
+                    className="size-8 object-contain"
                   />
                 </div>
               )}
               <h2 className="paragraph-18 font-bold">{cat.naziv}</h2>
             </div>
 
-            <div className="flex flex-col gap-2">
-              {allServices.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/${category}/${item.slug}`}
-                  className="bg-katalog-gray block rounded-xl border border-transparent p-4 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
-                >
-                  {item.naziv}
-                </Link>
-              ))}
-            </div>
+            <ServiceSidebarNav
+              services={allServices}
+              category={category}
+              activeServiceSlug={service}
+              groupColor={groupColor}
+              groupLightColor={groupLightColor}
+            />
           </div>
 
-          <article className="bg-katalog-white border-katalog-blue-light flex flex-1 flex-col gap-8 rounded-[32px] border-8 px-16 py-12">
+          <article
+            className={`bg-katalog-white ${groupBorderColor} flex flex-1 flex-col gap-8 rounded-[32px] border-8 px-16 py-12`}
+          >
             {(text && (
               <div className="w-full">
-                <div className="flex w-full flex-row justify-between">
+                <div className="flex w-full flex-row items-center justify-between">
                   <Breadcrumb>
-                    <BreadcrumbList>
+                    <BreadcrumbList className="paragraph-14 text-katalog-black/70 font-semibold">
                       <BreadcrumbItem>
                         <BreadcrumbLink href="/">Katalog</BreadcrumbLink>
                       </BreadcrumbItem>
@@ -91,33 +102,44 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     </BreadcrumbList>
                   </Breadcrumb>
                   <div className="flex flex-row gap-3">
-                    {/*//TODO - add print functionality*/}
-                    <Printer className="size-4" />
-                    <Share className="size-4" />
+                    <Button
+                      variant="secondary"
+                      size="icon-sm"
+                      className="bg-katalog-gray hover:bg-katalog-black/20 rounded-full"
+                    >
+                      <PrinterIcon className="size-4.5" />
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="icon-sm"
+                      className="bg-katalog-gray hover:bg-katalog-black/20 rounded-full"
+                    >
+                      <ShareIcon className="size-4.5" />
+                    </Button>
                   </div>
                 </div>
 
                 {text && (
-                  <section className="space-y-8">
+                  <section className="mt-8 space-y-8">
                     <h2 className="h2">{text.naslov}</h2>
                     <div className="flex flex-row gap-4">
+                      {/* TODO - Add scroll to contact */}
                       <Button
                         variant="secondary"
-                        className="bg-katalog-blue-light paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-bold"
+                        className={`${groupLightColor} hover:bg-katalog-blue paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
                       >
-                        <Phone className="size-4" />
+                        <PhoneIcon className="size-3.5" />
                         Kontakt za više informacija
                       </Button>
 
-                      {/* Official article link */}
                       {text.link && (
                         <Button
                           asChild
                           variant="secondary"
-                          className="bg-katalog-blue-light paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-bold"
+                          className={`${groupLightColor} hover:bg-katalog-blue paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
                         >
                           <Link href={text.link} target="_blank" rel="noopener noreferrer">
-                            <Share className="size-4" />
+                            <ExternalLinkIcon className="size-3.5" />
                             Službeni članak
                           </Link>
                         </Button>
@@ -133,6 +155,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
                           institucija={p.institucija || ''}
                           adresa={p.adresa || ''}
                           mjesto={p.mjesto || ''}
+                          predsjednik={p.predsjednik || ''}
+                          tajnik={p.tajnica || ''}
                           postanskiBroj={p['postanski-broj'] || ''}
                           uvjetiPružanjaUsluge={p['uvjeti-pruzanja-usluge'] || null}
                           radnoVrijemeTekst={p['radno-vrijeme-tekst'] || null}
@@ -146,7 +170,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   </section>
                 )}
               </div>
-            )) || <p className="paragraph-18 text-gray-500">Tekst za ovu uslugu ne postoji.</p>}
+            )) || (
+              <p className="paragraph-18 text-katalog-black/80">Tekst za ovu uslugu ne postoji.</p>
+            )}
           </article>
         </div>
       </div>

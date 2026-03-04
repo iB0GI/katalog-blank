@@ -1,0 +1,62 @@
+import Link from 'next/link'
+import { ArrowRightIcon } from '@/components/icons/arrow-right'
+import { cn } from '@/lib/utils'
+
+interface Service {
+  slug: string
+  naziv: string
+}
+
+interface ServiceSidebarNavProps {
+  services: Service[]
+  category: string
+  activeServiceSlug: string
+  groupColor: string
+  groupLightColor: string
+}
+
+export function ServiceSidebarNav({
+  services,
+  category,
+  activeServiceSlug,
+  groupColor,
+  groupLightColor,
+}: ServiceSidebarNavProps) {
+  return (
+    <div className="flex flex-col gap-2">
+      {services.length > 0 ? (
+        services.map((item) => {
+          const href = `/${category}/${item.slug}`
+          const isActive = item.slug === activeServiceSlug
+
+          return (
+            <Link
+              key={item.slug}
+              href={href}
+              className={cn(
+                'paragraph-16 items-center gap-2 rounded-[16px] border p-4 font-medium transition-colors',
+                isActive
+                  ? `${groupLightColor} flex flex-row-reverse justify-between border-transparent`
+                  : 'bg-katalog-gray hover:bg-accent flex flex-row border-transparent',
+              )}
+            >
+              {isActive ? (
+                <div className={`${groupColor} rounded-full p-1`}>
+                  <ArrowRightIcon className="size-3" />
+                </div>
+              ) : (
+                <ArrowRightIcon className="size-3" />
+              )}
+
+              {item.naziv}
+            </Link>
+          )
+        })
+      ) : (
+        <p className="text-katalog-black/70 paragraph-20 font-medium">
+          Trenutno nema dostupnih prava i usluga.
+        </p>
+      )}
+    </div>
+  )
+}
