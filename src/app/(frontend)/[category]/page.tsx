@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   <Link
                     key={item.slug}
                     href={`/${category}/${item.slug}`}
-                    className="paragraph-16 bg-katalog-gray hover:bg-accent flex flex-row items-center gap-2 rounded-xl border p-4 font-medium"
+                    className="paragraph-16 bg-katalog-gray hover:bg-accent flex flex-row items-center gap-2 rounded-[16px] border border-transparent p-4 font-medium"
                   >
                     <ArrowRightIcon className="size-3" />
                     {item.naziv}
