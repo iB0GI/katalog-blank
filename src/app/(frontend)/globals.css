@@ -180,6 +180,45 @@ body {
   }
 }
 
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important; /* Chrome, Safari, Edge */
+    print-color-adjust: exact !important; /* Firefox */
+  }
+  body * {
+    visibility: hidden;
+  }
+
+  article,
+  article * {
+    visibility: visible;
+  }
+
+  article {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  nav,
+  aside,
+  .breadcrumb,
+  button,
+  .share-dialog-trigger,
+  [role='navigation'] {
+    display: none !important;
+  }
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* Forces 2 columns */
+    gap: 1rem !important;
+  }
+}
+
 @utility shadow-small {
   @apply shadow-[0px_2px_20px_0px_#0000000D];
 }

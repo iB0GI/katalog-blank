@@ -18,9 +18,9 @@ import { getGroupColors } from '@/utils/group-colors'
 import { notFound } from 'next/navigation'
 import { PhoneIcon } from '@/components/icons/phone'
 import { ExternalLinkIcon } from '@/components/icons/external-link'
-import { PrinterIcon } from '@/components/icons/printer'
 import { ServiceSidebarNav } from '@/components/service-sidebar-nav'
-import { ShareIcon } from '@/components/icons/share'
+import { ShareDialog } from '@/components/share-dialog'
+import { PrintButton } from '@/components/print-button'
 
 interface ServicePageProps {
   params: Promise<{
@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <section className="bg-katalog-white">
       <div className="mx-auto max-w-[1440px] px-6 pt-16 lg:px-16">
-        <div className="flex flex-row gap-4">
+        <div className="flex flex-col lg:flex-row gap-4">
           <div className="flex min-w-[416px] flex-col gap-8">
             <div className="flex flex-row items-center gap-4">
               {cat.icon && (
@@ -85,6 +85,11 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <article
             className={`bg-katalog-white ${groupBorderColor} flex flex-1 flex-col gap-8 rounded-[32px] border-8 px-16 py-12`}
           >
+            <div className="bg-katalog-gray hidden rounded-[16px] p-4 print:block">
+              <p className="paragraph-14 font-semibold">
+                Katalog prava i usluga za osobe s invaliditetom Karlovačke županije
+              </p>
+            </div>
             {(text && (
               <div className="w-full">
                 <div className="flex w-full flex-row items-center justify-between">
@@ -102,27 +107,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     </BreadcrumbList>
                   </Breadcrumb>
                   <div className="flex flex-row gap-3">
-                    <Button
-                      variant="secondary"
-                      size="icon-sm"
-                      className="bg-katalog-gray hover:bg-katalog-black/20 rounded-full"
-                    >
-                      <PrinterIcon className="size-4.5" />
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size="icon-sm"
-                      className="bg-katalog-gray hover:bg-katalog-black/20 rounded-full"
-                    >
-                      <ShareIcon className="size-4.5" />
-                    </Button>
+                    <PrintButton />
+                    <ShareDialog />
                   </div>
                 </div>
 
                 {text && (
                   <section className="mt-8 space-y-8">
                     <h2 className="h2">{text.naslov}</h2>
-                    <div className="flex flex-row gap-4">
+                    <div className="flex flex-row gap-4 print:hidden">
                       {/* TODO - Add scroll to contact */}
                       <Button
                         variant="secondary"
@@ -173,6 +166,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
             )) || (
               <p className="paragraph-18 text-katalog-black/80">Tekst za ovu uslugu ne postoji.</p>
             )}
+            <div className="bg-katalog-gray hidden rounded-[16px] p-4 text-center print:block">
+              <p className="paragraph-14 font-semibold">katalog.suoikz.hr</p>
+            </div>
           </article>
         </div>
       </div>
