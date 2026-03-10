@@ -31,7 +31,12 @@ export function ContactItem({ children, value }: ContactItemProps) {
       </div>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon-xs" className="p-0" onClick={handleCopy}>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            className="cursor-pointer p-0"
+            onClick={handleCopy}
+          >
             {copied ? (
               <Check className="size-3.5 text-green-600" />
             ) : (
