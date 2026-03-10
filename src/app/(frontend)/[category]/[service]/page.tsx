@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <section className="bg-katalog-white">
       <div className="mx-auto max-w-[1440px] px-6 pt-16 lg:px-16">
-        <div className="flex flex-col lg:flex-row gap-4">
+        <div className="flex flex-col gap-4 lg:flex-row">
           <div className="flex min-w-[416px] flex-col gap-8">
             <div className="flex flex-row items-center gap-4">
               {cat.icon && (
@@ -117,13 +117,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     <h2 className="h2">{text.naslov}</h2>
                     <div className="flex flex-row gap-4 print:hidden">
                       {/* TODO - Add scroll to contact */}
-                      <Button
-                        variant="secondary"
-                        className={`${groupLightColor} hover:bg-katalog-blue paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
-                      >
-                        <PhoneIcon className="size-3.5" />
-                        Kontakt za više informacija
-                      </Button>
+                      {providers.length > 0 && (
+                        <a href="#kontakt">
+                          <Button
+                            variant="secondary"
+                            className={`${groupLightColor} hover:bg-katalog-blue paragraph-14 w-fit cursor-pointer gap-2 rounded-[12px] px-4 py-2 font-semibold`}
+                          >
+                            <PhoneIcon className="size-3.5" />
+                            Kontakt za više informacija
+                          </Button>
+                        </a>
+                      )}
 
                       {text.link && (
                         <Button
@@ -141,25 +145,27 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
                     {text.tekst && <RichText lexicalData={text.tekst} />}
                     {/*//TODO - type*/}
-                    {providers &&
-                      providers.map((p) => (
-                        <TextContactCard
-                          key={p.id}
-                          institucija={p.institucija || ''}
-                          adresa={p.adresa || ''}
-                          mjesto={p.mjesto || ''}
-                          predsjednik={p.predsjednik || ''}
-                          tajnik={p.tajnica || ''}
-                          postanskiBroj={p['postanski-broj'] || ''}
-                          uvjetiPružanjaUsluge={p['uvjeti-pruzanja-usluge'] || null}
-                          radnoVrijemeTekst={p['radno-vrijeme-tekst'] || null}
-                          telefon={p.telefon || ''}
-                          telefon2={p['telefon-2'] || ''}
-                          fax={p.fax || ''}
-                          mail={p.mail || ''}
-                          link={p.link || ''}
-                        />
-                      ))}
+                    <div id="kontakt" className="flex scroll-mt-10 flex-col gap-6">
+                      {providers &&
+                        providers.map((p) => (
+                          <TextContactCard
+                            key={p.id}
+                            institucija={p.institucija || ''}
+                            adresa={p.adresa || ''}
+                            mjesto={p.mjesto || ''}
+                            predsjednik={p.predsjednik || ''}
+                            tajnik={p.tajnica || ''}
+                            postanskiBroj={p['postanski-broj'] || ''}
+                            uvjetiPružanjaUsluge={p['uvjeti-pruzanja-usluge'] || null}
+                            radnoVrijemeTekst={p['radno-vrijeme-tekst'] || null}
+                            telefon={p.telefon || ''}
+                            telefon2={p['telefon-2'] || ''}
+                            fax={p.fax || ''}
+                            mail={p.mail || ''}
+                            link={p.link || ''}
+                          />
+                        ))}
+                    </div>
                   </section>
                 )}
               </div>
