@@ -88,7 +88,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
             type="submit"
             size="lg"
             disabled={loading}
-            className="bg-katalog-blue-button hover:bg-katalog-blue-button/80! shadow-large! h-14 px-8! py-4.5! font-bold uppercase"
+            className="bg-katalog-blue-button hover:bg-katalog-blue-button/80! shadow-large! h-14 cursor-pointer px-8! py-4.5! font-bold uppercase"
           >
             {loading ? 'SLANJE...' : 'POŠALJI'}
           </Button>
