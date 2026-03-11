@@ -28,6 +28,16 @@ export default buildConfig({
       email: env.CMS_SEED_ADMIN_EMAIL,
       password: env.CMS_SEED_ADMIN_PASSWORD,
     },
+    meta: {
+      titleSuffix: '- Katalog',
+      icons: [
+        {
+          rel: 'icon',
+          type: 'image/x-icon',
+          url: '/favicon.ico?v=1',
+        },
+      ],
+    },
   },
   collections: [Users, Media, Categories, Groups, PersonStatuses, Providers, Services, Texts],
   editor: lexicalEditor({
