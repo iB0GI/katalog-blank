@@ -2,41 +2,41 @@ import { filterByQuery } from '@/utils/filter-by-query'
 import { getCategories } from '@/collections/Categories/fetchers'
 import { getProvidersBySearch } from '@/collections/Providers/fetchers'
 import { getTextsBySearch } from '@/collections/Texts/fetchers'
+import { z } from 'zod'
+
+const searchSchema = z.object({
+  q: z.string().trim().min(2),
+})
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
-  const query = searchParams.get('q')?.trim() || ''
+  const validated = searchSchema.safeParse({ q: searchParams.get('q') })
 
-  if (!query || query.length < 2) {
+  if (!validated.success) {
     return Response.json({ categories: [], providers: [], texts: [] })
   }
 
+  const { q: query } = validated.data
+
   try {
-    const allCategories = await getCategories()
+    const [allCategories, resProviders, resTexts] = await Promise.all([
+      getCategories(),
+      getProvidersBySearch(query, 5, 1),
+      getTextsBySearch(query, 5, 1),
+    ])
+
     const categories = filterByQuery(allCategories, query, {
       directField: 'naziv',
       textField: 'opis',
     })
 
-    const allProviders = await getProvidersBySearch(query)
-    const providers = filterByQuery(allProviders, query, {
-      directField: 'institucija',
-      textField: 'uvjeti_pruzanja_usluge',
-    })
-
-    const allTexts = await getTextsBySearch(query)
-    const texts = filterByQuery(allTexts, query, {
-      directField: 'naslov',
-      textField: 'tekst',
-    })
-
     return Response.json({
       categories: categories || [],
-      providers: providers || [],
-      texts: texts || [],
+      providers: resProviders.items || [],
+      texts: resTexts.items || [],
     })
   } catch (error) {
-    console.error('Search error:', error)
+    console.error('Dropdown search error:', error)
     return Response.json({ categories: [], providers: [], texts: [] }, { status: 500 })
   }
 }

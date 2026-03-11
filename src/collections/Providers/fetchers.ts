@@ -24,14 +24,18 @@ export async function getProvidersForText(textId: number): Promise<Pruzatelji[]>
   }
 }
 
-export async function getProvidersBySearch(query: string): Promise<ProviderSearchResult[]> {
+export async function getProvidersBySearch(
+  query: string,
+  limit: number = 10,
+  page: number = 1,
+): Promise<{ items: ProviderSearchResult[]; total: number }> {
   const payload = await getPayloadClient()
   const db = payload.db.drizzle
+  const offset = (page - 1) * limit
+  const searchTerm = `%${query}%`
 
   try {
-    const searchTerm = `%${query}%`
-
-    const result = await db.execute(sql`
+    const dataQuery = db.execute(sql`
       SELECT 
         pr.id,
         pr.institucija,
@@ -47,11 +51,27 @@ export async function getProvidersBySearch(query: string): Promise<ProviderSearc
       WHERE 
         pr.institucija ILIKE ${searchTerm}
         OR COALESCE(pr.uvjeti_search, '') ILIKE ${searchTerm}
-      LIMIT 1000
+      ORDER BY pr.institucija ASC
+      LIMIT ${limit}
+      OFFSET ${offset}
     `)
-    return result.rows as unknown as ProviderSearchResult[]
+
+    const countQuery = db.execute(sql`
+      SELECT COUNT(DISTINCT pr.id) as count 
+      FROM pruzatelji pr
+      WHERE 
+        pr.institucija ILIKE ${searchTerm}
+        OR COALESCE(pr.uvjeti_search, '') ILIKE ${searchTerm}
+    `)
+
+    const [dataResult, countResult] = await Promise.all([dataQuery, countQuery])
+
+    return {
+      items: dataResult.rows as unknown as ProviderSearchResult[],
+      total: Number(countResult.rows[0]?.count || 0),
+    }
   } catch (error) {
     console.error('Error fetching providers with texts:', error)
-    return []
+    return { items: [], total: 0 }
   }
 }

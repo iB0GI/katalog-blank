@@ -16,6 +16,7 @@ export async function getCategories(): Promise<Kategorija[]> {
         slug: true,
         opis: true,
       },
+      sort: 'naziv',
     })
     return categories || []
   } catch (error) {

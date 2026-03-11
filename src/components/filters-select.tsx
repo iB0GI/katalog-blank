@@ -13,28 +13,7 @@ import {
 } from '@/components/ui/select'
 import { ChevronDownIcon } from '@/components/icons/chevron-down'
 import { Button } from '@/components/ui/button'
-
-const DISABILITY_TYPES = [
-  'Osoba s invaliditetom',
-  'Osoba oštećena vida',
-  'Osoba oštećena sluha',
-  'Osoba s tjelesnim invaliditetom',
-  'Osoba s intelektualnim teškoćama',
-  'Dijete s teškoćama u razvoju',
-  'Roditelj njegovatelj',
-  'Član obitelji osobe s invaliditetom',
-]
-
-const LOCATIONS = [
-  'Karlovac',
-  'Zagreb',
-  'Duga Resa',
-  'Ozalj',
-  'Ogulin',
-  'Gornje Stative',
-  'Slunj',
-  'Vojnić',
-]
+import { LOCATIONS, DISABILITY_TYPES } from '@/lib/constants'
 
 export function FiltersSelect() {
   const router = useRouter()
@@ -54,9 +33,9 @@ export function FiltersSelect() {
     router.push(`?${params.toString()}`, { scroll: false })
   }
 
-  const clearAllFilters = () => {
-    router.push('?', { scroll: false })
-  }
+  // const clearAllFilters = () => {
+  //   router.push('?', { scroll: false })
+  // }
 
   return (
     <div className="flex flex-col gap-1">
