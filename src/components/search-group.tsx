@@ -86,7 +86,14 @@ export function SearchGroup({ className, inputClassName }: SearchGroupProps) {
         />
 
         {(query && (
-          <InputGroupButton variant="ghost" className="p-0 pr-2!" onClick={() => setQuery('')}>
+          <InputGroupButton
+            variant="ghost"
+            className="p-0 pr-2!"
+            onClick={() => {
+              setQuery('')
+              setIsOpen(false)
+            }}
+          >
             <XIcon className="size-3.5" />
           </InputGroupButton>
         )) || (
