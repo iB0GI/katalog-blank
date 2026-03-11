@@ -22,7 +22,7 @@ import { TwitterIcon } from '@/components/icons/twitter'
 import { WhatsAppIcon } from '@/components/icons/whatsapp'
 import { ViberIcon } from '@/components/icons/viber'
 import { MailIcon } from '@/components/icons/mail'
-import { XIcon } from './icons/x'
+import { XIcon } from '@/components/icons/x'
 
 export function ShareDialog() {
   const [copied, setCopied] = useState(false)
