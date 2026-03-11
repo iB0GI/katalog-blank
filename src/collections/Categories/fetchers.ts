@@ -1,5 +1,5 @@
 import { getPayloadClient } from '@/lib/payload/client'
-import type { CategorySummary, CategoryWithGroup, CategoryWithServiceCount } from './types'
+import type { CategoryWithGroup, CategoryWithServiceCount } from './types'
 import { Kategorija } from '@/payload-types'
 import { sql } from '@payloadcms/db-postgres'
 
@@ -107,34 +107,61 @@ export async function getCategoriesWithServiceCount(): Promise<CategoryWithServi
   }
 }
 
-export async function filterCategoriesByPersonStatus(
-  personStatus: string,
-): Promise<CategorySummary[]> {
+export async function filterCategories(
+  personStatus?: string,
+  location?: string,
+): Promise<CategoryWithServiceCount[]> {
   const payload = await getPayloadClient()
   const db = payload.db.drizzle
 
   try {
-    const searchTerm = `%${personStatus}%`
+    const statusTerm = personStatus ? `%${personStatus}%` : null
+    const locationTerm = location ? `%${location}%` : null
+
+    const statusCondition = statusTerm ? sql`ps.naziv ILIKE ${statusTerm}` : sql`1=1`
+    const locationCondition = locationTerm ? sql`pr.mjesto ILIKE ${locationTerm}` : sql`1=1`
 
     const result = await db.execute(sql`
-      SELECT DISTINCT
-        k.id, 
+      SELECT 
+        k.id,
         k.naziv,
         k.slug,
-        k.opis,
-        k.icon
+        CASE 
+          WHEN m.id IS NOT NULL THEN
+            json_build_object(
+              'id', m.id,
+              'url', m.url,
+              'filename', m.filename,
+              'alt', m.alt,
+              'width', m.width,
+              'height', m.height
+            )
+          ELSE NULL
+        END AS icon,
+        g.naziv AS "grupacija_naziv",
+        g.slug AS "grupacija_slug",
+        (
+          SELECT COUNT(*)::int 
+          FROM prava_usluge pu2 
+          WHERE pu2.kategorija_id = k.id
+        ) AS "prava_usluge_count"
       FROM kategorija k
       INNER JOIN prava_usluge pu ON pu.kategorija_id = k.id
       INNER JOIN tekst t ON t.prava_i_usluge_id = pu.id
       INNER JOIN status_osobe ps ON t.status_osobe_id = ps.id
-      WHERE 
-        ps.naziv ILIKE ${searchTerm} 
-      LIMIT 1000
+      LEFT JOIN pruzatelji_rels prel ON prel.tekst_id = t.id AND prel.path = 'tekstovi'
+      LEFT JOIN pruzatelji pr ON prel.parent_id = pr.id
+      LEFT JOIN grupacija g ON k.grupacija_id = g.id
+      LEFT JOIN media m ON k.icon_id = m.id
+      WHERE ${statusCondition} 
+        AND ${locationCondition}
+      GROUP BY k.id, k.naziv, k.slug, m.id, g.naziv, g.slug, m.url, m.filename, m.alt, m.width, m.height
+      ORDER BY k.naziv ASC
     `)
 
-    return result.rows as unknown as CategorySummary[]
+    return result.rows as unknown as CategoryWithServiceCount[]
   } catch (error) {
-    console.error('Error fetching categories by person status:', error)
+    console.error('Error filtering categories:', error)
     return []
   }
 }

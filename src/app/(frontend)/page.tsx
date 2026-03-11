@@ -1,7 +1,7 @@
 import React from 'react'
 import './globals.css'
 import { ArrowUpRightIcon } from '@/components/icons/arrow-up-right'
-import { getCategoriesWithServiceCount } from '@/collections/Categories/fetchers'
+import { filterCategories, getCategoriesWithServiceCount } from '@/collections/Categories/fetchers'
 import { getGroups } from '@/collections/Groups/fetchers'
 import { CategoriesDiv } from '@/components/categories-div'
 import { FiltersSelect } from '@/components/filters-select'
@@ -9,9 +9,19 @@ import { SearchGroup } from '@/components/search-group'
 import { GROUP_SLUGS } from '@/collections/Groups/constants'
 import Link from 'next/link'
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string; location?: string }>
+}) {
+  const { status, location } = await searchParams
+
   const groups = await getGroups()
-  const categories = await getCategoriesWithServiceCount()
+
+  const categories =
+    status || location
+      ? await filterCategories(status, location)
+      : await getCategoriesWithServiceCount()
 
   if (!groups || !categories) {
     throw new Error('Podaci nisu ispravno učitani. Baza nedostupna.')
@@ -79,33 +89,41 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-16">
           <div className="flex flex-col gap-8">
             <h2 className="h2">Pregled kataloga</h2>
-
-            {hasAnyCategories ? (
-              <div className="flex flex-col gap-4">
-                <div className="bg-katalog-gray flex items-center justify-between rounded-[40px] px-6 py-4">
-                  <p className="paragraph-18 font-bold">Sve kategorije</p>
-                  <FiltersSelect />
-                </div>
-
-                {groupZakoni && filteredZakoni.length > 0 && (
-                  <CategoriesDiv title={groupZakoni.naziv} categories={filteredZakoni} />
-                )}
-
-                {groupPrava && filteredPrava.length > 0 && (
-                  <CategoriesDiv title={groupPrava.naziv} categories={filteredPrava} />
-                )}
-
-                {groupUdruge && filteredUdruge.length > 0 && (
-                  <CategoriesDiv title={groupUdruge.naziv} categories={filteredUdruge} />
-                )}
-              </div>
-            ) : (
-              <div className="bg-katalog-gray rounded-[24px] p-20 text-center">
-                <p className="paragraph-20 text-katalog-black/60 font-medium">
-                  Trenutno nema dostupnih kategorija u katalogu.
+            <div className="flex flex-col gap-4">
+              <div className="bg-katalog-gray flex items-center justify-between rounded-[40px] px-6 py-2">
+                <p className="paragraph-18 font-bold">
+                  {status || location ? 'Rezultati filtriranja' : 'Sve kategorije'}
                 </p>
+                <FiltersSelect />
               </div>
-            )}
+
+              {hasAnyCategories ? (
+                <>
+                  {groupZakoni && filteredZakoni.length > 0 && (
+                    <CategoriesDiv title={groupZakoni.naziv} categories={filteredZakoni} />
+                  )}
+
+                  {groupPrava && filteredPrava.length > 0 && (
+                    <CategoriesDiv title={groupPrava.naziv} categories={filteredPrava} />
+                  )}
+
+                  {groupUdruge && filteredUdruge.length > 0 && (
+                    <CategoriesDiv title={groupUdruge.naziv} categories={filteredUdruge} />
+                  )}
+                </>
+              ) : (
+                <div className="bg-katalog-gray rounded-[24px] p-20 text-center">
+                  <p className="paragraph-20 text-katalog-black font-medium">
+                    Trenutno nema dostupnih kategorija za odabrane kriterije.
+                  </p>
+                  {(status || location) && (
+                    <p className="paragraph-16 text-katalog-black/70 mt-2">
+                      Pokušajte promijeniti status osobe ili mjesto prebivališta.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
