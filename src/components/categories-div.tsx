@@ -19,14 +19,16 @@ export function CategoriesDiv({
 
   return (
     <div className={className} {...props}>
-      <div className="bg-katalog-gray flex items-center justify-between rounded-t-[24px] p-6">
-        <div className="flex items-center gap-4">
-          <div className={`rounded-full ${groupColor} size-6 border-2 border-white`}></div>
-          <p className="paragraph-18 font-bold">{title}</p>
+      <div className="bg-katalog-gray flex items-start justify-between rounded-none p-6 sm:rounded-t-[24px] lg:items-center">
+        <div className="flex flex-col gap-4 lg:flex-row">
+          <div className={`shrink-0 rounded-full ${groupColor} size-6 border-2 border-white`}></div>
+          <p className="paragraph-18 text-katalog-black/70 font-bold">{title}</p>
         </div>
-        <span className="paragraph-18 font-bold">{categories.length}</span>
+        <div className="flex h-full self-stretch">
+          <span className="paragraph-18 font-bold">{categories.length}</span>
+        </div>
       </div>
-      <div className="bg-katalog-gray grid grid-cols-3 gap-4 rounded-b-[24px] p-4 pt-0">
+      <div className="bg-katalog-gray flex flex-col gap-2 rounded-none p-4 pt-0 sm:grid sm:grid-cols-2 sm:rounded-b-[24px] lg:gap-4 xl:grid-cols-3">
         {categories.map((category) => (
           <CategoryItem
             key={category.id}

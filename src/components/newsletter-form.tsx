@@ -62,7 +62,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
   }
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-2">
+    <div className="flex w-full flex-col gap-2">
       {showSuccess ? (
         <div className="text-katalog-black/70 bg-katalog-green-hover shadow-large animate-in fade-in zoom-in-95 flex flex-col gap-4 rounded-[16px] p-8 text-center font-medium duration-500">
           <p className="paragraph-20">Uspjeh!</p>
@@ -79,7 +79,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
           <Input
             name="email"
             type="email"
-            className="placeholder:text-katalog-black! shadow-large paragraph-20! h-14 px-8! font-medium!"
+            className="placeholder:text-katalog-black! shadow-large paragraph-16 lg:paragraph-20! h-14 w-full px-8! font-medium!"
             placeholder="Tvoj email"
             required
             disabled={loading}
@@ -88,7 +88,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
             type="submit"
             size="lg"
             disabled={loading}
-            className="bg-katalog-blue-button hover:bg-katalog-blue-button/80! shadow-large! h-14 cursor-pointer px-8! py-4.5! font-bold uppercase"
+            className="bg-katalog-blue-button paragraph-16! lg:paragraph-18! hover:bg-katalog-blue-button/80! shadow-large! h-14 cursor-pointer px-8! py-4.5! font-bold uppercase"
           >
             {loading ? 'SLANJE...' : 'POŠALJI'}
           </Button>

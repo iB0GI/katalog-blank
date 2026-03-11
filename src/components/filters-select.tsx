@@ -51,12 +51,12 @@ export function FiltersSelect() {
         </div>
       )} */}
 
-      <div className="flex gap-4">
+      <div className="flex flex-col gap-4 lg:flex-row">
         <div className="flex-1">
           <Select value={currentStatus} onValueChange={(val) => handleUpdate('status', val)}>
             <SelectTrigger
               className={cn(
-                'paragraph-18! group h-12 w-full rounded-[12px] border-none px-4 py-2 font-bold shadow-none transition-colors focus:ring-0',
+                'paragraph-18! group flex h-12 w-full justify-between rounded-[12px] border-none px-4 py-2 font-bold shadow-none transition-colors focus:ring-0',
                 currentStatus
                   ? 'bg-katalog-black text-white'
                   : 'text-katalog-black/70 bg-transparent',

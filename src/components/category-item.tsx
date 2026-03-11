@@ -24,11 +24,11 @@ export function CategoryItem({
     <Button
       asChild
       variant="outline"
-      className={`group h-full min-h-[80px] w-full max-w-[436px] rounded-[24px] py-4 shadow-none transition-all duration-300 ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
+      className={`group h-full max-h-[90px] w-full rounded-[24px] py-4 shadow-none transition-all duration-300 lg:max-h-[80px] lg:max-w-[436px] ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
     >
       <Link href={`/${category.slug}`} onClick={onClick} className="flex items-center gap-4 px-2">
         {category.icon && (
-          <div className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-md p-2`}>
+          <div className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-[8px] p-2`}>
             <Image
               src={category.icon.url}
               alt={category.icon.alt || category.naziv || 'Category icon'}
@@ -42,7 +42,7 @@ export function CategoryItem({
         <div className="flex flex-1 flex-col items-start gap-1 overflow-hidden">
           <span
             className={`${
-              isUdruge ? 'paragraph-16' : 'paragraph-18'
+              isUdruge ? 'paragraph-14 lg:paragraph-16' : 'paragraph-16 lg:paragraph-18'
             } text-katalog-black line-clamp-2 text-left leading-tight font-bold whitespace-normal`}
           >
             {category.naziv}
@@ -50,8 +50,10 @@ export function CategoryItem({
 
           {!isUdruge && (
             <div className="text-katalog-black/50 group-hover:text-katalog-black flex w-full items-center justify-between font-semibold transition-colors duration-300">
-              <span className="paragraph-14">{category.prava_usluge_count} rezultata</span>
-              <ArrowUpRightIcon className="size-3" />
+              <span className="paragraph-12 lg:paragraph-14">
+                {category.prava_usluge_count} rezultata
+              </span>
+              <ArrowUpRightIcon className="size-2 lg:size-3" />
             </div>
           )}
         </div>

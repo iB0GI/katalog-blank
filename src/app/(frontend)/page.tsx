@@ -41,41 +41,41 @@ export default async function HomePage({
     <>
       {/* Hero section */}
       <section className="from-katalog-gradient to-katalog-gradient-to flex h-[550px] w-full bg-linear-to-t">
-        <div className="mx-auto max-w-[1440px] px-4 pt-12.5 sm:px-6 lg:px-16">
+        <div className="mx-auto max-w-[1440px] px-5 pt-16 sm:px-6 lg:px-16 lg:pt-12.5">
           <div className="mx-auto flex max-w-[762px]">
             <div className="flex flex-col items-center gap-11">
               <div className="flex flex-col gap-6 text-center">
-                <h1 className="h1">
+                <h1 className="h2 lg:h1">
                   Katalog prava i usluga za osobe s invaliditetom Karlovačke županije
                 </h1>
-                <p className="paragraph-20">
+                <p className="paragraph-16 lg:paragraph-20">
                   Pretraži po pravima i uslugama, ili po mjestu prebivališta.
                 </p>
               </div>
               <div className="flex w-full flex-col items-center justify-center gap-3">
                 <SearchGroup className="max-w-135" inputClassName="max-h-12.5 shadow-small" />
-                <div className="text-katalog-black/80 flex flex-row gap-4">
+                <div className="text-katalog-black/80 paragraph-14 lg:paragraph-16 flex flex-row gap-2 lg:gap-4">
                   npr.
                   <Link
                     href="/search?q=pomoć%20u%20kući"
                     className="flex flex-row items-center gap-2 hover:underline"
                   >
-                    <p className="paragraph-16">Pomoć u kući</p>
-                    <ArrowUpRightIcon className="mt-1 size-3" />
+                    <p>Pomoć u kući</p>
+                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" />
                   </Link>
                   <Link
                     href="/search?q=osobni%20asistent"
                     className="flex flex-row items-center gap-2 hover:underline"
                   >
-                    <p className="paragraph-16">Osobni asistent</p>
-                    <ArrowUpRightIcon className="mt-1 size-3" />
+                    <p>Osobni asistent</p>
+                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" />
                   </Link>
                   <Link
                     href="/search?q=grad%20karlovac"
-                    className="flex flex-row items-center gap-2 hover:underline"
+                    className="hidden flex-row items-center gap-2 hover:underline lg:flex"
                   >
-                    <p className="paragraph-16">Grad Karlovac</p>
-                    <ArrowUpRightIcon className="mt-1 size-3" />
+                    <p>Grad Karlovac</p>
+                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" />
                   </Link>
                 </div>
               </div>
@@ -86,15 +86,20 @@ export default async function HomePage({
 
       {/* Categories section */}
       <section className="bg-katalog-white w-full">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-16">
-          <div className="flex flex-col gap-8">
-            <h2 className="h2">Pregled kataloga</h2>
+        <div className="mx-auto max-w-[1440px] pt-12 pb-0 sm:px-6 lg:px-16 lg:py-16">
+          <div className="flex flex-col gap-6 lg:gap-8">
+            <h2 className="h3 lg:h2 ml-5 sm:ml-0">Pregled kataloga</h2>
             <div className="flex flex-col gap-4">
-              <div className="bg-katalog-gray flex items-center justify-between rounded-[40px] px-6 py-2">
-                <p className="paragraph-18 font-bold">
-                  {status || location ? 'Rezultati filtriranja' : 'Sve kategorije'}
-                </p>
-                <FiltersSelect />
+              <div className="px-4 sm:px-0">
+                <div className="bg-katalog-gray hidden flex-col items-center rounded-[40px] px-6 py-2 lg:flex lg:flex-row lg:justify-between">
+                  <p className="paragraph-18 hidden font-bold lg:block">
+                    {status || location ? 'Rezultati filtriranja' : 'Sve kategorije'}
+                  </p>
+                  <FiltersSelect />
+                </div>
+                <div className="block lg:hidden">
+                  <FiltersSelect />
+                </div>
               </div>
 
               {hasAnyCategories ? (
