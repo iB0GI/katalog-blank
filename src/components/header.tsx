@@ -4,27 +4,19 @@ import { Button } from '@/components/ui/button'
 import { getCategoriesWithServiceCount } from '@/collections/Categories/fetchers'
 import { getGroups } from '@/collections/Groups/fetchers'
 import { HeaderSearchWrapper } from './header-search-wrapper'
+import { GROUP_SLUGS } from '@/collections/Groups/constants'
 
 export async function Header({ className, ...props }: React.ComponentProps<'nav'>) {
   const groups = await getGroups()
   const categories = await getCategoriesWithServiceCount()
 
-  if (!groups || groups.length < 3) {
-    throw new Error('Grupacije nisu dostupne')
+  if (!groups || !categories) {
+    throw new Error('Podaci nisu ispravno učitani. Baza nedostupna.')
   }
 
-  if (!categories || categories.length === 0) {
-    throw new Error('Kategorije nisu dostupne')
-  }
-  const filteredCategoriesUdruge = categories.filter(
-    (category) => category.grupacija_naziv === groups[0].naziv,
-  )
-  const filteredCategoriesPraUsg = categories.filter(
-    (category) => category.grupacija_naziv === groups[1].naziv,
-  )
-  const filteredCategoriesInZak = categories.filter(
-    (category) => category.grupacija_naziv === groups[2].naziv,
-  )
+  const filteredZakoni = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.ZAKON)
+  const filteredPrava = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.PRAVA)
+  const filteredUdruge = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.UDRUGE)
 
   return (
     // <nav className={`sticky top-0 z-50 bg-katalog-white shadow-sm ${className}`} {...props}>
@@ -32,9 +24,9 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
       <div className="bg-katalog-white mx-auto max-w-[1440px] px-4 py-4 sm:px-6 lg:px-16 lg:py-4">
         <div className="flex items-center justify-between">
           <NavMenu
-            categoriesGroupUdruge={filteredCategoriesUdruge}
-            categoriesGroupPraUsg={filteredCategoriesPraUsg}
-            categoriesGroupInZak={filteredCategoriesInZak}
+            filteredUdruge={filteredUdruge}
+            filteredPrava={filteredPrava}
+            filteredZakoni={filteredZakoni}
           />
           <HeaderSearchWrapper />
 

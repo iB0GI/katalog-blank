@@ -2,28 +2,47 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { CategoryItem } from './category-item'
-import { KategorijaWithGrupacijaNaziv } from '@/collections/Categories/types'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
+import { NavMenuItem } from '@/components/nav-menu-item'
+import { CategoryWithServiceCount } from '@/collections/Categories/types'
 import Link from 'next/link'
 import { BookOpenIcon } from '@/components/icons/book-open'
+import { getGroupColors } from '@/utils/group-colors'
+import { GROUP_SLUGS } from '@/collections/Groups/constants'
+import { XIcon } from '@/components/icons/x'
+import { MenuIcon } from '@/components/icons/menu'
+import { cn } from '@/lib/utils'
 
 interface NavMenuProps {
-  categoriesGroupUdruge: KategorijaWithGrupacijaNaziv[]
-  categoriesGroupPraUsg: KategorijaWithGrupacijaNaziv[]
-  categoriesGroupInZak: KategorijaWithGrupacijaNaziv[]
+  filteredUdruge: CategoryWithServiceCount[]
+  filteredPrava: CategoryWithServiceCount[]
+  filteredZakoni: CategoryWithServiceCount[]
 }
 
-export function NavMenu({
-  categoriesGroupUdruge,
-  categoriesGroupPraUsg,
-  categoriesGroupInZak,
-}: NavMenuProps) {
+export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMenuProps) {
   const [open, setOpen] = useState(false)
 
   const handleCategoryClick = () => {
     setOpen(false)
   }
+
+  // Get colors for consistent styling
+  const zakoniColors = getGroupColors(GROUP_SLUGS.ZAKON)
+  const pravaColors = getGroupColors(GROUP_SLUGS.PRAVA)
+  const udrugeColors = getGroupColors(GROUP_SLUGS.UDRUGE)
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -34,39 +53,95 @@ export function NavMenu({
         </Button>
       </SheetTrigger>
       <SheetContent
-        className="bg-katalog-white mt-4 ml-[calc((100vw-1440px)/2+30px)] max-h-screen w-full overflow-y-auto text-black"
         side="left"
+        className={cn(
+          'bg-katalog-white text-katalog-black mt-4 overflow-y-auto rounded-[16px] pb-2 [&>button]:hidden',
+          'shadow-large max-h-[calc(100vh-128px)] gap-2',
+          'w-[calc(100vw-32px)] sm:w-[400px]',
+          'ml-4',
+          'lg:ml-[60px]',
+          'xl:ml-[calc((100vw-1440px)/2+50px)]',
+        )}
       >
-        <SheetHeader>
-          <Link href="/" onClick={handleCategoryClick}>
-            <SheetTitle className="text-left">Katalog - početna</SheetTitle>
-          </Link>
+        <SheetHeader className="flex flex-row items-center justify-between px-8">
+          <div className="flex items-center gap-2">
+            <SheetClose>
+              <MenuIcon className="size-3.5 cursor-pointer" />
+            </SheetClose>
+            <Link href="/" onClick={handleCategoryClick}>
+              <SheetTitle className="paragraph-14 font-semibold hover:underline">
+                Katalog - početna
+              </SheetTitle>
+            </Link>
+          </div>
+          <SheetClose>
+            <XIcon className="size-3.5 cursor-pointer" />
+          </SheetClose>
         </SheetHeader>
-        <div className="space-y-2">
-          {categoriesGroupInZak.map((category) => (
-            <CategoryItem
-              key={category.id}
-              category={category}
-              groupColor="bg-katalog-blue"
-              onClick={handleCategoryClick}
-            />
-          ))}
-          {categoriesGroupPraUsg.map((category) => (
-            <CategoryItem
-              key={category.id}
-              category={category}
-              groupColor="bg-katalog-green"
-              onClick={handleCategoryClick}
-            />
-          ))}
-          {categoriesGroupUdruge.map((category) => (
-            <CategoryItem
-              key={category.id}
-              category={category}
-              groupColor="bg-katalog-orange"
-              onClick={handleCategoryClick}
-            />
-          ))}
+
+        <div className="px-2 pb-4">
+          <Accordion
+            defaultValue={['zakoni', 'prava']}
+            type="multiple"
+            className="w-full border-none"
+          >
+            <AccordionItem value="zakoni" className="border-none">
+              <AccordionTrigger
+                className={`paragraph-14 mb-2 cursor-pointer rounded-[8px] px-4 py-2 font-bold hover:no-underline ${zakoniColors.light}`}
+              >
+                Institucionalna i zakonska prava
+              </AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-2">
+                {filteredZakoni?.map((category) => (
+                  <NavMenuItem
+                    key={category.id}
+                    category={category}
+                    groupColor={zakoniColors.bg}
+                    groupHoverColor={zakoniColors.hover}
+                    onClick={handleCategoryClick}
+                  />
+                ))}
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="prava" className="border-none">
+              <AccordionTrigger
+                className={`paragraph-14 mb-2 cursor-pointer rounded-[8px] px-4 py-2 font-bold hover:no-underline ${pravaColors.light}`}
+              >
+                Prava i usluge u zajednici
+              </AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-2">
+                {filteredPrava?.map((category) => (
+                  <NavMenuItem
+                    key={category.id}
+                    category={category}
+                    groupColor={pravaColors.bg}
+                    groupHoverColor={pravaColors.hover}
+                    onClick={handleCategoryClick}
+                  />
+                ))}
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="udruge" className="border-none">
+              <AccordionTrigger
+                className={`paragraph-14 mb-2 cursor-pointer rounded-[8px] px-4 py-2 font-bold hover:no-underline ${udrugeColors.light}`}
+              >
+                Udruge osoba s invaliditetom
+              </AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-2">
+                {filteredUdruge?.map((category) => (
+                  <NavMenuItem
+                    key={category.id}
+                    category={category}
+                    groupColor={udrugeColors.bg}
+                    groupHoverColor={udrugeColors.hover}
+                    onClick={handleCategoryClick}
+                  />
+                ))}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </SheetContent>
     </Sheet>
