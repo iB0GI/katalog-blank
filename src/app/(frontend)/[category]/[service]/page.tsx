@@ -21,7 +21,7 @@ import { ServiceSidebarNav } from '@/components/service-sidebar-nav'
 import { ShareDialog } from '@/components/share-dialog'
 import { PrintButton } from '@/components/print-button'
 import { cn } from '@/lib/utils'
-import { MobileServiceAccordion } from '@/components/mobile-services-accordion'
+import { MobileServiceAccordion } from '@/components/service-mobile-accordion'
 import { CategoryIcon } from '@/components/ui/category-icon'
 
 interface ServicePageProps {
