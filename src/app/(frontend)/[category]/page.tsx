@@ -9,11 +9,11 @@ import {
 } from '@/components/ui/breadcrumb'
 import { RichText } from '@/lib/payload/components/rich-text'
 import Link from 'next/link'
-import Image from 'next/image'
 import React from 'react'
 import { notFound } from 'next/navigation'
 import { ArrowRightIcon } from '@/components/icons/arrow-right'
 import { getGroupColors } from '@/utils/group-colors'
+import { CategoryIcon } from '@/components/ui/category-icon'
 interface CategoryPageProps {
   params: Promise<{
     category: string
@@ -55,19 +55,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </Breadcrumb>
               <div className="flex flex-col gap-4 lg:gap-8">
                 <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center">
-                  {cat.icon && (
-                    <div
-                      className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-[8px] p-2`}
-                    >
-                      <Image
-                        src={cat.icon.url}
-                        alt={cat.icon.alt || cat.naziv || 'Category icon'}
-                        width={Number(cat.icon.width) || 24}
-                        height={Number(cat.icon.height) || 24}
-                        className="size-8 object-contain"
-                      />
-                    </div>
-                  )}
+                  <CategoryIcon icon={cat.icon} groupColor={groupColor} variant="md" />
+
                   <h1 className="h3 lg:h2">{cat.naziv}</h1>
                 </div>
                 {cat.opis && <RichText lexicalData={cat.opis} />}

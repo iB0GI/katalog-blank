@@ -4,11 +4,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
-import Image from 'next/image'
-import { cn } from '@/lib/utils'
 import { ServiceSidebarNav } from '@/components/service-sidebar-nav'
 import { CategoryWithGroup } from '@/collections/Categories/types'
-import { ChevronDownIcon } from './icons/chevron-down'
+import { ChevronDownIcon } from '@/components/icons/chevron-down'
+import { CategoryIcon } from '@/components/ui/category-icon'
 
 interface Service {
   slug: string
@@ -36,22 +35,7 @@ export function MobileServiceAccordion({
         <AccordionTrigger hideChevron className="group cursor-pointer p-0! hover:no-underline">
           <div className="flex w-full items-center justify-between">
             <div className="flex flex-row items-center gap-4 text-left">
-              {cat.icon?.url && (
-                <div
-                  className={cn(
-                    'shrink-0 rounded-md p-1 lg:p-2',
-                    groupColor ?? 'bg-katalog-gray/20',
-                  )}
-                >
-                  <Image
-                    src={cat.icon.url}
-                    alt={cat.icon.alt || 'Category icon'}
-                    width={Number(cat.icon.width) || 24}
-                    height={Number(cat.icon.height) || 24}
-                    className="size-6 object-contain lg:size-8"
-                  />
-                </div>
-              )}
+              <CategoryIcon icon={cat.icon} groupColor={groupColor} variant="responsive" />
               <h2 className="paragraph-16 lg:paragraph-18 leading-none font-bold">{cat.naziv}</h2>
             </div>
             <ChevronDownIcon className="text-katalog-black size-3.5 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180 lg:size-4" />

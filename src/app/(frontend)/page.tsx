@@ -40,8 +40,13 @@ export default async function HomePage({
   return (
     <>
       {/* Hero section */}
-      <section className="from-katalog-gradient to-katalog-gradient-to flex h-[550px] w-full bg-linear-to-t">
-        <div className="mx-auto max-w-[1440px] px-5 pt-16 sm:px-6 lg:px-16 lg:pt-12.5">
+      <section
+        className="from-katalog-gradient to-katalog-gradient-to relative flex h-[550px] w-full bg-linear-to-t bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(to top, var(--tw-gradient-from), var(--tw-gradient-to)), url('/background.png')`,
+        }}
+      >
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 sm:px-6 lg:px-16 lg:pt-12.5">
           <div className="mx-auto flex max-w-[762px]">
             <div className="flex flex-col items-center gap-11">
               <div className="flex flex-col gap-6 text-center">
@@ -52,8 +57,14 @@ export default async function HomePage({
                   Pretraži po pravima i uslugama, ili po mjestu prebivališta.
                 </p>
               </div>
+
               <div className="flex w-full flex-col items-center justify-center gap-3">
-                <SearchGroup className="max-w-135" inputClassName="max-h-12.5 shadow-small" />
+                <SearchGroup
+                  className="max-w-135"
+                  inputClassName="max-h-12.5 shadow-small"
+                  placeholder="Pretraži katalog"
+                />
+
                 <div className="text-katalog-black/80 paragraph-14 lg:paragraph-16 flex flex-row gap-2 lg:gap-4">
                   npr.
                   <Link

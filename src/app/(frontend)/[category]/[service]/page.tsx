@@ -1,7 +1,6 @@
 import { getTextForService } from '@/collections/Texts/fetchers'
 import { getServicesForCategory } from '@/collections/Services/fetchers'
 import { getSingleCategory } from '@/collections/Categories/fetchers'
-import Image from 'next/image'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,6 +22,7 @@ import { ShareDialog } from '@/components/share-dialog'
 import { PrintButton } from '@/components/print-button'
 import { cn } from '@/lib/utils'
 import { MobileServiceAccordion } from '@/components/mobile-services-accordion'
+import { CategoryIcon } from '@/components/ui/category-icon'
 
 interface ServicePageProps {
   params: Promise<{
@@ -60,20 +60,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         <div className="flex flex-col gap-8 xl:flex-row xl:gap-4">
           <div className="hidden w-full flex-col gap-8 px-5 sm:px-0 xl:flex xl:max-w-[416px]">
             <div className="flex flex-row items-center gap-4">
-              {cat.icon && (
-                <div
-                  className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-[8px] p-1 lg:p-2`}
-                >
-                  {/* TODO : add placeholder */}
-                  <Image
-                    src={cat.icon.url || ''}
-                    alt={cat.icon.alt || 'Category icon'}
-                    width={Number(cat.icon.width) || 24}
-                    height={Number(cat.icon.height) || 24}
-                    className="size-6 object-contain lg:size-8"
-                  />
-                </div>
-              )}
+              <CategoryIcon icon={cat.icon} groupColor={groupColor} variant="responsive" />
               <h2 className="paragraph-16 lg:paragraph-18 font-bold">{cat.naziv}</h2>
             </div>
 
