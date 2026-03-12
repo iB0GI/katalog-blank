@@ -14,12 +14,26 @@ import {
 import { ChevronDownIcon } from '@/components/icons/chevron-down'
 import { Button } from '@/components/ui/button'
 import { LOCATIONS, DISABILITY_TYPES } from '@/lib/constants'
+import { z } from 'zod'
+
+const filtersSchema = z.object({
+  status: z.enum(DISABILITY_TYPES as unknown as [string, ...string[]]).catch(''),
+  location: z.enum(LOCATIONS as unknown as [string, ...string[]]).catch(''),
+})
 
 export function FiltersSelect() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const currentStatus = searchParams.get('status') || ''
-  const currentLocation = searchParams.get('location') || ''
+
+  // 2. Validate current URL params using Zod
+  const validated = filtersSchema.parse({
+    status: searchParams.get('status'),
+    location: searchParams.get('location'),
+  })
+
+  // Aliasing validated values to your existing naming convention
+  const currentStatus = validated.status
+  const currentLocation = validated.location
 
   // const isAnyFilterActive = !!(currentStatus || currentLocation)
 
@@ -113,7 +127,7 @@ export function FiltersSelect() {
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
                 'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
-                currentStatus
+                currentLocation // Fixed this check: it was incorrectly checking currentStatus in your original snippet
                   ? 'bg-katalog-black text-white'
                   : 'bg-katalog-gray text-katalog-black/70',
               )}
