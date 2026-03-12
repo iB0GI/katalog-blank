@@ -10,9 +10,10 @@ import { SearchDropdownResults } from '@/components/search-dropdown-results'
 interface SearchGroupProps {
   className?: string
   inputClassName?: string
+  placeholder?: string
 }
 
-export function SearchGroup({ className, inputClassName }: SearchGroupProps) {
+export function SearchGroup({ className, inputClassName, placeholder }: SearchGroupProps) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState({ categories: [], providers: [], texts: [] })
   const [isOpen, setIsOpen] = useState(false)
@@ -64,13 +65,13 @@ export function SearchGroup({ className, inputClassName }: SearchGroupProps) {
   }, [])
 
   return (
-    <div className={`relative w-full rounded-[12px] ${className}`} ref={searchRef}>
+    <div className={`relative w-full rounded-[8px] sm:rounded-[12px] ${className}`} ref={searchRef}>
       <InputGroup
-        className={`bg-katalog-white px-5 py-4 ${inputClassName} ${isOpen ? 'rounded-b-none' : ''}`}
+        className={`bg-katalog-white z-50 rounded-[8px] p-3 sm:rounded-[12px] sm:px-8 sm:py-4 ${inputClassName} ${isOpen ? 'rounded-b-none' : ''}`}
       >
         <InputGroupInput
-          placeholder="Pretraži katalog"
-          className="paragraph-16! text-katalog-black! placeholder:text-katalog-black! h-full! font-semibold!"
+          placeholder={placeholder || 'Pretraži'}
+          className="paragraph-12! sm:paragraph-14! text-katalog-black! placeholder:text-katalog-black! h-full! p-0 font-semibold!"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
@@ -88,23 +89,23 @@ export function SearchGroup({ className, inputClassName }: SearchGroupProps) {
         {(query && (
           <InputGroupButton
             variant="ghost"
-            className="p-0 pr-2!"
+            className="p-0!"
             onClick={() => {
               setQuery('')
               setIsOpen(false)
             }}
           >
-            <XIcon className="size-3.5" />
+            <XIcon className="size-3 sm:size-3.5" />
           </InputGroupButton>
         )) || (
-          <InputGroupButton variant="ghost" className="p-0 pr-2!">
-            <SearchIcon className="size-4" />
+          <InputGroupButton variant="ghost" className="p-0!">
+            <SearchIcon className="size-3 sm:size-3.5" />
           </InputGroupButton>
         )}
       </InputGroup>
 
       {isOpen && (
-        <div className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-96 overflow-y-auto rounded-b-[12px] border shadow-lg">
+        <div className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[12px] border shadow-lg">
           <SearchDropdownResults
             results={results}
             query={query}

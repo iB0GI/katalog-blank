@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export function Footer({ className, ...props }: React.ComponentProps<'footer'>) {
   return (
-    <footer className={`bg-katalog-gray mt-0 py-16 lg:mt-16 ${className}`} {...props}>
+    <footer className={`bg-katalog-gray mt-0 py-16 ${className}`} {...props}>
       <div className="mx-auto max-w-[1440px] sm:px-6 lg:px-16">
         <div className="flex flex-col gap-16">
           <div className="flex flex-col gap-4 lg:items-stretch lg:gap-8 xl:flex-row">

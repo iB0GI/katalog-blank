@@ -5,6 +5,8 @@ import { getCategoriesWithServiceCount } from '@/collections/Categories/fetchers
 import { getGroups } from '@/collections/Groups/fetchers'
 import { HeaderSearchWrapper } from './header-search-wrapper'
 import { GROUP_SLUGS } from '@/collections/Groups/constants'
+import { MobileNav } from '@/components/nav-mobile'
+import { HeaderScrollWrapper } from '@/components/header-scroll-wrapper'
 
 export async function Header({ className, ...props }: React.ComponentProps<'nav'>) {
   const groups = await getGroups()
@@ -19,27 +21,39 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
   const filteredUdruge = categories.filter((c) => c.grupacija_slug === GROUP_SLUGS.UDRUGE)
 
   return (
-    // <nav className={`sticky top-0 z-50 bg-katalog-white shadow-sm ${className}`} {...props}>
-    <nav className={className} {...props}>
-      <div className="bg-katalog-white mx-auto max-w-[1440px] px-4 py-4 sm:px-6 lg:px-16 lg:py-4">
-        <div className="flex items-center justify-between">
-          <NavMenu
-            filteredUdruge={filteredUdruge}
-            filteredPrava={filteredPrava}
-            filteredZakoni={filteredZakoni}
-          />
-          <HeaderSearchWrapper />
+    <HeaderScrollWrapper>
+      <nav className={`bg-katalog-white sticky top-0 z-50 ${className}`} {...props}>
+        <div className="bg-katalog-white mx-auto max-w-[1440px] px-5 py-4 sm:px-6 lg:px-16 lg:py-4">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <NavMenu
+                filteredUdruge={filteredUdruge}
+                filteredPrava={filteredPrava}
+                filteredZakoni={filteredZakoni}
+              />
+              <HeaderSearchWrapper className="hidden lg:block" />
 
-          <div className="hidden items-center gap-4 lg:flex">
-            <Button variant="outline" size="lg" className="paragraph-14 shadow-large font-semibold">
-              <Link href="/o-katalogu">O katalogu</Link>
-            </Button>
-            <Button variant="outline" size="lg" className="paragraph-14 shadow-large font-semibold">
-              <Link href="/kontakt">Kontakt</Link>
-            </Button>
+              <div className="flex items-center gap-2">
+                <MobileNav
+                  filteredUdruge={filteredUdruge}
+                  filteredPrava={filteredPrava}
+                  filteredZakoni={filteredZakoni}
+                />
+              </div>
+
+              <div className="hidden items-center gap-4 lg:flex">
+                <Button variant="outline" size="lg" className="shadow-large font-semibold">
+                  <Link href="/o-katalogu">O katalogu</Link>
+                </Button>
+                <Button variant="outline" size="lg" className="shadow-large font-semibold">
+                  <Link href="/kontakt">Kontakt</Link>
+                </Button>
+              </div>
+            </div>
+            <HeaderSearchWrapper className="block lg:hidden" />
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </HeaderScrollWrapper>
   )
 }

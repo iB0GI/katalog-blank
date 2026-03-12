@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Card, CardContent } from '@/components/ui/card'
-import { NewsletterForm } from './newsletter-form'
+import { NewsletterForm } from '@/components/newsletter-form'
 import Link from 'next/link'
 
 export function NewsletterDiv({ className, ...props }: React.ComponentProps<'div'>) {

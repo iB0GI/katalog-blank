@@ -39,7 +39,6 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
     setOpen(false)
   }
 
-  // Get colors for consistent styling
   const zakoniColors = getGroupColors(GROUP_SLUGS.ZAKON)
   const pravaColors = getGroupColors(GROUP_SLUGS.PRAVA)
   const udrugeColors = getGroupColors(GROUP_SLUGS.UDRUGE)
@@ -47,7 +46,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="lg" className="paragraph-14 px-8! font-semibold">
+        <Button variant="outline" size="lg" className="cursor-pointer font-semibold">
           <BookOpenIcon className="size-3.5" />
           Katalog
         </Button>
@@ -56,7 +55,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
         side="left"
         className={cn(
           'bg-katalog-white text-katalog-black mt-4 overflow-y-auto rounded-[16px] pb-2 [&>button]:hidden',
-          'shadow-large max-h-[calc(100vh-128px)] gap-2',
+          'shadow-large max-h-fit gap-2',
           'w-[calc(100vw-32px)] sm:w-[400px]',
           'ml-4',
           'lg:ml-[60px]',
