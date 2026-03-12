@@ -1,36 +1,41 @@
 'use client'
-import * as React from 'react'
-import { useState, useEffect } from 'react'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
 
-export function NewsletterForm({ className, ...props }: React.ComponentProps<'form'>) {
+import * as React from 'react'
+import { useState } from 'react'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import * as z from 'zod'
+
+import { Button } from '@/components/ui/button'
+import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+
+const formSchema = z.object({
+  email: z.email({
+    message: 'Molimo unesite valjanu e-mail adresu.',
+  }),
+})
+
+export function NewsletterForm({ className, ...props }: React.ComponentProps<'div'>) {
   const [loading, setLoading] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
-  const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null)
+  const [serverError, setServerError] = useState<string | null>(null)
 
-  useEffect(() => {
-    let timer: NodeJS.Timeout
-    if (showSuccess) {
-      timer = setTimeout(() => {
-        setShowSuccess(false)
-      }, 5000)
-    }
-    return () => clearTimeout(timer)
-  }, [showSuccess])
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: '',
+    },
+  })
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true)
-    setMessage(null)
-
-    const formData = new FormData(e.currentTarget)
-    const email = formData.get('email')
+    setServerError(null)
 
     try {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(values),
         headers: { 'Content-Type': 'application/json' },
       })
 
@@ -38,11 +43,8 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
 
       if (res.ok) {
         setShowSuccess(true)
-        setMessage(null)
-        // Reset the form values
-        if (e.target instanceof HTMLFormElement) {
-          e.target.reset()
-        }
+        form.reset()
+        setTimeout(() => setShowSuccess(false), 5000)
         return
       }
 
@@ -51,18 +53,16 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
           ? data.message || 'Korisnik već prijavljen.'
           : data.message || 'Došlo je do pogreške.'
 
-      setMessage({ text: errorText, type: 'error' })
-      setTimeout(() => setMessage(null), 5000)
+      setServerError(errorText)
     } catch (err) {
-      setMessage({ text: 'Greška u povezivanju.', type: 'error' })
-      setTimeout(() => setMessage(null), 5000)
+      setServerError('Greška u povezivanju.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="flex w-full flex-col gap-2">
+    <div className="flex w-full flex-col gap-2" {...props}>
       {showSuccess ? (
         <div className="text-katalog-black/70 bg-katalog-green-hover shadow-large animate-in fade-in zoom-in-95 flex flex-col gap-4 rounded-[16px] p-8 text-center font-medium duration-500">
           <p className="paragraph-20">Uspjeh!</p>
@@ -71,33 +71,46 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'fo
           </p>
         </div>
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          className={`flex w-full flex-col gap-2 sm:flex-row ${className}`}
-          {...props}
-        >
-          <Input
-            name="email"
-            type="email"
-            className="placeholder:text-katalog-black! shadow-large paragraph-16 lg:paragraph-20! h-14 w-full px-8! font-medium!"
-            placeholder="Tvoj email"
-            required
-            disabled={loading}
-          />
-          <Button
-            type="submit"
-            size="lg"
-            disabled={loading}
-            className="bg-katalog-blue-button paragraph-16! lg:paragraph-18! hover:bg-katalog-blue-button/80! shadow-large! h-14 cursor-pointer px-8! py-4.5! font-bold uppercase"
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className={`flex w-full flex-col gap-2 sm:flex-row ${className}`}
           >
-            {loading ? 'SLANJE...' : 'POŠALJI'}
-          </Button>
-        </form>
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem className="w-full space-y-0">
+                  <FormControl>
+                    <Input
+                      placeholder="Tvoj email"
+                      disabled={loading}
+                      className="placeholder:text-katalog-black! shadow-large paragraph-16 lg:paragraph-20! h-[54px] w-full px-8! font-medium! lg:h-[60px]"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-katalog-error px-2 pt-1" />
+                </FormItem>
+              )}
+            />
+            <Button
+              type="submit"
+              size="lg"
+              disabled={loading}
+              className="bg-katalog-blue-button paragraph-16! lg:paragraph-18! hover:bg-katalog-blue-button/80! shadow-large! h-[54px]! cursor-pointer px-8! py-4.5! font-bold uppercase lg:h-[60px]!"
+            >
+              {loading ? 'SLANJE...' : 'POŠALJI'}
+            </Button>
+          </form>
+        </Form>
       )}
 
-      {!showSuccess && message && (
-        <div className="text-katalog-error paragraph-16 animate-in slide-in-from-top-1 line-clamp-2 flex flex-col gap-2 px-2">
-          <p>{message.text} Probajte ponovo ili nam se javite za pomoć na suoikz@gmail.com</p>
+      {!showSuccess && serverError && (
+        <div className="text-katalog-error paragraph-16 animate-in slide-in-from-top-1 flex flex-col gap-2 px-2">
+          <p>
+            {serverError} Probajte ponovo ili nam se javite za pomoć na{' '}
+            <span className="underline">suoikz@gmail.com</span>
+          </p>
         </div>
       )}
     </div>
