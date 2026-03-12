@@ -159,22 +159,25 @@ body {
 
 @layer components {
   .rich-text-content h1 {
-    @apply h1 mb-6;
+    @apply h2 lg:h1 mb-6;
   }
   .rich-text-content h2 {
-    @apply h2 mt-4 mb-4;
+    @apply h3 lg:h2 mt-4 mb-4;
   }
   .rich-text-content h3 {
-    @apply h3 mt-3 mb-3;
+    @apply paragraph-20 lg:h3 mt-3 mb-3;
+  }
+  .rich-text-content h4 {
+    @apply paragraph-18 lg:paragraph-20 mt-2 mb-2;
   }
   .rich-text-content p {
-    @apply paragraph-16 last:mb-0;
+    @apply paragraph-14 lg:paragraph-16 last:mb-0;
   }
   .rich-text-content ul {
     @apply mb-4 list-disc pl-5;
   }
   .rich-text-content li {
-    @apply paragraph-16 mb-2;
+    @apply paragraph-14 lg:paragraph-16 mb-2;
   }
   .rich-text-content strong {
     @apply font-bold;
@@ -239,7 +242,7 @@ body {
 }
 
 @utility paragraph-20 {
-  @apply text-xl leading-[1.33] font-medium;
+  @apply text-xl leading-[1.33];
 }
 @utility paragraph-18 {
   @apply text-lg leading-[1.33];
