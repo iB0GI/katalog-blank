@@ -4,14 +4,14 @@ import Image from 'next/image'
 export default function AboutPage() {
   return (
     <section className="bg-katalog-white w-full">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 pt-6">
-        <div className="flex flex-col lg:flex-row  gap-32 lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-16 sm:px-6 lg:px-16 lg:pt-16">
+        <div className="flex flex-col-reverse gap-12 lg:flex-row lg:px-16 xl:gap-32">
           {/* LEFT */}
-          <div className="flex flex-col gap-6 max-w-[528px] flex-1">
-            <h1 className="h1">O Katalogu</h1>
+          <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[528px]">
+            <h1 className="h2 lg:h1">O Katalogu</h1>
 
-            <p className="paragraph-16">
-              zrada Kataloga prava i usluga za osobe s invaliditetom potaknuta je našim
+            <p className="paragraph-14 lg:paragraph-16">
+              Izrada Kataloga prava i usluga za osobe s invaliditetom potaknuta je našim
               dugogodišnjim iskustvom pružanja usluga osobama s invaliditetom kao i iskustvom
               suradnje sa brojnim pružateljima usluga različitih sektora. Kataloga sadrži popis
               prava i usluga koje osobe s invaliditetom mogu ostvariti na temelju svoga invaliditeta
@@ -40,13 +40,13 @@ export default function AboutPage() {
           </div>
 
           {/* RIGHT */}
-          <div className="flex flex-1">
+          <div className="flex flex-1 overflow-hidden rounded-[16px]">
             <Image
               src="/api/media/file/contact.png"
               alt="Kontakt"
               width={529}
               height={634}
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
               priority
             />
           </div>

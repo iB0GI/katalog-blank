@@ -56,16 +56,18 @@ export function FiltersSelect() {
           <Select value={currentStatus} onValueChange={(val) => handleUpdate('status', val)}>
             <SelectTrigger
               className={cn(
-                'paragraph-18! group flex h-12 w-full justify-between rounded-[12px] border-none px-4 py-2 font-bold shadow-none transition-colors focus:ring-0',
+                'paragraph-14! group flex h-10! w-full items-center justify-between',
+                'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',
+                'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
                 currentStatus
                   ? 'bg-katalog-black text-white'
-                  : 'text-katalog-black/70 bg-transparent',
+                  : 'bg-katalog-gray text-katalog-black/70',
               )}
             >
               <SelectValue placeholder="Status osobe" />
               <ChevronDownIcon
                 className={cn(
-                  'size-3 transition-all duration-300',
+                  'size-2 transition-all duration-300 lg:size-3',
                   'group-data-[state=open]:rotate-180',
                   currentStatus
                     ? 'fill-white text-white'
@@ -108,16 +110,18 @@ export function FiltersSelect() {
           <Select value={currentLocation} onValueChange={(val) => handleUpdate('location', val)}>
             <SelectTrigger
               className={cn(
-                'paragraph-18! group h-12 w-full rounded-[12px] border-none px-4 py-2 font-bold shadow-none transition-colors focus:ring-0',
-                currentLocation
+                'paragraph-14! group flex h-10! w-full items-center justify-between',
+                'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',
+                'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
+                currentStatus
                   ? 'bg-katalog-black text-white'
-                  : 'text-katalog-black/70 bg-transparent',
+                  : 'bg-katalog-gray text-katalog-black/70',
               )}
             >
               <SelectValue placeholder="Mjesto prebivališta" />
               <ChevronDownIcon
                 className={cn(
-                  'size-3 transition-all duration-300',
+                  'size-2 transition-all duration-300 lg:size-3',
                   'group-data-[state=open]:rotate-180',
                   currentLocation
                     ? 'fill-white text-white'

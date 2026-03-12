@@ -40,7 +40,7 @@ export function SearchPageItem<T extends SearchResultItem>({
 
   return (
     <div className="space-y-4">
-      <h2 className="paragraph-20 text-katalog-black font-bold">
+      <h2 className="paragraph-18 lg:paragraph-20 text-katalog-black font-semibold">
         {title} ({items.length})
       </h2>
       <div className="space-y-2">
@@ -52,18 +52,18 @@ export function SearchPageItem<T extends SearchResultItem>({
           >
             <div className="flex items-start justify-between gap-4">
               <div className="text-katalog-black/60 flex flex-1 flex-col gap-4 font-semibold">
-                <h3 className="paragraph-18">
+                <h3 className="paragraph-16 lg:paragraph-18 font-semibold">
                   {highlightSearchQuery(String(item[titleField]), query)}
                 </h3>
                 {item[descriptionField] && (
-                  <p className="paragraph-16 line-clamp-2">
+                  <p className="paragraph-14 lg:paragraph-16 line-clamp-2">
                     {renderDescription
                       ? renderDescription(item[descriptionField], query)
                       : highlightSearchText(item[descriptionField], query)}
                   </p>
                 )}
               </div>
-              <ArrowRightIcon className="text-katalog-black mt-1 size-4 flex-shrink-0" />
+              <ArrowRightIcon className="text-katalog-black mt-1 size-3.5 flex-shrink-0 lg:size-4" />
             </div>
           </Link>
         ))}

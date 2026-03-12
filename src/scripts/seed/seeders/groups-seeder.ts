@@ -10,7 +10,7 @@ export async function seedGroups() {
       naziv: 'Institucionalna i zakonska prava na temelju invaliditeta',
       slug: 'institucionalna-i-zakonska-prava',
     },
-    { naziv: 'Prava i usluge u zajednici', slug: 'prava-i-usluge' },
+    { naziv: 'Prava i usluge u zajednici', slug: 'prava-i-usluge-u-zajednici' },
     { naziv: 'Udruge osoba s invaliditetom u KAŽUP', slug: 'udruge-osoba-s-invaliditetom' },
   ]
 

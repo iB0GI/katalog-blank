@@ -33,37 +33,45 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <section className="bg-katalog-white">
-      <div className="mx-auto max-w-[1440px] px-6 pt-16 lg:px-16">
-        <div className="w-full lg:px-16">
-          <div className="flex max-w-[840px] flex-col gap-12">
+      <div className="mx-auto max-w-[1440px] px-5 pt-8 pb-16 sm:px-6 lg:px-16 lg:pt-16">
+        <div className="w-full sm:px-6 lg:px-16">
+          <div className="flex max-w-[640px] flex-col gap-8 lg:gap-12">
             <div className="flex flex-col gap-8">
               <Breadcrumb>
                 <BreadcrumbList>
                   <BreadcrumbItem>
-                    <BreadcrumbLink href="/">Katalog</BreadcrumbLink>
+                    <BreadcrumbLink
+                      className="paragraph-12 lg:paragraph-14 text-katalog-black/70 font-medium"
+                      href="/"
+                    >
+                      Katalog
+                    </BreadcrumbLink>
                   </BreadcrumbItem>
                   <BreadcrumbSeparator />
-                  <BreadcrumbItem className="paragraph-14 text-katalog-black/70 font-semibold">
+                  <BreadcrumbItem className="paragraph-12 lg:paragraph-14 text-katalog-black/70 font-bold">
                     {cat.naziv}
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <div className="flex flex-row items-center gap-4">
-                {cat.icon && (
-                  <div className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-md p-2`}>
-                    {/* TODO : add placeholder */}
-                    <Image
-                      src={cat.icon.url || ''}
-                      alt={cat.icon.alt || 'Category icon'}
-                      width={Number(cat.icon.width) || 24}
-                      height={Number(cat.icon.height) || 24}
-                      className="size-8 object-contain"
-                    />
-                  </div>
-                )}
-                <h1 className="h2">{cat.naziv}</h1>
+              <div className="flex flex-col gap-4 lg:gap-8">
+                <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center">
+                  {cat.icon && (
+                    <div
+                      className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-[8px] p-2`}
+                    >
+                      <Image
+                        src={cat.icon.url}
+                        alt={cat.icon.alt || cat.naziv || 'Category icon'}
+                        width={Number(cat.icon.width) || 24}
+                        height={Number(cat.icon.height) || 24}
+                        className="size-8 object-contain"
+                      />
+                    </div>
+                  )}
+                  <h1 className="h3 lg:h2">{cat.naziv}</h1>
+                </div>
+                {cat.opis && <RichText lexicalData={cat.opis} />}
               </div>
-              {cat.opis && <RichText lexicalData={cat.opis} />}
             </div>
             <div className="flex flex-col gap-2">
               {services.length > 0 ? (
@@ -71,9 +79,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   <Link
                     key={item.slug}
                     href={`/${category}/${item.slug}`}
-                    className="paragraph-16 bg-katalog-gray hover:bg-accent flex flex-row items-center gap-2 rounded-[16px] border border-transparent p-4 font-medium"
+                    className="paragraph-14 lg:paragraph-16 bg-katalog-gray hover:bg-accent flex flex-row items-center gap-2 rounded-[16px] border border-transparent p-3.5 font-medium lg:p-4"
                   >
-                    <ArrowRightIcon className="size-3" />
+                    <ArrowRightIcon className="size-2.5 lg:size-3" />
                     {item.naziv}
                   </Link>
                 ))

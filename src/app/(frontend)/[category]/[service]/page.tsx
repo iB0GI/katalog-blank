@@ -21,6 +21,8 @@ import { ExternalLinkIcon } from '@/components/icons/external-link'
 import { ServiceSidebarNav } from '@/components/service-sidebar-nav'
 import { ShareDialog } from '@/components/share-dialog'
 import { PrintButton } from '@/components/print-button'
+import { cn } from '@/lib/utils'
+import { MobileServiceAccordion } from '@/components/mobile-services-accordion'
 
 interface ServicePageProps {
   params: Promise<{
@@ -54,28 +56,40 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <section className="bg-katalog-white">
-      <div className="mx-auto max-w-[1440px] px-6 pt-16 lg:px-16">
-        <div className="flex flex-col gap-4 lg:flex-row">
-          <div className="flex min-w-[416px] flex-col gap-8">
+      <div className="mx-auto max-w-[1440px] pt-8 pb-16 sm:px-6 lg:px-16 lg:pt-16">
+        <div className="flex flex-col gap-8 xl:flex-row xl:gap-4">
+          <div className="hidden w-full flex-col gap-8 px-5 sm:px-0 xl:flex xl:max-w-[416px]">
             <div className="flex flex-row items-center gap-4">
               {cat.icon && (
-                <div className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-md p-2`}>
+                <div
+                  className={`${groupColor ?? 'bg-katalog-gray/20'} shrink-0 rounded-[8px] p-1 lg:p-2`}
+                >
                   {/* TODO : add placeholder */}
                   <Image
                     src={cat.icon.url || ''}
                     alt={cat.icon.alt || 'Category icon'}
                     width={Number(cat.icon.width) || 24}
                     height={Number(cat.icon.height) || 24}
-                    className="size-8 object-contain"
+                    className="size-6 object-contain lg:size-8"
                   />
                 </div>
               )}
-              <h2 className="paragraph-18 font-bold">{cat.naziv}</h2>
+              <h2 className="paragraph-16 lg:paragraph-18 font-bold">{cat.naziv}</h2>
             </div>
 
             <ServiceSidebarNav
               services={allServices}
-              category={category}
+              categorySlug={cat.grupacija_slug}
+              activeServiceSlug={service}
+              groupColor={groupColor}
+              groupLightColor={groupLightColor}
+            />
+          </div>
+
+          <div className="flex w-full flex-col gap-8 px-5 sm:px-2 xl:hidden">
+            <MobileServiceAccordion
+              cat={cat}
+              services={allServices}
               activeServiceSlug={service}
               groupColor={groupColor}
               groupLightColor={groupLightColor}
@@ -83,7 +97,13 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
 
           <article
-            className={`bg-katalog-white ${groupBorderColor} flex flex-1 flex-col gap-8 rounded-[32px] border-8 px-16 py-12`}
+            className={cn(
+              'bg-katalog-white flex flex-1 flex-col gap-8 rounded-none border-t-8 border-b-8 p-5',
+              'sm:rounded-[24px] sm:border-8 sm:px-6 sm:py-8',
+              'lg:rounded-[32px] lg:px-12 lg:py-10',
+              'xl:px-16 xl:py-12',
+              groupBorderColor,
+            )}
           >
             <div className="bg-katalog-gray hidden rounded-[16px] p-4 print:block">
               <p className="paragraph-14 font-semibold">
@@ -92,9 +112,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </div>
             {(text && (
               <div className="w-full">
-                <div className="flex w-full flex-row items-center justify-between">
+                <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-6 lg:flex-row">
                   <Breadcrumb>
-                    <BreadcrumbList className="paragraph-14 text-katalog-black/70 font-semibold">
+                    <BreadcrumbList className="paragraph-12! lg:paragraph-14! text-katalog-black/70 font-semibold">
                       <BreadcrumbItem>
                         <BreadcrumbLink href="/">Katalog</BreadcrumbLink>
                       </BreadcrumbItem>
@@ -103,7 +123,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         <BreadcrumbLink href={`/${category}`}>{cat.naziv}</BreadcrumbLink>
                       </BreadcrumbItem>
                       <BreadcrumbSeparator />
-                      <BreadcrumbItem>{currentService.naziv}</BreadcrumbItem>
+                      <BreadcrumbItem className="text-katalog-black/70 font-bold">
+                        {currentService.naziv}
+                      </BreadcrumbItem>
                     </BreadcrumbList>
                   </Breadcrumb>
                   <div className="flex flex-row gap-3">
@@ -113,17 +135,16 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </div>
 
                 {text && (
-                  <section className="mt-8 space-y-8">
-                    <h2 className="h2">{text.naslov}</h2>
-                    <div className="flex flex-row gap-4 print:hidden">
-                      {/* TODO - Add scroll to contact */}
+                  <section className="mt-8 flex flex-col gap-8">
+                    <h2 className="h3 lg:h2">{text.naslov}</h2>
+                    <div className="flex flex-wrap gap-x-4 gap-y-4 lg:flex-row print:hidden">
                       {providers.length > 0 && (
                         <a href="#kontakt">
                           <Button
                             variant="secondary"
-                            className={`${groupLightColor} hover:bg-katalog-blue paragraph-14 w-fit cursor-pointer gap-2 rounded-[12px] px-4 py-2 font-semibold`}
+                            className={`${groupLightColor} hover:bg-katalog-blue paragraph-12 lg:paragraph-14 w-fit cursor-pointer gap-2 rounded-[12px] px-4 py-2 font-semibold`}
                           >
-                            <PhoneIcon className="size-3.5" />
+                            <PhoneIcon className="size-3 lg:size-3.5" />
                             Kontakt za više informacija
                           </Button>
                         </a>
@@ -133,10 +154,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         <Button
                           asChild
                           variant="secondary"
-                          className={`${groupLightColor} hover:bg-katalog-blue paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
+                          className={`${groupLightColor} hover:bg-katalog-blue paragraph-12 lg:paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
                         >
                           <Link href={text.link} target="_blank" rel="noopener noreferrer">
-                            <ExternalLinkIcon className="size-3.5" />
+                            <ExternalLinkIcon className="size-3 lg:size-3.5" />
                             Službeni članak
                           </Link>
                         </Button>
@@ -150,19 +171,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         providers.map((p) => (
                           <TextContactCard
                             key={p.id}
-                            institucija={p.institucija || ''}
-                            adresa={p.adresa || ''}
-                            mjesto={p.mjesto || ''}
-                            predsjednik={p.predsjednik || ''}
-                            tajnik={p.tajnica || ''}
-                            postanskiBroj={p['postanski-broj'] || ''}
-                            uvjetiPružanjaUsluge={p['uvjeti-pruzanja-usluge'] || null}
-                            radnoVrijemeTekst={p['radno-vrijeme-tekst'] || null}
-                            telefon={p.telefon || ''}
-                            telefon2={p['telefon-2'] || ''}
-                            fax={p.fax || ''}
-                            mail={p.mail || ''}
-                            link={p.link || ''}
+                            institucija={p.institucija}
+                            adresa={p.adresa}
+                            mjesto={p.mjesto}
+                            predsjednik={p.predsjednik}
+                            tajnik={p.tajnica}
+                            postanskiBroj={p['postanski-broj']}
+                            uvjetiPružanjaUsluge={p['uvjeti-pruzanja-usluge']}
+                            radnoVrijemeTekst={p['radno-vrijeme-tekst']}
+                            telefon={p.telefon}
+                            telefon2={p['telefon-2']}
+                            fax={p.fax}
+                            mail={p.mail}
+                            link={p.link}
                           />
                         ))}
                     </div>

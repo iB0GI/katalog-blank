@@ -79,23 +79,25 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
 
   return (
     <div className="bg-katalog-white pb-20">
-      <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 lg:px-32">
+      <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-6 lg:px-32 lg:pt-16">
         <div className="mb-8 flex flex-col gap-4">
-          <h1 className="h2">
+          <h1 className="h3 lg:h2">
             Rezultati za "<span className="font-bold">{query}</span>"
           </h1>
-          <p className="paragraph-18 text-katalog-black/60 font-bold">
+          <p className="paragraph-16 lg:paragraph-18 text-katalog-black/60 font-bold">
             {results.totalMatches} {results.totalMatches === 1 ? 'rezultat' : 'rezultata'}
           </p>
         </div>
 
         {results.totalMatches === 0 ? (
           <div className="py-12 text-center">
-            <p className="paragraph-20 text-katalog-black/60">Nema rezultata.</p>
+            <p className="paragraph-18 lg:paragraph-20 text-katalog-black/60 font-medium">
+              Nema rezultata.
+            </p>
           </div>
         ) : (
           <>
-            <div className="space-y-10">
+            <div className="space-y-8 lg:space-y-10">
               {/* Categories Section */}
               {results.categories.length > 0 && (
                 <SearchPageItem

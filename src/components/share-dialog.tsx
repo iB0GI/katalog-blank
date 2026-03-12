@@ -70,7 +70,7 @@ export function ShareDialog() {
           <ShareIcon className="size-4.5" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-[528px] gap-0! rounded-[40px] p-12 [&>button]:hidden">
+      <DialogContent className="max-w-[528px] gap-0! rounded-[28px] p-8 sm:p-10 lg:rounded-[40px] lg:p-12 [&>button]:hidden">
         <DialogHeader className="gap-0">
           <DialogTitle className="h2! text-left font-bold">Podijeli</DialogTitle>
           <DialogClose>

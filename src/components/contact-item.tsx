@@ -27,20 +27,19 @@ export function ContactItem({ children, value }: ContactItemProps) {
     <div className="bg-katalog-white flex items-center justify-between rounded-[8px] p-4">
       <div className="flex items-center gap-2">
         {children}
-        <span className="paragraph-14 line-clamp-2 font-semibold">{value}</span>
+        <span className="paragraph-12 lg:paragraph-14 line-clamp-2 font-semibold">{value}</span>
       </div>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
             variant="ghost"
-            size="icon-xs"
-            className="cursor-pointer p-0"
+            className="size-3! cursor-pointer p-0 lg:size-3.5!"
             onClick={handleCopy}
           >
             {copied ? (
-              <Check className="size-3.5 text-green-600" />
+              <Check className="size-3 text-green-600 lg:size-3.5" />
             ) : (
-              <CopyIcon className="size-3.5" />
+              <CopyIcon className="size-3 lg:size-3.5" />
             )}
           </Button>
         </TooltipTrigger>

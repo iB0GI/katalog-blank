@@ -13,29 +13,29 @@ import Link from 'next/link'
 export default function ContactPage() {
   return (
     <section className="bg-katalog-katalog-bg-katalog-white w-full">
-      <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-6 lg:px-16">
-        <div className="flex flex-col gap-16 lg:flex-row lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-16 sm:px-6 lg:px-16 lg:pt-16">
+        <div className="flex flex-col gap-4 lg:gap-8 lg:px-16 xl:flex-row xl:gap-16">
           {/* LEFT */}
           <div className="flex flex-col gap-8 lg:min-w-[560px]">
             <div className="flex flex-col gap-4">
-              <h1 className="h1">Kontakt</h1>
-              <p className="paragraph-16">
+              <h1 className="h2 lg:h1">Kontakt</h1>
+              <p className="paragraph-14 lg:paragraph-16 text-katalog-black/70 font-medium">
                 Za bilo kakve upite ili prijedloge slobodno nam se obratite.
               </p>
             </div>
             <TooltipProvider>
               <div className="bg-katalog-gray w-full rounded-[16px] p-6">
-                <div className="mb-4 flex items-center">
-                  <h3 className="paragraph-16">
+                <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-2">
+                  <h3 className="paragraph-14 lg:paragraph-16 font-medium">
                     Savez Udruga osoba sa invaliditetom Karlovačke županije
                   </h3>
-                  <Button variant="ghost" size="icon-sm" className="shrink-0" asChild>
+                  <Button variant="ghost" className="size-4.5! cursor-pointer p-0!" asChild>
                     <Link href="https://suoikz.hr" target="_blank" rel="noopener noreferrer">
-                      <ExternalLinkIcon className="fill-katalog-black size-3.5" />
+                      <ExternalLinkIcon className="size-3.5" />
                     </Link>
                   </Button>
                 </div>
-                <div className="mb-27 space-y-3">
+                <div className="text-katalog-black/70 mb-8 space-y-3 font-semibold lg:mb-27">
                   <div className="flex items-center gap-2">
                     <MapPinIcon className="size-3.5" />
                     <span>Banjavčićeva 20, 47000 Karlovac</span>
@@ -46,18 +46,18 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:gap-4">
                   <ContactItem value="047/615-062">
-                    <PhoneIcon className="size-3.5" />
+                    <PhoneIcon className="size-3 lg:size-3.5" />
                   </ContactItem>
                   <ContactItem value="047/612- 820">
-                    <PhoneIcon className="size-3.5" />
+                    <PhoneIcon className="size-3 lg:size-3.5" />
                   </ContactItem>
                   <ContactItem value="047/615-062">
-                    <PrinterIcon className="size-3.5" />
+                    <PrinterIcon className="size-3 lg:size-3.5" />
                   </ContactItem>
                   <ContactItem value="suoikz@gmail.com">
-                    <MailIcon className="size-3.5" />
+                    <MailIcon className="size-3 lg:size-3.5" />
                   </ContactItem>
                 </div>
               </div>

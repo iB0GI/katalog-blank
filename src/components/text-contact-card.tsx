@@ -9,49 +9,61 @@ import { PhoneIcon } from '@/components/icons/phone'
 import { PrinterIcon } from '@/components/icons/printer'
 import { MailIcon } from '@/components/icons/mail'
 import { UserIcon } from '@/components/icons/user'
+import { cn } from '@/lib/utils'
 
 interface TextContactCardProps {
-  institucija?: string
-  adresa?: string
-  mjesto?: string
-  postanskiBroj?: string
-  predsjednik: string
-  tajnik: string
-  uvjetiPružanjaUsluge: SerializedEditorState | null
-  radnoVrijemeTekst: SerializedEditorState | null
-  telefon?: string
-  telefon2?: string
-  fax?: string
-  mail?: string
-  link?: string
+  institucija?: string | null
+  adresa?: string | null
+  mjesto?: string | null
+  postanskiBroj?: string | null
+  predsjednik?: string | null
+  tajnik?: string | null
+  uvjetiPružanjaUsluge?: SerializedEditorState | null
+  radnoVrijemeTekst?: SerializedEditorState | null
+  telefon?: string | null
+  telefon2?: string | null
+  fax?: string | null
+  mail?: string | null
+  link?: string | null
 }
 
 export function TextContactCard({
-  institucija,
-  adresa,
-  mjesto,
-  postanskiBroj,
-  predsjednik,
-  tajnik,
-  uvjetiPružanjaUsluge,
-  radnoVrijemeTekst,
-  telefon,
-  telefon2,
-  fax,
-  mail,
-  link,
+  institucija = '',
+  adresa = '',
+  mjesto = '',
+  postanskiBroj = '',
+  predsjednik = '',
+  tajnik = '',
+  uvjetiPružanjaUsluge = null,
+  radnoVrijemeTekst = null,
+  telefon = '',
+  telefon2 = '',
+  fax = '',
+  mail = '',
+  link = '',
 }: TextContactCardProps) {
-  const fullAddress = [adresa, postanskiBroj, mjesto].filter(Boolean).join(', ')
+  const fullAddress = [adresa, postanskiBroj, mjesto]
+    .filter((val): val is string => Boolean(val))
+    .join(', ')
 
   return (
     <TooltipProvider>
       <div className="bg-katalog-gray flex w-full flex-col gap-6 rounded-[16px] p-6">
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <h3 className="paragraph-18 font-bold">{institucija}</h3>
+          <div
+            className={cn(
+              'flex flex-wrap items-center gap-x-2 gap-y-2',
+              'lg:flex-row lg:items-center',
+            )}
+          >
+            {institucija && (
+              <h3 className="paragraph-16 lg:paragraph-18 leading-tight font-bold">
+                {institucija}
+              </h3>
+            )}
 
             {link && (
-              <Button variant="ghost" size="icon" className="shrink-0" asChild>
+              <Button variant="ghost" className="size-4.5! cursor-pointer p-0!" asChild>
                 <a href={link} target="_blank" rel="noopener noreferrer">
                   <ExternalLinkIcon className="size-3.5" />
                 </a>
@@ -59,49 +71,57 @@ export function TextContactCard({
             )}
           </div>
 
-          <div className="flex flex-row gap-4">
+          <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 lg:gap-x-6')}>
             {fullAddress && (
-              <div className="text-katalog-black/70 flex items-center gap-2">
-                <MapPinIcon className="size-3" />
-                <span className="paragraph-14 font-semibold">{fullAddress}</span>
+              <div className="text-katalog-black/70 flex items-start gap-2 lg:items-center">
+                <MapPinIcon className="mt-1 size-2.5 shrink-0 lg:mt-0 lg:size-3" />
+                <span className="paragraph-12 lg:paragraph-14 font-semibold">{fullAddress}</span>
               </div>
             )}
-            {predsjednik && (
-              <div className="text-katalog-black/70 flex items-center gap-2">
-                <UserIcon className="size-3" />
-                <span className="paragraph-14 font-semibold">{predsjednik}</span>
-              </div>
-            )}
-            {tajnik && (
-              <div className="text-katalog-black/70 flex items-center gap-2">
-                <UserIcon className="size-3" />
-                <span className="paragraph-14 font-semibold">{tajnik}</span>
-              </div>
-            )}
+
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {predsjednik && (
+                <div className="text-katalog-black/70 flex items-center gap-2">
+                  <UserIcon className="size-2.5 shrink-0 lg:size-3" />
+                  <span className="paragraph-12 lg:paragraph-14 font-semibold">
+                    Predsjednik: {predsjednik}
+                  </span>
+                </div>
+              )}
+
+              {tajnik && (
+                <div className="text-katalog-black/70 flex items-center gap-2">
+                  <UserIcon className="size-2.5 shrink-0 lg:size-3" />
+                  <span className="paragraph-12 lg:paragraph-14 font-semibold">
+                    Tajnik: {tajnik}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:gap-4">
           {telefon && (
             <ContactItem value={telefon}>
-              <PhoneIcon className="size-3.5" />
+              <PhoneIcon className="size-3 lg:size-3.5" />
             </ContactItem>
           )}
 
           {telefon2 && (
             <ContactItem value={telefon2}>
-              <PhoneIcon className="size-3.5" />
+              <PhoneIcon className="size-3 lg:size-3.5" />
             </ContactItem>
           )}
 
           {fax && (
             <ContactItem value={fax}>
-              <PrinterIcon className="size-3.5" />
+              <PrinterIcon className="size-3 lg:size-3.5" />
             </ContactItem>
           )}
 
           {mail && (
             <ContactItem value={mail}>
-              <MailIcon className="size-3.5" />
+              <MailIcon className="size-3 lg:size-3.5" />
             </ContactItem>
           )}
         </div>

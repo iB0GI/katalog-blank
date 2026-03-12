@@ -9,7 +9,7 @@ interface Service {
 
 interface ServiceSidebarNavProps {
   services: Service[]
-  category: string
+  categorySlug: string
   activeServiceSlug: string
   groupColor: string
   groupLightColor: string
@@ -17,7 +17,7 @@ interface ServiceSidebarNavProps {
 
 export function ServiceSidebarNav({
   services,
-  category,
+  categorySlug,
   activeServiceSlug,
   groupColor,
   groupLightColor,
@@ -26,7 +26,7 @@ export function ServiceSidebarNav({
     <div className="flex flex-col gap-2">
       {services.length > 0 ? (
         services.map((item) => {
-          const href = `/${category}/${item.slug}`
+          const href = `/${categorySlug}/${item.slug}`
           const isActive = item.slug === activeServiceSlug
 
           return (
@@ -34,7 +34,7 @@ export function ServiceSidebarNav({
               key={item.slug}
               href={href}
               className={cn(
-                'paragraph-16 items-center gap-2 rounded-[16px] border p-4 font-medium transition-colors',
+                'paragraph-14 lg:paragraph-16 items-center gap-2 rounded-[16px] border p-4 font-medium transition-colors',
                 isActive
                   ? `${groupLightColor} flex flex-row-reverse justify-between border-transparent`
                   : 'bg-katalog-gray hover:bg-accent flex flex-row border-transparent',
