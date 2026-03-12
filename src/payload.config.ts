@@ -13,6 +13,7 @@ import { Providers } from './collections/Providers/config'
 import { Services } from './collections/Services/config'
 import { Texts } from './collections/Texts/config'
 import { Media } from './collections/Media'
+import { Legal } from './collections/Legal/config'
 import { env } from '@/lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -39,7 +40,17 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Media, Categories, Groups, PersonStatuses, Providers, Services, Texts],
+  collections: [
+    Users,
+    Media,
+    Categories,
+    Groups,
+    PersonStatuses,
+    Providers,
+    Services,
+    Texts,
+    Legal,
+  ],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature()],
   }),

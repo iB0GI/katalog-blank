@@ -75,6 +75,7 @@ export interface Config {
     pruzatelji: Pruzatelji;
     'prava-usluge': PravaUsluge;
     tekst: Tekst;
+    legal: Legal;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +91,7 @@ export interface Config {
     pruzatelji: PruzateljiSelect<false> | PruzateljiSelect<true>;
     'prava-usluge': PravaUslugeSelect<false> | PravaUslugeSelect<true>;
     tekst: TekstSelect<false> | TekstSelect<true>;
+    legal: LegalSelect<false> | LegalSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -332,6 +334,32 @@ export interface PravaUsluge {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal".
+ */
+export interface Legal {
+  id: number;
+  type: 'privacy' | 'terms' | 'cookie';
+  naziv: string;
+  tekst: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -385,6 +413,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tekst';
         value: number | Tekst;
+      } | null)
+    | ({
+        relationTo: 'legal';
+        value: number | Legal;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -548,6 +580,17 @@ export interface TekstSelect<T extends boolean = true> {
   link?: T;
   'status-osobe'?: T;
   pruzatelji?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal_select".
+ */
+export interface LegalSelect<T extends boolean = true> {
+  type?: T;
+  naziv?: T;
+  tekst?: T;
   updatedAt?: T;
   createdAt?: T;
 }
