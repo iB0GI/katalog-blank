@@ -49,7 +49,7 @@ export async function generateMetadata({ searchParams }: SearchPageParams): Prom
   }
 }
 
-function highlightSearchText(lexicalText: any, query: string) {
+function highlightSearchText(lexicalText: unknown, query: string) {
   const plainText = extractTextFromLexical(lexicalText)
   const contextText = extractMatchText(plainText, query)
   return highlightSearchQuery(contextText, query)
@@ -102,7 +102,7 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
       <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-6 lg:px-32 lg:pt-16">
         <div className="mb-8 flex flex-col gap-4">
           <h1 className="h3 lg:h2">
-            Rezultati za "<span className="font-bold">{query}</span>"
+            Rezultati za &quot;<span className="font-bold">{query}</span>&quot;
           </h1>
           <p className="paragraph-16 lg:paragraph-18 text-katalog-black/60 font-bold">
             {results.totalMatches} {results.totalMatches === 1 ? 'rezultat' : 'rezultata'}

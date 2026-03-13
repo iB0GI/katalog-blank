@@ -6,7 +6,6 @@ import { extractMatchText } from '@/utils/extract-match-text'
 
 interface SearchResultItem {
   id: number | string
-  [key: string]: any
 }
 
 interface SearchPageItemProps<T extends SearchResultItem> {
@@ -16,10 +15,10 @@ interface SearchPageItemProps<T extends SearchResultItem> {
   descriptionField: keyof T
   query: string
   getHref: (item: T) => string
-  renderDescription?: (value: any, query: string) => React.ReactNode
+  renderDescription?: (value: unknown, query: string) => React.ReactNode
 }
 
-function highlightSearchText(lexicalText: any, query: string) {
+function highlightSearchText(lexicalText: unknown, query: string) {
   const plainText = extractTextFromLexical(lexicalText)
   const contextText = extractMatchText(plainText, query)
   return highlightSearchQuery(contextText, query)

@@ -12,7 +12,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { ChevronDownIcon } from '@/components/icons/chevron-down'
-import { Button } from '@/components/ui/button'
 import { LOCATIONS, DISABILITY_TYPES } from '@/lib/constants'
 import { z } from 'zod'
 

@@ -12,7 +12,7 @@ export function filterByQuery<T>(items: T[], query: string, config: FilterConfig
       const directMatch = textContains(directValue, query)
 
       const textValue = item[config.textField]
-      const textMatch = textContains(extractTextFromLexical(textValue as any), query)
+      const textMatch = textContains(extractTextFromLexical(textValue), query)
 
       return directMatch || textMatch
     })

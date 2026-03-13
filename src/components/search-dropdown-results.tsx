@@ -43,7 +43,7 @@ export function SearchDropdownResults({
   if (!hasResults) {
     return (
       <div className="text-katalog-black/60 p-4 text-center">
-        <p className="paragraph-16">Nema rezultata za "{query}"</p>
+        <p className="paragraph-16">Nema rezultata za &quot;{query}&quot;</p>
       </div>
     )
   }

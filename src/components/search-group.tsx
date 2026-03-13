@@ -6,6 +6,9 @@ import { SearchIcon } from '@/components/icons/search'
 import { XIcon } from '@/components/icons/x'
 import { InputGroup, InputGroupInput, InputGroupButton } from '@/components/ui/input-group'
 import { SearchDropdownResults } from '@/components/search-dropdown-results'
+import type { CategorySummary } from '@/collections/Categories/types'
+import type { ProviderSearchResult } from '@/collections/Providers/types'
+import type { TekstSearchResult } from '@/collections/Texts/types'
 
 interface SearchGroupProps {
   className?: string
@@ -15,12 +18,18 @@ interface SearchGroupProps {
 
 export function SearchGroup({ className, inputClassName, placeholder }: SearchGroupProps) {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState({ categories: [], providers: [], texts: [] })
+  type SearchResults = {
+    categories: CategorySummary[]
+    providers: ProviderSearchResult[]
+    texts: TekstSearchResult[]
+  }
+  const emptyResults: SearchResults = { categories: [], providers: [], texts: [] }
+  const [results, setResults] = useState<SearchResults>(emptyResults)
   const [isOpen, setIsOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const searchRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
-  const searchCache = useRef(new Map<string, any>())
+  const searchCache = useRef(new Map<string, SearchResults>())
   const reactId = useId()
   const resultsId = `search-results-${reactId.replace(/:/g, '')}`
 
@@ -32,8 +41,9 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
       return
     }
 
-    if (searchCache.current.has(trimmed)) {
-      setResults(searchCache.current.get(trimmed))
+    const cached = searchCache.current.get(trimmed)
+    if (cached) {
+      setResults(cached)
       setIsOpen(true)
       return
     }

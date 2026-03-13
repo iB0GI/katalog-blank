@@ -55,7 +55,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'di
           : data.message || 'Došlo je do pogreške.'
 
       setServerError(errorText)
-    } catch (err) {
+    } catch {
       setServerError('Greška u povezivanju.')
     } finally {
       setLoading(false)

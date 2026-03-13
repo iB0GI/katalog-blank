@@ -20,7 +20,7 @@ export function NewsletterDiv({ className, ...props }: React.ComponentProps<'div
               Pretplatom dajete privolu za primanje e-novosti. Odjaviti se možete bilo kada klikom
               na link za odjavu u našim mailovima. Više informacija pogledajte{' '}
               <Link href="/politika-kolacica" className="underline" aria-label="Politika kolačića">
-                politiku kolačića
+                ovdje
               </Link>
             </p>
           </div>
