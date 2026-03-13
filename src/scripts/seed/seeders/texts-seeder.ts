@@ -181,6 +181,22 @@ const SERVICE_LINKS: Record<string, string> = {
   'Sportske aktivnosti za osobe s invaliditetom': 'https://www.labrador.hr',
 }
 
+/** Service naziv -> status-osobe naziv. Used when seeding text.status-osobe for filter. */
+const SERVICE_STATUS_NAZIV: Record<string, string> = {
+  'Sport za osobe s oštećenjem vida': 'Osoba oštećena vida',
+  'Potpora gluhoj i nagluhu zajednici': 'Osoba oštećena sluha',
+  'Potpora osobama s intelektualnim teškoćama': 'Osoba s intelektualnim teškoćama',
+  'Potpora spinalno ozlijeđenima': 'Osoba s tjelesnim invaliditetom',
+  'Potpora djeci i obiteljima': 'Dijete s teškoćama u razvoju',
+  'Inkluzivno obrazovanje': 'Dijete s teškoćama u razvoju',
+  'Poticaji za obrazovanje': 'Dijete s teškoćama u razvoju',
+  'Dopunski doplatak za skrb': 'Roditelj njegovatelj',
+  'Naknada za pomoć i njegu': 'Roditelj njegovatelj',
+  'Informacije i zagovaranje prava': 'Član obitelji osobe s invaliditetom',
+}
+
+const DEFAULT_STATUS_NAZIV = 'Osoba s invaliditetom'
+
 function getTextContent(serviceNaziv: string): string[] {
   return (
     SERVICE_TEXTS[serviceNaziv] ?? [
@@ -217,6 +233,46 @@ export async function seedTextLinks() {
     updated++
   }
   console.log(`✅ Text links seeded (${updated} updated)`)
+}
+
+/**
+ * Links texts to status-osobe so the status filter works. Skips texts that already have status.
+ */
+export async function seedTextStatusLinks() {
+  const payload = await getPayload({ config })
+
+  const { docs: texts } = await payload.find({
+    collection: 'tekst',
+    limit: 500,
+    depth: 1,
+    overrideAccess: true,
+  })
+
+  const { docs: statuses } = await payload.find({
+    collection: 'status-osobe',
+    limit: 50,
+    depth: 0,
+  })
+
+  const statusByNaziv = new Map(statuses.map((s) => [s.naziv, s.id]))
+  const defaultStatusId = statusByNaziv.get(DEFAULT_STATUS_NAZIV)
+
+  let updated = 0
+  for (const t of texts) {
+    if (t['status-osobe']) continue
+    const rel = t['prava-i-usluge']
+    const serviceNaziv: string | null =
+      typeof rel === 'object' && rel && 'naziv' in rel
+        ? (rel as { naziv: string }).naziv
+        : null
+    if (!serviceNaziv) continue
+    const statusNaziv = SERVICE_STATUS_NAZIV[serviceNaziv] ?? DEFAULT_STATUS_NAZIV
+    const statusId = statusByNaziv.get(statusNaziv) ?? defaultStatusId
+    if (!statusId) continue
+    await payload.update({ collection: 'tekst', id: t.id, data: { 'status-osobe': statusId } })
+    updated++
+  }
+  console.log(`✅ Text status links seeded (${updated} updated)`)
 }
 
 /**

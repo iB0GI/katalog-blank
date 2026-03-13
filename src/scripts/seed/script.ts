@@ -6,7 +6,7 @@ import { seedPersonStatuses } from './seeders/person-statuses-seeder'
 import { seedProviderTextLinks } from './seeders/provider-text-links-seeder'
 import { seedProviders } from './seeders/providers-seeder'
 import { seedServices } from './seeders/services-seeder'
-import { seedTextLinks, seedTexts } from './seeders/texts-seeder'
+import { seedTextLinks, seedTexts, seedTextStatusLinks } from './seeders/texts-seeder'
 
 async function main() {
   try {
@@ -18,6 +18,7 @@ async function main() {
     await seedProviders()
     await seedTexts()
     await seedTextLinks()
+    await seedTextStatusLinks()
     await seedProviderTextLinks()
     await seedLegal()
     process.exit(0)
