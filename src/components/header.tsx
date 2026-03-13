@@ -22,7 +22,11 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
 
   return (
     <HeaderScrollWrapper>
-      <nav className={`bg-katalog-white sticky top-0 z-50 ${className}`} {...props}>
+      <nav
+        aria-label="Zaglavlje"
+        className={`bg-katalog-white sticky top-0 z-50 ${className}`}
+        {...props}
+      >
         <div className="bg-katalog-white mx-auto max-w-[1440px] px-5 py-4 sm:px-6 lg:px-16 lg:py-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
@@ -42,10 +46,10 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
               </div>
 
               <div className="hidden items-center gap-4 lg:flex">
-                <Button variant="outline" size="lg" className="shadow-large font-semibold">
+                <Button asChild variant="outline" size="lg" className="shadow-large font-semibold">
                   <Link href="/o-katalogu">O katalogu</Link>
                 </Button>
-                <Button variant="outline" size="lg" className="shadow-large font-semibold">
+                <Button asChild variant="outline" size="lg" className="shadow-large font-semibold">
                   <Link href="/kontakt">Kontakt</Link>
                 </Button>
               </div>

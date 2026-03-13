@@ -48,8 +48,13 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="hr">
       <body>
+        <a href="#main-content" className="skip-link">
+          Preskoči na sadržaj
+        </a>
         <Header className={inter.className} />
-        <main className={inter.className}>{children}</main>
+        <main id="main-content" className={inter.className} tabIndex={-1}>
+          {children}
+        </main>
         <Footer className={inter.className} />
       </body>
     </html>

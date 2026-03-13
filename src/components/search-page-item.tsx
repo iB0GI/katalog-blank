@@ -38,9 +38,13 @@ export function SearchPageItem<T extends SearchResultItem>({
     return null
   }
 
+  const headingId = `search-section-${title.replace(/\s+/g, '-').toLowerCase()}`
   return (
-    <div className="space-y-4">
-      <h2 className="paragraph-18 lg:paragraph-20 text-katalog-black font-semibold">
+    <section
+      aria-labelledby={headingId}
+      className="space-y-4"
+    >
+      <h2 id={headingId} className="paragraph-18 lg:paragraph-20 text-katalog-black font-semibold">
         {title} ({items.length})
       </h2>
       <div className="space-y-2">
@@ -68,6 +72,6 @@ export function SearchPageItem<T extends SearchResultItem>({
           </Link>
         ))}
       </div>
-    </div>
+    </section>
   )
 }

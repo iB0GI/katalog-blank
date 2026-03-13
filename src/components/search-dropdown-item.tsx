@@ -28,8 +28,10 @@ export function SearchDropdownItem({
   return (
     <li>
       <button
+        type="button"
         onClick={onClick}
         className="hover:bg-katalog-gray/30 w-full px-4 py-3 text-left transition-colors"
+        aria-label={`Odaberi ${title}`}
       >
         <div className="flex items-start justify-between gap-4">
           <p className="paragraph-16 text-katalog-black font-semibold">

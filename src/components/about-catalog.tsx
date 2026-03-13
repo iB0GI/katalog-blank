@@ -18,7 +18,7 @@ export function AboutCatalog({ className, ...props }: React.ComponentProps<'div'
             className="group paragraph-14 lg:paragraph-16 border-katalog-black flex items-center justify-between border-b pb-2 font-medium transition hover:opacity-80"
           >
             <span>Pročitaj više</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </Link>
         </CardContent>
       </Card>

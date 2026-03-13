@@ -69,6 +69,7 @@ export function FiltersSelect() {
         <div className="flex-1">
           <Select value={currentStatus} onValueChange={(val) => handleUpdate('status', val)}>
             <SelectTrigger
+              aria-label="Filtriraj po statusu osobe"
               className={cn(
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
                 'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',
@@ -123,6 +124,7 @@ export function FiltersSelect() {
           {/* Location Select Code */}
           <Select value={currentLocation} onValueChange={(val) => handleUpdate('location', val)}>
             <SelectTrigger
+              aria-label="Filtriraj po mjestu prebivališta"
               className={cn(
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
                 'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',

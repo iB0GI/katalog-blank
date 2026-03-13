@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useRef, useState, useEffect } from 'react'
+import React, { useCallback, useRef, useState, useEffect, useId } from 'react'
 import { useRouter } from 'next/navigation'
 import { SearchIcon } from '@/components/icons/search'
 import { XIcon } from '@/components/icons/x'
@@ -21,6 +21,8 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
   const searchRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
   const searchCache = useRef(new Map<string, any>())
+  const reactId = useId()
+  const resultsId = `search-results-${reactId.replace(/:/g, '')}`
 
   const handleSearch = useCallback(async (searchQuery: string) => {
     const trimmed = searchQuery.trim()
@@ -71,6 +73,11 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
       >
         <InputGroupInput
           placeholder={placeholder || 'Pretraži'}
+          aria-label={placeholder || 'Pretraži katalog'}
+          aria-expanded={isOpen}
+          aria-controls={resultsId}
+          role="combobox"
+          autoComplete="off"
           className="paragraph-12! sm:paragraph-14! text-katalog-black! placeholder:text-katalog-black! h-full! p-0 font-semibold!"
           value={query}
           onChange={(e) => {
@@ -90,6 +97,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
           <InputGroupButton
             variant="ghost"
             className="p-0!"
+            aria-label="Očisti pretragu"
             onClick={() => {
               setQuery('')
               setIsOpen(false)
@@ -98,14 +106,17 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
             <XIcon className="size-3 sm:size-3.5" />
           </InputGroupButton>
         )) || (
-          <InputGroupButton variant="ghost" className="p-0!">
+          <InputGroupButton variant="ghost" className="p-0!" aria-label="Pretraži">
             <SearchIcon className="size-3 sm:size-3.5" />
           </InputGroupButton>
         )}
       </InputGroup>
 
       {isOpen && (
-        <div className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[12px] border shadow-lg">
+        <div
+          id={resultsId}
+          className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[12px] border shadow-lg"
+        >
           <SearchDropdownResults
             results={results}
             query={query}

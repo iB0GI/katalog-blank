@@ -9,6 +9,7 @@ import * as z from 'zod'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 const formSchema = z.object({
   email: z.email({
@@ -81,8 +82,14 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'di
               name="email"
               render={({ field }) => (
                 <FormItem className="w-full space-y-0">
+                  <Label htmlFor="newsletter-email" className="sr-only">
+                    E-mail adresa
+                  </Label>
                   <FormControl>
                     <Input
+                      id="newsletter-email"
+                      inputMode="email"
+                      autoComplete="email"
                       placeholder="Tvoj email"
                       disabled={loading}
                       className="placeholder:text-katalog-black! shadow-large paragraph-16 lg:paragraph-20! h-[54px] w-full px-8! font-medium! lg:h-[60px]"

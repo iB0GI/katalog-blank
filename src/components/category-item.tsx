@@ -26,7 +26,12 @@ export function CategoryItem({
       variant="outline"
       className={`group h-full max-h-[90px] w-full rounded-[24px] py-4 shadow-none transition-all duration-300 lg:max-h-[80px] lg:max-w-[436px] ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
     >
-      <Link href={`/${category.slug}`} onClick={onClick} className="flex items-center gap-4 px-2">
+      <Link
+        href={`/${category.slug}`}
+        onClick={onClick}
+        className="flex items-center gap-4 px-2"
+        aria-label={`Otvoriti kategoriju: ${category.naziv}`}
+      >
         <CategoryIcon icon={category.icon} groupColor={groupColor} variant="md" />
 
         <div className="flex flex-1 flex-col items-start gap-1 overflow-hidden">

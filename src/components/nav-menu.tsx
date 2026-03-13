@@ -46,8 +46,13 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="lg" className="cursor-pointer font-semibold">
-          <BookOpenIcon className="size-3.5" />
+        <Button
+          variant="outline"
+          size="lg"
+          className="cursor-pointer font-semibold"
+          aria-label="Otvori izbornik kataloga"
+        >
+          <BookOpenIcon className="size-3.5" aria-hidden />
           Katalog
         </Button>
       </SheetTrigger>
@@ -64,7 +69,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
       >
         <SheetHeader className="flex flex-row items-center justify-between px-8">
           <div className="flex items-center gap-2">
-            <SheetClose>
+            <SheetClose aria-label="Zatvori izbornik">
               <MenuIcon className="size-3.5 cursor-pointer" />
             </SheetClose>
             <Link href="/" onClick={handleCategoryClick}>
@@ -73,7 +78,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
               </SheetTitle>
             </Link>
           </div>
-          <SheetClose>
+          <SheetClose aria-label="Zatvori izbornik">
             <XIcon className="size-3.5 cursor-pointer" />
           </SheetClose>
         </SheetHeader>

@@ -9,6 +9,7 @@ export function PrintButton() {
       variant="secondary"
       size="icon-sm"
       onClick={() => window.print()}
+      aria-label="Ispiši stranicu"
       className="bg-katalog-gray hover:bg-katalog-black/20 rounded-full print:hidden"
     >
       <PrinterIcon className="size-4.5" />

@@ -35,6 +35,7 @@ export function ContactItem({ children, value }: ContactItemProps) {
             variant="ghost"
             className="size-3! cursor-pointer p-0 lg:size-3.5!"
             onClick={handleCopy}
+            aria-label={copied ? 'Kopirano' : `Kopiraj ${value}`}
           >
             {copied ? (
               <Check className="size-3 text-green-600 lg:size-3.5" />

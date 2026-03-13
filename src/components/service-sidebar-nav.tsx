@@ -23,7 +23,7 @@ export function ServiceSidebarNav({
   groupLightColor,
 }: ServiceSidebarNavProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <nav aria-label="Navigacija usluga" className="flex flex-col gap-2">
       {services.length > 0 ? (
         services.map((item) => {
           const href = `/${categorySlug}/${item.slug}`
@@ -57,6 +57,6 @@ export function ServiceSidebarNav({
           Trenutno nema dostupnih prava i usluga.
         </p>
       )}
-    </div>
+    </nav>
   )
 }

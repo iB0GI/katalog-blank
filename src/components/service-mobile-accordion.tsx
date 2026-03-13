@@ -32,7 +32,11 @@ export function MobileServiceAccordion({
   return (
     <Accordion type="single" collapsible className="w-full">
       <AccordionItem value="services" className="rounded-[24px] border-none">
-        <AccordionTrigger hideChevron className="group cursor-pointer p-0! hover:no-underline">
+        <AccordionTrigger
+          hideChevron
+          aria-label={`${cat.naziv} – proširi ili zatvori`}
+          className="group cursor-pointer p-0! hover:no-underline"
+        >
           <div className="flex w-full items-center justify-between">
             <div className="flex flex-row items-center gap-4 text-left">
               <CategoryIcon icon={cat.icon} groupColor={groupColor} variant="responsive" />

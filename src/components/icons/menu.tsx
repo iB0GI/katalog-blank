@@ -6,6 +6,7 @@ export const MenuIcon = (props: ComponentProps<'svg'>) => (
     viewBox="0 0 14 10"
     fill="none"
     className={props.className ?? 'size-4'}
+    aria-hidden
     {...props}
   >
     <title>Menu</title>

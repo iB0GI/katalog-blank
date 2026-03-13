@@ -17,12 +17,22 @@ export function CategoriesDiv({
   const slug = categories[0]?.grupacija_slug || ''
   const { bg: groupColor, hover: groupHoverColor } = getGroupColors(slug)
 
+  const headingId = `category-group-${slug || title.replace(/\s+/g, '-').toLowerCase()}`
   return (
-    <div className={className} {...props}>
+    <div
+      className={className}
+      aria-labelledby={headingId}
+      {...props}
+    >
       <div className="bg-katalog-gray flex items-start justify-between rounded-none p-6 sm:rounded-t-[24px] lg:items-center">
         <div className="flex flex-col gap-4 lg:flex-row">
-          <div className={`shrink-0 rounded-full ${groupColor} size-6 border-2 border-white`}></div>
-          <p className="paragraph-18 text-katalog-black/70 font-bold">{title}</p>
+          <div
+            className={`shrink-0 rounded-full ${groupColor} size-6 border-2 border-white`}
+            aria-hidden="true"
+          />
+          <h3 id={headingId} className="paragraph-18 text-katalog-black/70 font-bold">
+            {title}
+          </h3>
         </div>
         <div className="flex h-full self-stretch">
           <span className="paragraph-18 font-bold">{categories.length}</span>

@@ -42,7 +42,7 @@ export default async function AboutPage() {
           <div className="flex flex-1 overflow-hidden rounded-[16px]">
             <Image
               src="/api/media/file/contact.png"
-              alt="Kontakt"
+              alt="Ilustracija – Katalog prava i usluga za osobe s invaliditetom"
               width={529}
               height={634}
               className="h-full w-full object-cover"

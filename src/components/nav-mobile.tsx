@@ -41,43 +41,41 @@ export function MobileNav() {
       className="w-full border-none lg:hidden"
     >
       <AccordionItem value="mobile-menu" className="border-none">
-        <AccordionTrigger className="p-0 hover:no-underline [&>svg]:hidden">
-          <Button
-            variant="outline"
-            size="icon"
-            asChild
-            className={`shadow-large size-9 rounded-[8px] transition-all duration-300 sm:size-11.5 ${
-              isOpen
-                ? 'bg-katalog-black border-katalog-black hover:bg-katalog-black/80 hover:border-katalog-black/80'
-                : 'bg-katalog-white hover:bg-katalog-gray'
-            }`}
-          >
-            <div className="relative flex items-center justify-center">
-              <AnimatePresence mode="wait" initial={false}>
-                {isOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <XIcon className="text-katalog-white size-3 shrink-0 sm:size-3.5" />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <MenuIcon className="text-katalog-black size-3 shrink-0 sm:size-3.5" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </Button>
+        <AccordionTrigger
+          hideChevron
+          aria-label={isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'}
+          className={`shadow-large size-9 rounded-[8px] p-0 transition-all duration-300 hover:no-underline sm:size-11.5 flex items-center justify-center [&>svg]:shrink-0 ${
+            isOpen
+              ? 'bg-katalog-black border-katalog-black hover:bg-katalog-black/80 hover:border-katalog-black/80'
+              : 'bg-katalog-white hover:bg-katalog-gray'
+          }`}
+        >
+          <span className="sr-only">{isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'}</span>
+          <AnimatePresence mode="wait" initial={false}>
+            {isOpen ? (
+              <motion.div
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex shrink-0 items-center justify-center"
+              >
+                <XIcon className="text-katalog-white size-3 sm:size-3.5" />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="menu"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex shrink-0 items-center justify-center"
+              >
+                <MenuIcon className="text-katalog-black size-3 sm:size-3.5" />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </AccordionTrigger>
 
         <AnimatePresence>

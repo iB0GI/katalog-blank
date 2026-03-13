@@ -6,6 +6,7 @@ export const ViberIcon = (props: ComponentProps<'svg'>) => (
     viewBox="0 0 24 24"
     fill="none"
     className={props.className ?? 'size-4'}
+    aria-hidden
     {...props}
   >
     <title>Viber</title>

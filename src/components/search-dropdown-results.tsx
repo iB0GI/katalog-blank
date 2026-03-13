@@ -25,7 +25,12 @@ export function SearchDropdownResults({
 }: SearchDropdownResultsProps) {
   if (isLoading) {
     return (
-      <div className="text-katalog-black/60 flex flex-row items-center justify-center gap-2 p-4">
+      <div
+        className="text-katalog-black/60 flex flex-row items-center justify-center gap-2 p-4"
+        role="status"
+        aria-live="polite"
+        aria-label="Pretraživanje rezultata"
+      >
         <Spinner className="size-5" />
         <p className="paragraph-18 font-semibold">Pretraživanje...</p>
       </div>

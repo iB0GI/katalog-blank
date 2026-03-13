@@ -41,6 +41,7 @@ export default async function HomePage({
     <>
       {/* Hero section */}
       <section
+        aria-label="Početna – katalog prava i usluga"
         className="from-katalog-gradient to-katalog-gradient-to relative flex h-[550px] w-full bg-linear-to-t bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `linear-gradient(to top, var(--tw-gradient-from), var(--tw-gradient-to)), url('/background.png')`,
@@ -70,23 +71,26 @@ export default async function HomePage({
                   <Link
                     href="/search?q=pomoć%20u%20kući"
                     className="flex flex-row items-center gap-2 hover:underline"
+                    aria-label="Pretraži: Pomoć u kući"
                   >
-                    <p>Pomoć u kući</p>
-                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" />
+                    <span>Pomoć u kući</span>
+                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" aria-hidden />
                   </Link>
                   <Link
                     href="/search?q=osobni%20asistent"
                     className="flex flex-row items-center gap-2 hover:underline"
+                    aria-label="Pretraži: Osobni asistent"
                   >
-                    <p>Osobni asistent</p>
-                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" />
+                    <span>Osobni asistent</span>
+                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" aria-hidden />
                   </Link>
                   <Link
                     href="/search?q=grad%20karlovac"
                     className="hidden flex-row items-center gap-2 hover:underline lg:flex"
+                    aria-label="Pretraži: Grad Karlovac"
                   >
-                    <p>Grad Karlovac</p>
-                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" />
+                    <span>Grad Karlovac</span>
+                    <ArrowUpRightIcon className="mt-1 size-2.5 lg:size-3" aria-hidden />
                   </Link>
                 </div>
               </div>
@@ -96,10 +100,15 @@ export default async function HomePage({
       </section>
 
       {/* Categories section */}
-      <section className="bg-katalog-white w-full">
+      <section
+        aria-labelledby="pregled-kataloga-heading"
+        className="bg-katalog-white w-full"
+      >
         <div className="mx-auto max-w-[1440px] pt-12 pb-0 sm:px-6 lg:px-16 lg:py-16">
           <div className="flex flex-col gap-6 lg:gap-8">
-            <h2 className="h3 lg:h2 ml-5 sm:ml-0">Pregled kataloga</h2>
+            <h2 id="pregled-kataloga-heading" className="h3 lg:h2 ml-5 sm:ml-0">
+              Pregled kataloga
+            </h2>
             <div className="flex flex-col gap-4">
               <div className="px-4 sm:px-0">
                 <div className="bg-katalog-gray hidden flex-col items-center rounded-[40px] px-6 py-2 lg:flex lg:flex-row lg:justify-between">
@@ -128,7 +137,11 @@ export default async function HomePage({
                   )}
                 </>
               ) : (
-                <div className="bg-katalog-gray rounded-[24px] p-20 text-center">
+                <div
+                  className="bg-katalog-gray rounded-[24px] p-20 text-center"
+                  role="status"
+                  aria-label="Nema dostupnih kategorija"
+                >
                   <p className="paragraph-20 text-katalog-black font-medium">
                     Trenutno nema dostupnih kategorija za odabrane kriterije.
                   </p>

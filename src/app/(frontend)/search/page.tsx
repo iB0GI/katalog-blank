@@ -110,7 +110,12 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
         </div>
 
         {results.totalMatches === 0 ? (
-          <div className="py-12 text-center">
+          <div
+            className="py-12 text-center"
+            role="status"
+            aria-live="polite"
+            aria-label="Nema rezultata pretrage"
+          >
             <p className="paragraph-18 lg:paragraph-20 text-katalog-black/60 font-medium">
               Nema rezultata.
             </p>
@@ -176,6 +181,7 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
                         <PaginationLink
                           href={`?q=${query}&page=${page}`}
                           isActive={currentPage === page}
+                          aria-label={currentPage === page ? `Trenutna stranica ${page}` : `Stranica ${page}`}
                         >
                           {page}
                         </PaginationLink>

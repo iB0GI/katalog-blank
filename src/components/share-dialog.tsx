@@ -66,6 +66,7 @@ export function ShareDialog() {
           variant="secondary"
           size="icon-sm"
           className="bg-katalog-gray hover:bg-katalog-black/20 rounded-full"
+          aria-label="Podijeli"
         >
           <ShareIcon className="size-4.5" />
         </Button>
@@ -78,6 +79,7 @@ export function ShareDialog() {
               data-slot="dialog-close"
               className="absolute top-7 right-7 size-4 cursor-pointer"
             />
+            <span className="sr-only">Zatvori</span>
           </DialogClose>
         </DialogHeader>
 
@@ -88,6 +90,7 @@ export function ShareDialog() {
               href={option.href}
               title={`Podijeli na ${option.name}`}
               target="_blank"
+              rel="noopener noreferrer"
               className="group hover:border-katalog-black border-katalog-black/30 flex items-center justify-between border-b pb-2"
             >
               <div className="flex items-center gap-2">
@@ -99,8 +102,10 @@ export function ShareDialog() {
           ))}
 
           <button
+            type="button"
             onClick={handleCopy}
             title="Kopiraj link"
+            aria-label="Kopiraj link stranice"
             className="group hover:border-katalog-black border-katalog-black/30 flex cursor-pointer items-center justify-between border-b pb-2"
           >
             <div className="flex items-center gap-2">

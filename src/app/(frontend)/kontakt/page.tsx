@@ -47,7 +47,12 @@ export default function ContactPage() {
                   <h3 className="paragraph-14 lg:paragraph-16 font-medium">
                     Savez Udruga osoba sa invaliditetom Karlovačke županije
                   </h3>
-                  <Button variant="ghost" className="size-4.5! cursor-pointer p-0!" asChild>
+                  <Button
+                    variant="ghost"
+                    className="size-4.5! cursor-pointer p-0!"
+                    asChild
+                    aria-label="Otvori web stranicu SUOIKZ"
+                  >
                     <Link href="https://suoikz.hr" target="_blank" rel="noopener noreferrer">
                       <ExternalLinkIcon className="size-3.5" />
                     </Link>
@@ -88,7 +93,10 @@ export default function ContactPage() {
               <div className="embed-map-container">
                 <iframe
                   className="embed-map-frame"
+                  title="Karta - Savez udruga osoba s invaliditetom Karlovačke županije"
                   src="https://maps.google.com/maps?width=560&height=466&hl=en&q=Banjav%C4%8Di%C4%87eva%2020%2C%2047000%20Karlovac&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
               </div>
               <style>{`.embed-map-responsive{position:relative;text-align:right;width:100%;height:100%;padding-bottom:66.66666666666666%;}.embed-map-container{overflow:hidden;background:none!important;width:100%;height:100%;position:absolute;top:0;left:0;}.embed-map-frame{width:100%!important;height:100%!important;position:absolute;top:0;left:0;}`}</style>

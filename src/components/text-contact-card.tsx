@@ -63,7 +63,12 @@ export function TextContactCard({
             )}
 
             {link && (
-              <Button variant="ghost" className="size-4.5! cursor-pointer p-0!" asChild>
+              <Button
+                variant="ghost"
+                className="size-4.5! cursor-pointer p-0!"
+                asChild
+                aria-label={`Otvori web stranicu ${institucija || 'pružatelja'}`}
+              >
                 <a href={link} target="_blank" rel="noopener noreferrer">
                   <ExternalLinkIcon className="size-3.5" />
                 </a>

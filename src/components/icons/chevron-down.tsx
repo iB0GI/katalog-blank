@@ -6,6 +6,7 @@ export const ChevronDownIcon = (props: ComponentProps<'svg'>) => (
     viewBox="0 0 12 8"
     fill="none"
     className={props.className ?? 'size-4'}
+    aria-hidden
     {...props}
   >
     <title>Chevron Down</title>
