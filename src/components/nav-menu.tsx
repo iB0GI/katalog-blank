@@ -18,7 +18,6 @@ import {
 } from '@/components/ui/accordion'
 import { NavMenuItem } from '@/components/nav-menu-item'
 import { CategoryWithServiceCount } from '@/collections/Categories/types'
-import Link from 'next/link'
 import { BookOpenIcon } from '@/components/icons/book-open'
 import { getGroupColors } from '@/utils/group-colors'
 import { GROUP_SLUGS } from '@/collections/Groups/constants'
@@ -72,11 +71,9 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
             <SheetClose aria-label="Zatvori izbornik">
               <MenuIcon className="size-3.5 cursor-pointer" />
             </SheetClose>
-            <Link href="/" onClick={handleCategoryClick}>
-              <SheetTitle className="paragraph-14 font-semibold hover:underline">
-                Katalog - početna
-              </SheetTitle>
-            </Link>
+            <SheetTitle className="paragraph-14 font-semibold hover:underline">
+              Katalog
+            </SheetTitle>
           </div>
           <SheetClose aria-label="Zatvori izbornik">
             <XIcon className="size-3.5 cursor-pointer" />
@@ -98,7 +95,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
               <AccordionContent className="flex flex-col gap-2">
                 {filteredZakoni?.map((category) => (
                   <NavMenuItem
-                    key={category.id}
+                    key={`zakoni-${category.id}`}
                     category={category}
                     groupColor={zakoniColors.bg}
                     groupHoverColor={zakoniColors.hover}
@@ -117,7 +114,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
               <AccordionContent className="flex flex-col gap-2">
                 {filteredPrava?.map((category) => (
                   <NavMenuItem
-                    key={category.id}
+                    key={`prava-${category.id}`}
                     category={category}
                     groupColor={pravaColors.bg}
                     groupHoverColor={pravaColors.hover}
@@ -136,7 +133,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
               <AccordionContent className="flex flex-col gap-2">
                 {filteredUdruge?.map((category) => (
                   <NavMenuItem
-                    key={category.id}
+                    key={`udruge-${category.id}`}
                     category={category}
                     groupColor={udrugeColors.bg}
                     groupHoverColor={udrugeColors.hover}

@@ -78,8 +78,8 @@ export function TextContactCard({
 
           <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 lg:gap-x-6')}>
             {fullAddress && (
-              <div className="text-katalog-black/70 flex items-start gap-2 lg:items-center">
-                <MapPinIcon className="mt-1 size-2.5 shrink-0 lg:mt-0 lg:size-3" />
+              <div className="text-katalog-black/70 flex items-center gap-2">
+                <MapPinIcon className="size-2.5 shrink-0 lg:size-3" />
                 <span className="paragraph-12 lg:paragraph-14 font-semibold">{fullAddress}</span>
               </div>
             )}

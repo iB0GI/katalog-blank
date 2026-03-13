@@ -26,7 +26,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
   const emptyResults: SearchResults = { categories: [], providers: [], texts: [] }
   const [results, setResults] = useState<SearchResults>(emptyResults)
   const [isOpen, setIsOpen] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const searchRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
   const searchCache = useRef(new Map<string, SearchResults>())
@@ -37,7 +37,6 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
     const trimmed = searchQuery.trim()
     if (trimmed.length < 2) {
       setResults({ categories: [], providers: [], texts: [] })
-      setIsOpen(false)
       return
     }
 
@@ -79,7 +78,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
   return (
     <div className={`relative w-full rounded-[8px] sm:rounded-[12px] ${className}`} ref={searchRef}>
       <InputGroup
-        className={`bg-katalog-white z-50 rounded-[8px] p-3 sm:rounded-[12px] sm:px-8 sm:py-4 ${inputClassName} ${isOpen ? 'rounded-b-none' : ''}`}
+        className={`bg-katalog-white z-50 rounded-[8px] p-3 sm:rounded-[12px] sm:px-8 sm:py-4 ${inputClassName} ${isOpen ? '!rounded-b-none' : ''}`}
       >
         <InputGroupInput
           placeholder={placeholder || 'Pretraži'}
@@ -94,7 +93,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
             setQuery(e.target.value)
             handleSearch(e.target.value)
           }}
-          onFocus={() => query.length >= 2 && setIsOpen(true)}
+          onFocus={() => setIsOpen(true)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && query.length >= 2) {
               router.push(`/search?q=${encodeURIComponent(query)}`)
@@ -125,7 +124,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
       {isOpen && (
         <div
           id={resultsId}
-          className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[12px]"
+          className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[8px] sm:rounded-b-[12px]"
         >
           <SearchDropdownResults
             results={results}

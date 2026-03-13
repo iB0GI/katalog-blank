@@ -168,32 +168,35 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 {text && (
                   <section className="mt-8 flex flex-col gap-8">
                     <h2 className="h3 lg:h2">{text.naslov}</h2>
-                    <div className="flex flex-wrap gap-x-4 gap-y-4 lg:flex-row print:hidden">
-                      {providers.length > 0 && (
-                        <a href="#kontakt">
-                          <Button
-                            variant="secondary"
-                            className={`${groupLightColor} hover:bg-katalog-blue paragraph-12 lg:paragraph-14 w-fit cursor-pointer gap-2 rounded-[12px] px-4 py-2 font-semibold`}
-                          >
-                            <PhoneIcon className="size-3 lg:size-3.5" />
-                            Kontakt za više informacija
-                          </Button>
-                        </a>
-                      )}
+                    {(providers.length > 0 || text.link) && (
+                      <div className="flex flex-wrap gap-x-4 gap-y-4 lg:flex-row print:hidden">
+                        {providers.length > 0 && (
+                          <a href="#kontakt">
+                            <Button
+                              variant="secondary"
+                              className={`${groupLightColor} hover:bg-katalog-blue paragraph-12 lg:paragraph-14 w-fit cursor-pointer gap-2 rounded-[12px] px-4 py-2 font-semibold`}
+                            >
+                              <PhoneIcon className="size-3 lg:size-3.5" />
+                              Kontakt za više informacija
+                            </Button>
+                          </a>
+                        )}
 
-                      {text.link && (
-                        <Button
-                          asChild
-                          variant="secondary"
-                          className={`${groupLightColor} hover:bg-katalog-blue paragraph-12 lg:paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
-                        >
-                          <Link href={text.link} target="_blank" rel="noopener noreferrer">
-                            <ExternalLinkIcon className="size-3 lg:size-3.5" />
-                            Službeni članak
-                          </Link>
-                        </Button>
-                      )}
-                    </div>
+                        {text.link && (
+                          <Button
+                            asChild
+                            variant="secondary"
+                            className={`${groupLightColor} hover:bg-katalog-blue paragraph-12 lg:paragraph-14 w-fit gap-2 rounded-[12px] px-4 py-2 font-semibold`}
+                          >
+                            <Link href={text.link} target="_blank" rel="noopener noreferrer">
+                              <ExternalLinkIcon className="size-3 lg:size-3.5" />
+                              Službeni članak
+                            </Link>
+                          </Button>
+                        )}
+                      </div>
+                    )}
+
 
                     {text.tekst && <RichText lexicalData={text.tekst} />}
                     {/*//TODO - type*/}
