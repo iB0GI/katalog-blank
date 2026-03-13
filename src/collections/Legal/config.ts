@@ -23,6 +23,7 @@ export const Legal: CollectionConfig = {
         { label: 'Politika privatnosti', value: 'privacy' },
         { label: 'Uvjeti korištenja', value: 'terms' },
         { label: 'Politika kolačića', value: 'cookie' },
+        { label: 'O nama', value: 'about' },
       ],
     },
     {

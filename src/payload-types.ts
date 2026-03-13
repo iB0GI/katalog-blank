@@ -338,7 +338,7 @@ export interface PravaUsluge {
  */
 export interface Legal {
   id: number;
-  type: 'privacy' | 'terms' | 'cookie';
+  type: 'privacy' | 'terms' | 'cookie' | 'about';
   naziv: string;
   tekst: {
     root: {

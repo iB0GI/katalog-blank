@@ -1,7 +1,9 @@
 import { getPayloadClient } from '@/lib/payload/client'
 import { Legal } from '@/payload-types'
 
-export async function getLegalContent(type: 'privacy' | 'terms' | 'cookie'): Promise<Legal | null> {
+export async function getLegalContent(
+  type: 'privacy' | 'terms' | 'cookie' | 'about',
+): Promise<Legal | null> {
   const payload = await getPayloadClient()
 
   try {
