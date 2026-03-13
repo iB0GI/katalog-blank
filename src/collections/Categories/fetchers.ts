@@ -149,7 +149,7 @@ export async function filterCategories(
       FROM kategorija k
       INNER JOIN prava_usluge pu ON pu.kategorija_id = k.id
       INNER JOIN tekst t ON t.prava_i_usluge_id = pu.id
-      INNER JOIN status_osobe ps ON t.status_osobe_id = ps.id
+      LEFT JOIN status_osobe ps ON t.status_osobe_id = ps.id
       LEFT JOIN pruzatelji_rels prel ON prel.tekst_id = t.id AND prel.path = 'tekstovi'
       LEFT JOIN pruzatelji pr ON prel.parent_id = pr.id
       LEFT JOIN grupacija g ON k.grupacija_id = g.id
