@@ -17,6 +17,7 @@ import { getProvidersBySearch } from '@/collections/Providers/fetchers'
 import { getTextsBySearch } from '@/collections/Texts/fetchers'
 import { ITEMS_PER_PAGE } from '@/lib/constants'
 import z from 'zod'
+import type { Metadata } from 'next'
 
 const searchParamsSchema = z.object({
   q: z.string().trim().min(2).catch(''),
@@ -27,6 +28,25 @@ interface SearchPageParams {
   searchParams: Promise<{
     q?: string
   }>
+}
+
+export async function generateMetadata({ searchParams }: SearchPageParams): Promise<Metadata> {
+  const { q } = await searchParams
+  const query = (q || '').trim()
+
+  const title = query ? `Pretraga: ${query}` : 'Pretraga'
+  const description = query
+    ? `Rezultati pretrage za "${query}" u Katalogu prava i usluga.`
+    : 'Pretražite Katalog prava i usluga.'
+
+  return {
+    title,
+    description,
+    alternates: { canonical: '/search' },
+    robots: { index: false, follow: true },
+    openGraph: { title, description, url: '/search' },
+    twitter: { title, description },
+  }
 }
 
 function highlightSearchText(lexicalText: any, query: string) {

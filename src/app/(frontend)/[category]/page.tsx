@@ -14,10 +14,42 @@ import { notFound } from 'next/navigation'
 import { ArrowRightIcon } from '@/components/icons/arrow-right'
 import { getGroupColors } from '@/utils/group-colors'
 import { CategoryIcon } from '@/components/ui/category-icon'
+import type { Metadata } from 'next'
 interface CategoryPageProps {
   params: Promise<{
     category: string
   }>
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const { category } = await params
+  const cat = await getSingleCategory(category)
+
+  if (!cat) {
+    return {
+      title: 'Kategorija nije pronađena',
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const title = cat.naziv
+
+  return {
+    title,
+    description: `Pregled prava i usluga u kategoriji "${cat.naziv}".`,
+    alternates: {
+      canonical: `/${cat.slug}`,
+    },
+    openGraph: {
+      title,
+      description: `Pregled prava i usluga u kategoriji "${cat.naziv}".`,
+      url: `/${cat.slug}`,
+    },
+    twitter: {
+      title,
+      description: `Pregled prava i usluga u kategoriji "${cat.naziv}".`,
+    },
+  }
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

@@ -9,6 +9,24 @@ import { MailIcon } from '@/components/icons/mail'
 import { PhoneIcon } from '@/components/icons/phone'
 import { MapPinIcon } from '@/components/icons/map-pin'
 import Link from 'next/link'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Kontakt',
+  description: 'Kontakt informacije Saveza udruga osoba s invaliditetom Karlovačke županije.',
+  alternates: {
+    canonical: '/kontakt',
+  },
+  openGraph: {
+    title: 'Kontakt',
+    description: 'Kontakt informacije Saveza udruga osoba s invaliditetom Karlovačke županije.',
+    url: '/kontakt',
+  },
+  twitter: {
+    title: 'Kontakt',
+    description: 'Kontakt informacije Saveza udruga osoba s invaliditetom Karlovačke županije.',
+  },
+}
 
 export default function ContactPage() {
   return (

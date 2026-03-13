@@ -23,12 +23,56 @@ import { PrintButton } from '@/components/print-button'
 import { cn } from '@/lib/utils'
 import { MobileServiceAccordion } from '@/components/service-mobile-accordion'
 import { CategoryIcon } from '@/components/ui/category-icon'
+import type { Metadata } from 'next'
 
 interface ServicePageProps {
   params: Promise<{
     category: string
     service: string
   }>
+}
+
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
+  const { category, service } = await params
+  const cat = await getSingleCategory(category)
+
+  if (!cat) {
+    return {
+      title: 'Usluga nije pronađena',
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const allServices = await getServicesForCategory(cat.id)
+  const currentService = allServices.find((s) => s.slug === service)
+
+  if (!currentService) {
+    return {
+      title: 'Usluga nije pronađena',
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const text = await getTextForService(currentService.id)
+
+  const title = text?.naslov ? text.naslov : currentService.naziv
+  const description = `Detalji o pravu/usluzi "${currentService.naziv}" u kategoriji "${cat.naziv}".`
+  const canonical = `/${cat.slug}/${currentService.slug}`
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+    },
+    twitter: {
+      title,
+      description,
+    },
+  }
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {

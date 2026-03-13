@@ -3,19 +3,50 @@ import './globals.css'
 import { Header } from '@/components/header'
 import { Inter } from 'next/font/google'
 import { Footer } from '@/components/footer'
+import type { Metadata } from 'next'
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Katalog',
+const siteName = 'Katalog'
+const siteDescription =
+  'Katalog prava i usluga za osobe s invaliditetom Karlovačke županije. Pretražite prava i usluge ili filtrirajte po mjestu prebivališta.'
+
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteName,
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'hr_HR',
+    siteName,
+    title: siteName,
+    description: siteDescription,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary',
+    title: siteName,
+    description: siteDescription,
+  },
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en">
+    <html lang="hr">
       <body>
         <Header className={inter.className} />
         <main className={inter.className}>{children}</main>

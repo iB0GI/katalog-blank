@@ -3,6 +3,22 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getLegalContent } from '@/collections/Legal/fetchers'
 import { RichText } from '@/lib/payload/components/rich-text'
+import type { Metadata } from 'next'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getLegalContent('about')
+
+  const title = content?.naziv || 'O Katalogu'
+  const description = 'Informacije o projektu i svrsi Kataloga prava i usluga.'
+
+  return {
+    title,
+    description,
+    alternates: { canonical: '/o-katalogu' },
+    openGraph: { title, description, url: '/o-katalogu' },
+    twitter: { title, description },
+  }
+}
 
 export default async function AboutPage() {
   const content = await getLegalContent('about')

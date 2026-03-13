@@ -1,6 +1,21 @@
 import { getLegalContent } from '@/collections/Legal/fetchers'
 import { RichText } from '@/lib/payload/components/rich-text'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getLegalContent('cookie')
+  const title = content?.naziv || 'Politika kolačića'
+  const description = 'Politika kolačića Kataloga prava i usluga.'
+
+  return {
+    title,
+    description,
+    alternates: { canonical: '/politika-kolacica' },
+    openGraph: { title, description, url: '/politika-kolacica' },
+    twitter: { title, description },
+  }
+}
 
 export default async function PolitkaPrivatnostiPage() {
   const content = await getLegalContent('cookie')
