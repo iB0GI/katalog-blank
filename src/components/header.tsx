@@ -37,12 +37,8 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
               />
               <HeaderSearchWrapper className="hidden lg:block" />
 
-              <div className="flex items-center gap-2">
-                <MobileNav
-                  filteredUdruge={filteredUdruge}
-                  filteredPrava={filteredPrava}
-                  filteredZakoni={filteredZakoni}
-                />
+              <div className="flex items-center">
+                <MobileNav />
               </div>
 
               <div className="hidden items-center gap-4 lg:flex">
