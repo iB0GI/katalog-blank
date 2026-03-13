@@ -1,5 +1,4 @@
 import React from 'react'
-import Link from 'next/link'
 import { SearchDropdownItem } from '@/components/search-dropdown-item'
 import { Spinner } from '@/components/ui/spinner'
 import { ArrowUpRightIcon } from '@/components/icons/arrow-up-right'
@@ -17,6 +16,8 @@ interface SearchDropdownResultsProps {
   query: string
   isLoading: boolean
   onItemClick: (href: string) => void
+  /** 'header' = no example searches when empty, 'hero' = show example searches */
+  variant?: 'header' | 'hero'
 }
 
 export function SearchDropdownResults({
@@ -24,6 +25,7 @@ export function SearchDropdownResults({
   query,
   isLoading,
   onItemClick,
+  variant = 'hero',
 }: SearchDropdownResultsProps) {
   if (isLoading) {
     return (
@@ -43,25 +45,48 @@ export function SearchDropdownResults({
     results.categories.length > 0 || results.providers.length > 0 || results.texts.length > 0
 
   if (!hasResults) {
-    const exampleSearches = [
-      { label: 'Pomoć u kući', q: 'pomoć u kući' },
-      { label: 'Osobni asistent', q: 'osobni asistent' },
-      { label: 'Grad Karlovac', q: 'grad karlovac' },
-    ]
     if (query.trim().length < 2) {
+      if (variant === 'header') {
+        return null
+      }
+      const exampleSearches = [
+        { label: 'Pomoć u kući', q: 'pomoć u kući' },
+        { label: 'Osobni asistent', q: 'osobni asistent' },
+        { label: 'Grad Karlovac', q: 'grad karlovac' },
+      ]
+      const exampleSearchesMob = [
+        { label: 'Pomoć u kući', q: 'pomoć u kući' },
+        { label: 'Grad Karlovac', q: 'grad karlovac' },
+      ]
+      const buttonClass =
+        'hover:bg-katalog-gray/30 flex shrink-0 items-center gap-1 cursor-pointer hover:underline transition-colors'
+      const spanClass = 'paragraph-14 lg:paragraph-16 text-katalog-black/70 lg:font-medium'
+      const iconClass = 'text-katalog-black/70 mt-0.5 size-2 lg:size-2.5 flex-shrink-0'
       return (
-        <div className="p-4 lg:px-8 lg:py-4">
-          <div className="flex flex-row flex-wrap items-center justify-between">
+        <div className="px-8 py-4.5 shadow-large!">
+          <div className="flex flex-row flex-wrap items-center justify-center gap-y-2 gap-x-2 sm:gap-x-4 lg:gap-x-9">
+            {exampleSearchesMob.map(({ label, q }) => (
+              <button
+                key={q}
+                type="button"
+                className={`${buttonClass} sm:hidden`}
+                aria-label={`Pretraži: ${label}`}
+                onClick={() => onItemClick(`/search?q=${encodeURIComponent(q)}`)}
+              >
+                <span className={spanClass}>{label}</span>
+                <ArrowUpRightIcon className={iconClass} aria-hidden />
+              </button>
+            ))}
             {exampleSearches.map(({ label, q }) => (
               <button
                 key={q}
                 type="button"
-                className="hover:bg-katalog-gray/30 flex shrink-0 items-center gap-2 rounded-lg cursor-pointer hover:underline transition-colors"
+                className={`${buttonClass} hidden sm:flex`}
                 aria-label={`Pretraži: ${label}`}
                 onClick={() => onItemClick(`/search?q=${encodeURIComponent(q)}`)}
               >
-                <span className="paragraph-12 sm:paragraph-14 lg:paragraph-16 text-katalog-black/70 lg:font-medium">{label}</span>
-                <ArrowUpRightIcon className="text-katalog-black/70 size-2 lg:size-3 flex-shrink-0" aria-hidden />
+                <span className={spanClass}>{label}</span>
+                <ArrowUpRightIcon className={iconClass} aria-hidden />
               </button>
             ))}
           </div>

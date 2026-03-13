@@ -64,6 +64,7 @@ export default async function HomePage({
                   className="max-w-135"
                   inputClassName="max-h-12.5 shadow-small"
                   placeholder="Pretraži katalog"
+                  variant="hero"
                 />
 
                 <div className="text-katalog-black/80 paragraph-14 lg:paragraph-16 flex flex-row gap-2 lg:gap-4">

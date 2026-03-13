@@ -14,9 +14,11 @@ interface SearchGroupProps {
   className?: string
   inputClassName?: string
   placeholder?: string
+  /** 'header' = no example searches when empty, 'hero' = show example searches (default) */
+  variant?: 'header' | 'hero'
 }
 
-export function SearchGroup({ className, inputClassName, placeholder }: SearchGroupProps) {
+export function SearchGroup({ className, inputClassName, placeholder, variant = 'hero' }: SearchGroupProps) {
   const [query, setQuery] = useState('')
   type SearchResults = {
     categories: CategorySummary[]
@@ -131,6 +133,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
             query={query}
             isLoading={isLoading}
             onItemClick={handleNavigate}
+            variant={variant}
           />
         </div>
       )}
