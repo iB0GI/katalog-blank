@@ -5,6 +5,9 @@ import { Inter } from 'next/font/google'
 import { Footer } from '@/components/footer'
 import type { Metadata } from 'next'
 
+// Prevents prerender at build time — DB (postgres.railway.internal) is unreachable during Railway build
+export const dynamic = 'force-dynamic'
+
 const inter = Inter({ subsets: ['latin'] })
 
 const siteName = 'Katalog'
