@@ -81,7 +81,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'di
               control={form.control}
               name="email"
               render={({ field }) => (
-                <FormItem className="w-full space-y-0">
+                <FormItem className="w-full space-y-0" hasDescription={false}>
                   <Label htmlFor="newsletter-email" className="sr-only">
                     E-mail adresa
                   </Label>

@@ -67,17 +67,22 @@ const useFormField = () => {
 
 type FormItemContextValue = {
   id: string
+  hasDescription: boolean
 }
 
 const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue
 )
 
-function FormItem({ className, ...props }: React.ComponentProps<"div">) {
+function FormItem({
+  className,
+  hasDescription = true,
+  ...props
+}: React.ComponentProps<"div"> & { hasDescription?: boolean }) {
   const id = React.useId()
 
   return (
-    <FormItemContext.Provider value={{ id }}>
+    <FormItemContext.Provider value={{ id, hasDescription }}>
       <div
         data-slot="form-item"
         className={cn("grid gap-2", className)}
@@ -106,16 +111,20 @@ function FormLabel({
 
 function FormControl({ ...props }: React.ComponentProps<typeof Slot.Root>) {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
+  const { hasDescription } = React.useContext(FormItemContext)
+
+  const describedBy = [
+    hasDescription && formDescriptionId,
+    error && formMessageId,
+  ]
+    .filter(Boolean)
+    .join(" ")
 
   return (
     <Slot.Root
       data-slot="form-control"
       id={formItemId}
-      aria-describedby={
-        !error
-          ? `${formDescriptionId}`
-          : `${formDescriptionId} ${formMessageId}`
-      }
+      aria-describedby={describedBy || undefined}
       aria-invalid={!!error}
       {...props}
     />
