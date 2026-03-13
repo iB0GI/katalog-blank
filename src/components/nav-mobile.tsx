@@ -44,7 +44,7 @@ export function MobileNav() {
         <AccordionTrigger
           hideChevron
           aria-label={isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'}
-          className={`shadow-large size-9 rounded-[8px] p-0 transition-all duration-300 hover:no-underline sm:size-11.5 flex items-center justify-center [&>svg]:shrink-0 ${
+          className={`shadow-large! size-9 rounded-[8px] p-0 transition-all duration-300 hover:no-underline sm:size-11.5 flex items-center justify-center [&>svg]:shrink-0 ${
             isOpen
               ? 'bg-katalog-black border-katalog-black hover:bg-katalog-black/80 hover:border-katalog-black/80'
               : 'bg-katalog-white hover:bg-katalog-gray'
@@ -85,14 +85,14 @@ export function MobileNav() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-              className="shadow-large absolute top-full left-0 w-full overflow-hidden"
+              className="shadow-large! absolute top-full left-0 w-full overflow-hidden"
             >
               <div className="bg-katalog-gray border-katalog-gray/50 flex flex-col gap-6 rounded-b-[32px] border-t px-8 pt-13 pb-8">
                 <div className="flex flex-col gap-3">
                   <Button
                     asChild
                     variant="outline"
-                    className="shadow-small bg-katalog-white h-11 w-full rounded-[8px] font-semibold transition-transform active:scale-95"
+                    className="shadow-small! bg-katalog-white h-11 w-full rounded-[8px] font-semibold transition-transform active:scale-95"
                   >
                     <Link href="/o-katalogu">O katalogu</Link>
                   </Button>
@@ -100,7 +100,7 @@ export function MobileNav() {
                   <Button
                     asChild
                     variant="outline"
-                    className="shadow-small bg-katalog-white h-11 w-full rounded-[8px] font-semibold transition-transform active:scale-95"
+                    className="shadow-small! bg-katalog-white h-11 w-full rounded-[8px] font-semibold transition-transform active:scale-95"
                   >
                     <Link href="/kontakt">Kontakt</Link>
                   </Button>

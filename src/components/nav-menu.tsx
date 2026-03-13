@@ -60,7 +60,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
         side="left"
         className={cn(
           'bg-katalog-white text-katalog-black mt-4 overflow-y-auto rounded-[16px] pb-2 [&>button]:hidden',
-          'shadow-large max-h-fit gap-2',
+          'shadow-large! max-h-fit gap-2',
           'w-[calc(100vw-32px)] sm:w-[400px]',
           'ml-4',
           'lg:ml-[60px]',

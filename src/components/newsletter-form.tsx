@@ -65,7 +65,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'di
   return (
     <div className="flex w-full flex-col gap-2" {...props}>
       {showSuccess ? (
-        <div className="text-katalog-black/70 bg-katalog-green-hover shadow-large animate-in fade-in zoom-in-95 flex flex-col gap-4 rounded-[16px] p-8 text-center font-medium duration-500">
+        <div className="text-katalog-black/70 bg-katalog-green-hover shadow-large! animate-in fade-in zoom-in-95 flex flex-col gap-4 rounded-[16px] p-8 text-center font-medium duration-500">
           <p className="paragraph-20 font-medium">Uspjeh!</p>
           <p className="paragraph-16 mx-auto line-clamp-2 max-w-[240px]">
             Ovom prijavom uspješno ste se pretplatili na naše e-obavijesti.
@@ -92,7 +92,7 @@ export function NewsletterForm({ className, ...props }: React.ComponentProps<'di
                       autoComplete="email"
                       placeholder="Tvoj email"
                       disabled={loading}
-                      className="placeholder:text-katalog-black! shadow-large paragraph-16 lg:paragraph-20! h-[54px] w-full px-8! font-medium! lg:h-[60px]"
+                      className="placeholder:text-katalog-black! shadow-large! paragraph-16 lg:paragraph-20! h-[54px] w-full px-8! font-medium! lg:h-[60px]"
                       {...field}
                     />
                   </FormControl>

@@ -15,7 +15,7 @@ export function NavMenuItem({ category, groupColor, groupHoverColor, onClick }: 
     <Button
       asChild
       variant="outline"
-      className={`group h-fit w-full max-w-[436px] rounded-[8px] p-2! shadow-none transition-all duration-300 ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
+      className={`group h-fit w-full max-w-[436px] rounded-[8px] p-2! shadow-none! border-none! transition-all duration-300 ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
     >
       <Link href={`/${category.slug}`} onClick={onClick} className="flex items-center gap-2">
         <CategoryIcon icon={category.icon} groupColor={groupColor} variant="sm" />

@@ -42,10 +42,10 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
               </div>
 
               <div className="hidden items-center gap-4 lg:flex">
-                <Button asChild variant="outline" size="lg" className="shadow-large font-semibold">
+                <Button asChild variant="outline" size="lg" className="shadow-large! font-semibold">
                   <Link href="/o-katalogu">O katalogu</Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="shadow-large font-semibold">
+                <Button asChild variant="outline" size="lg" className="shadow-large! font-semibold">
                   <Link href="/kontakt">Kontakt</Link>
                 </Button>
               </div>

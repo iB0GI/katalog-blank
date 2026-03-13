@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react'
 export function AboutCatalog({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div className={className} {...props}>
-      <Card className="bg-katalog-white h-full rounded-[40px] p-0 shadow-none">
+      <Card className="bg-katalog-white h-full rounded-[40px] p-0 shadow-none! border-none!">
         <CardContent className="flex flex-col gap-6 p-8 lg:p-12">
           <h2 className="h3 lg:h2">O katalogu</h2>
           <p className="paragraph-14 lg:paragraph-16 font-medium">

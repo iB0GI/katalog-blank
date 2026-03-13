@@ -24,7 +24,7 @@ export function CategoryItem({
     <Button
       asChild
       variant="outline"
-      className={`group h-full max-h-[90px] w-full rounded-[24px] py-4 shadow-none transition-all duration-300 lg:max-h-[80px] lg:max-w-[436px] ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
+      className={`group h-full max-h-[90px] w-full rounded-[24px] py-4 shadow-none! border-none! transition-all duration-300 lg:max-h-[80px] lg:max-w-[436px] ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
     >
       <Link
         href={`/${category.slug}`}

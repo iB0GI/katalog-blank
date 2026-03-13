@@ -125,7 +125,7 @@ export function SearchGroup({ className, inputClassName, placeholder }: SearchGr
       {isOpen && (
         <div
           id={resultsId}
-          className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[12px] border shadow-lg"
+          className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[12px]"
         >
           <SearchDropdownResults
             results={results}

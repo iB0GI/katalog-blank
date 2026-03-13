@@ -71,7 +71,7 @@ export function FiltersSelect() {
               aria-label="Filtriraj po statusu osobe"
               className={cn(
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
-                'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',
+                'rounded-[12px] border-none p-3 font-medium shadow-none! border-none! transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
                 currentStatus
                   ? 'bg-katalog-black text-white'
@@ -93,7 +93,7 @@ export function FiltersSelect() {
               position="popper"
               align="start"
               sideOffset={8}
-              className="shadow-large w-fit rounded-[16px] border-none bg-white p-2"
+              className="shadow-large! w-fit rounded-[16px] border-none! bg-white p-2"
             >
               {currentStatus && (
                 <>
@@ -126,7 +126,7 @@ export function FiltersSelect() {
               aria-label="Filtriraj po mjestu prebivališta"
               className={cn(
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
-                'rounded-[12px] border-none p-3 font-medium shadow-none transition-colors focus:ring-0',
+                'rounded-[12px] border-none p-3 font-medium shadow-none! border-none! transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
                 currentLocation // Fixed this check: it was incorrectly checking currentStatus in your original snippet
                   ? 'bg-katalog-black text-white'
@@ -148,7 +148,7 @@ export function FiltersSelect() {
               position="popper"
               align="end"
               sideOffset={8}
-              className="shadow-large w-full rounded-[16px] border-none bg-white p-2"
+              className="shadow-large! w-full rounded-[16px] border-none! bg-white p-2"
             >
               {currentLocation && (
                 <>
