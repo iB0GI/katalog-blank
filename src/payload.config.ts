@@ -25,10 +25,10 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    autoLogin: {
-      email: env.CMS_SEED_ADMIN_EMAIL,
-      password: env.CMS_SEED_ADMIN_PASSWORD,
-    },
+    autoLogin:
+      env.CMS_SEED_ADMIN_EMAIL && env.CMS_SEED_ADMIN_PASSWORD
+        ? { email: env.CMS_SEED_ADMIN_EMAIL, password: env.CMS_SEED_ADMIN_PASSWORD }
+        : undefined,
     meta: {
       titleSuffix: '- Katalog',
       icons: [

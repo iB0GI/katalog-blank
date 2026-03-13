@@ -12,6 +12,8 @@ export const env = createEnv({
   client: {
     //
   },
+  // Skip validation during build when Railway/deploy platforms don't inject vars yet.
+  skipValidation: !process.env.MAILCHIMP_API_KEY,
   runtimeEnv: {
     CMS_SEED_ADMIN_EMAIL: process.env.CMS_SEED_ADMIN_EMAIL,
     CMS_SEED_ADMIN_PASSWORD: process.env.CMS_SEED_ADMIN_PASSWORD,

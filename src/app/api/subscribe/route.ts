@@ -22,6 +22,13 @@ export async function POST(req: Request) {
     const AUDIENCE_ID = env.MAILCHIMP_AUDIENCE_ID
     const DATACENTER = env.MAILCHIMP_API_SERVER
 
+    if (!API_KEY || !AUDIENCE_ID || !DATACENTER) {
+      return NextResponse.json(
+        { message: 'Newsletter nije konfiguriran. Molimo kontaktirajte administratora.' },
+        { status: 503 },
+      )
+    }
+
     const url = `https://${DATACENTER}.api.mailchimp.com/3.0/lists/${AUDIENCE_ID}/members/`
 
     const response = await fetch(url, {
