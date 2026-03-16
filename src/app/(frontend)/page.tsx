@@ -42,9 +42,9 @@ export default async function HomePage({
     <>
       <section
         aria-label="Početna – katalog prava i usluga"
-        className="from-katalog-gradient to-katalog-gradient-to relative -mt-20 flex h-[550px] w-full bg-cover bg-center bg-no-repeat pt-20"
+        className="relative -mt-20 flex h-[548px] w-full pt-20"
         style={{
-          backgroundImage: `linear-gradient(to top, var(--tw-gradient-from), var(--tw-gradient-to)), url('/background.png')`,
+          backgroundImage: `url('/bg-wrap.png')`,
         }}
       >
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 sm:px-6 lg:px-16 lg:pt-12.5">
