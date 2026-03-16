@@ -14,11 +14,9 @@ interface SearchGroupProps {
   className?: string
   inputClassName?: string
   placeholder?: string
-  /** 'header' = no example searches when empty, 'hero' = show example searches (default) */
-  variant?: 'header' | 'hero'
 }
 
-export function SearchGroup({ className, inputClassName, placeholder, variant = 'hero' }: SearchGroupProps) {
+export function SearchGroup({ className, inputClassName, placeholder }: SearchGroupProps) {
   const [query, setQuery] = useState('')
   type SearchResults = {
     categories: CategorySummary[]
@@ -89,7 +87,7 @@ export function SearchGroup({ className, inputClassName, placeholder, variant = 
           aria-controls={resultsId}
           role="combobox"
           autoComplete="off"
-          className="paragraph-12! sm:paragraph-14! text-katalog-black! placeholder:text-katalog-black! h-full! p-0 font-semibold!"
+          className="paragraph-12! sm:paragraph-14! bg-katalog-white! text-katalog-black! placeholder:text-katalog-black! h-full! p-0 font-semibold!"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
@@ -126,14 +124,13 @@ export function SearchGroup({ className, inputClassName, placeholder, variant = 
       {isOpen && (
         <div
           id={resultsId}
-          className="bg-katalog-white border-katalog-gray absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[8px] sm:rounded-b-[12px]"
+          className="bg-katalog-white shadow-large! absolute top-full right-0 left-0 z-50 max-h-[448px] overflow-y-auto rounded-b-[8px] sm:rounded-b-[12px]"
         >
           <SearchDropdownResults
             results={results}
             query={query}
             isLoading={isLoading}
             onItemClick={handleNavigate}
-            variant={variant}
           />
         </div>
       )}

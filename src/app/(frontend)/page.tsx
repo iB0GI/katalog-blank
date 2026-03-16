@@ -8,6 +8,7 @@ import { FiltersSelect } from '@/components/filters-select'
 import { SearchGroup } from '@/components/search-group'
 import { GROUP_SLUGS } from '@/collections/Groups/constants'
 import Link from 'next/link'
+import { FilterIcon } from '@/components/icons/filter'
 
 export default async function HomePage({
   searchParams,
@@ -64,7 +65,6 @@ export default async function HomePage({
                   className="max-w-135"
                   inputClassName="max-h-12.5 shadow-small"
                   placeholder="Pretraži katalog"
-                  variant="hero"
                 />
 
                 <div className="text-katalog-black/80 paragraph-14 lg:paragraph-16 flex flex-row gap-2 lg:gap-4">
@@ -101,10 +101,7 @@ export default async function HomePage({
       </section>
 
       {/* Categories section */}
-      <section
-        aria-labelledby="pregled-kataloga-heading"
-        className="bg-katalog-white w-full"
-      >
+      <section aria-labelledby="pregled-kataloga-heading" className="bg-katalog-white w-full">
         <div className="mx-auto max-w-[1440px] pt-12 pb-0 sm:px-6 lg:px-16 lg:py-16">
           <div className="flex flex-col gap-6 lg:gap-8">
             <h2 id="pregled-kataloga-heading" className="h3 lg:h2 ml-5 sm:ml-0">
@@ -116,10 +113,20 @@ export default async function HomePage({
                   <p className="paragraph-18 hidden font-bold lg:block">
                     {status || location ? 'Rezultati filtriranja' : 'Sve kategorije'}
                   </p>
-                  <FiltersSelect />
+                  <div className="flex flex-row items-center gap-4">
+                    <p className="paragraph-16 lg:paragraph-18 text-katalog-black/60 ml-1 font-bold lg:ml-0">
+                      Filtriraj po:
+                    </p>
+                    <FiltersSelect />
+                  </div>
                 </div>
                 <div className="block lg:hidden">
-                  <FiltersSelect />
+                  <div className="flex flex-col gap-4">
+                    <p className="paragraph-16 lg:paragraph-18 text-katalog-black/60 ml-1 font-bold">
+                      Filtriraj po:
+                    </p>
+                    <FiltersSelect />
+                  </div>
                 </div>
               </div>
 

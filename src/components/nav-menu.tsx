@@ -48,10 +48,10 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
         <Button
           variant="outline"
           size="lg"
-          className="cursor-pointer font-semibold"
+          className="cursor-pointer font-semibold shadow-large! border-none! bg-katalog-white"
           aria-label="Otvori izbornik kataloga"
         >
-          <BookOpenIcon className="size-3.5" aria-hidden />
+          <BookOpenIcon className="size-3.5 text-katalog-black" aria-hidden />
           Katalog
         </Button>
       </SheetTrigger>
@@ -71,7 +71,7 @@ export function NavMenu({ filteredUdruge, filteredPrava, filteredZakoni }: NavMe
             <SheetClose aria-label="Zatvori izbornik">
               <MenuIcon className="size-3.5 cursor-pointer" />
             </SheetClose>
-            <SheetTitle className="paragraph-14 font-semibold hover:underline">
+            <SheetTitle className="paragraph-14 font-semibold">
               Katalog
             </SheetTitle>
           </div>

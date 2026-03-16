@@ -24,17 +24,13 @@ export function FiltersSelect() {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  // 2. Validate current URL params using Zod
   const validated = filtersSchema.parse({
     status: searchParams.get('status'),
     location: searchParams.get('location'),
   })
 
-  // Aliasing validated values to your existing naming convention
   const currentStatus = validated.status
   const currentLocation = validated.location
-
-  // const isAnyFilterActive = !!(currentStatus || currentLocation)
 
   const handleUpdate = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -46,24 +42,8 @@ export function FiltersSelect() {
     router.push(`?${params.toString()}`, { scroll: false })
   }
 
-  // const clearAllFilters = () => {
-  //   router.push('?', { scroll: false })
-  // }
-
   return (
     <div className="flex flex-col gap-1">
-      {/* {isAnyFilterActive && (
-        <div className="animate-in fade-in slide-in-from-top-1 flex h-6 justify-end duration-200">
-          <Button
-            onClick={clearAllFilters}
-            variant="link"
-            className="text-katalog-black/70 paragraph-12 flex h-auto items-center gap-1.5 p-0 px-2 font-bold underline transition-opacity hover:opacity-90"
-          >
-            Očisti filtere
-          </Button>
-        </div>
-      )} */}
-
       <div className="flex flex-col gap-4 lg:flex-row">
         <div className="flex-1">
           <Select value={currentStatus} onValueChange={(val) => handleUpdate('status', val)}>
@@ -71,7 +51,7 @@ export function FiltersSelect() {
               aria-label="Filtriraj po statusu osobe"
               className={cn(
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
-                'rounded-[12px] border-none p-3 font-medium shadow-none! border-none! transition-colors focus:ring-0',
+                'rounded-[12px] border-none border-none! p-3 font-medium shadow-none! transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
                 currentStatus
                   ? 'bg-katalog-black text-white'
@@ -120,15 +100,14 @@ export function FiltersSelect() {
         </div>
 
         <div className="flex-1">
-          {/* Location Select Code */}
           <Select value={currentLocation} onValueChange={(val) => handleUpdate('location', val)}>
             <SelectTrigger
               aria-label="Filtriraj po mjestu prebivališta"
               className={cn(
                 'paragraph-14! group flex h-10! w-full items-center justify-between',
-                'rounded-[12px] border-none p-3 font-medium shadow-none! border-none! transition-colors focus:ring-0',
+                'rounded-[12px] border-none border-none! p-3 font-medium shadow-none! transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
-                currentLocation // Fixed this check: it was incorrectly checking currentStatus in your original snippet
+                currentLocation
                   ? 'bg-katalog-black text-white'
                   : 'bg-katalog-gray text-katalog-black/70',
               )}

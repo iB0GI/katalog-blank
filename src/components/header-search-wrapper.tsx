@@ -15,7 +15,7 @@ export function HeaderSearchWrapper({ className, ...props }: React.ComponentProp
       className={`flex-1 lg:mx-4 ${className}`}
       {...props}
     >
-      <SearchGroup className="shadow-large!" inputClassName="max-h-9 sm:max-h-11.5" variant="header" />
+      <SearchGroup className="shadow-large!" inputClassName="max-h-9 sm:max-h-11.5" />
     </div>
   )
 }

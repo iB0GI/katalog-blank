@@ -44,7 +44,7 @@ export function MobileNav() {
         <AccordionTrigger
           hideChevron
           aria-label={isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'}
-          className={`shadow-large! size-9 rounded-[8px] p-0 transition-all duration-300 hover:no-underline sm:size-11.5 flex items-center justify-center [&>svg]:shrink-0 ${
+          className={`shadow-large! flex size-9 items-center justify-center rounded-[8px] p-0 transition-all duration-300 hover:no-underline sm:size-11.5 [&>svg]:shrink-0 ${
             isOpen
               ? 'bg-katalog-black border-katalog-black hover:bg-katalog-black/80 hover:border-katalog-black/80'
               : 'bg-katalog-white hover:bg-katalog-gray'
@@ -89,6 +89,13 @@ export function MobileNav() {
             >
               <div className="bg-katalog-gray border-katalog-gray/50 flex flex-col gap-6 rounded-b-[32px] border-t px-8 pt-13 pb-8">
                 <div className="flex flex-col gap-3">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="shadow-small! bg-katalog-white h-11 w-full rounded-[8px] font-semibold transition-transform active:scale-95"
+                  >
+                    <Link href="/">Početna</Link>
+                  </Button>
                   <Button
                     asChild
                     variant="outline"

@@ -16,8 +16,6 @@ interface SearchDropdownResultsProps {
   query: string
   isLoading: boolean
   onItemClick: (href: string) => void
-  /** 'header' = no example searches when empty, 'hero' = show example searches */
-  variant?: 'header' | 'hero'
 }
 
 export function SearchDropdownResults({
@@ -25,7 +23,6 @@ export function SearchDropdownResults({
   query,
   isLoading,
   onItemClick,
-  variant = 'hero',
 }: SearchDropdownResultsProps) {
   if (isLoading) {
     return (
@@ -46,9 +43,6 @@ export function SearchDropdownResults({
 
   if (!hasResults) {
     if (query.trim().length < 2) {
-      if (variant === 'header') {
-        return null
-      }
       const exampleSearches = [
         { label: 'Pomoć u kući', q: 'pomoć u kući' },
         { label: 'Osobni asistent', q: 'osobni asistent' },
@@ -63,8 +57,8 @@ export function SearchDropdownResults({
       const spanClass = 'paragraph-14 lg:paragraph-16 text-katalog-black/70 lg:font-medium'
       const iconClass = 'text-katalog-black/70 mt-0.5 size-2 lg:size-2.5 flex-shrink-0'
       return (
-        <div className="px-8 py-4.5 shadow-large!">
-          <div className="flex flex-row flex-wrap items-center justify-center gap-y-2 gap-x-2 sm:gap-x-4 lg:gap-x-9">
+        <div className="px-8 py-4.5">
+          <div className="flex flex-row flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-4 lg:justify-start lg:gap-x-9">
             {exampleSearchesMob.map(({ label, q }) => (
               <button
                 key={q}

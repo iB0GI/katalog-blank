@@ -30,16 +30,11 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
         <div className="bg-katalog-white mx-auto max-w-[1440px] px-5 py-4 sm:px-6 lg:px-16 lg:py-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Button asChild variant="outline" size="lg" className="shadow-large! font-semibold">
-                    <Link href="/">Početna</Link>
-                  </Button>
-                <NavMenu
-                  filteredUdruge={filteredUdruge}
-                  filteredPrava={filteredPrava}
-                  filteredZakoni={filteredZakoni}
-                />
-              </div>
+              <NavMenu
+                filteredUdruge={filteredUdruge}
+                filteredPrava={filteredPrava}
+                filteredZakoni={filteredZakoni}
+              />
               <HeaderSearchWrapper className="hidden lg:block" />
 
               <div className="flex items-center">
@@ -47,6 +42,9 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
               </div>
 
               <div className="hidden items-center gap-4 lg:flex">
+                <Button asChild variant="outline" size="lg" className="shadow-large! font-semibold">
+                  <Link href="/">Početna</Link>
+                </Button>
                 <Button asChild variant="outline" size="lg" className="shadow-large! font-semibold">
                   <Link href="/o-katalogu">O katalogu</Link>
                 </Button>
