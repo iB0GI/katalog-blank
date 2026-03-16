@@ -110,7 +110,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
             <ServiceSidebarNav
               services={allServices}
-              categorySlug={cat.grupacija_slug}
+              categorySlug={cat.slug}
               activeServiceSlug={service}
               groupColor={groupColor}
               groupLightColor={groupLightColor}
@@ -196,7 +196,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         )}
                       </div>
                     )}
-
 
                     {text.tekst && <RichText lexicalData={text.tekst} />}
                     {/*//TODO - type*/}
