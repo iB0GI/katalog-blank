@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -18,6 +19,23 @@ import { env } from '@/lib/env'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const s3Config =
+  process.env.S3_BUCKET && process.env.S3_ACCESS_KEY_ID && process.env.S3_SECRET_ACCESS_KEY
+    ? s3Storage({
+        collections: { media: true },
+        bucket: process.env.S3_BUCKET,
+        config: {
+          credentials: {
+            accessKeyId: process.env.S3_ACCESS_KEY_ID,
+            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+          },
+          region: process.env.S3_REGION || 'auto',
+          endpoint: process.env.S3_ENDPOINT || 'https://storage.railway.app',
+          forcePathStyle: process.env.S3_FORCE_PATH_STYLE === 'true',
+        },
+      })
+    : undefined
 
 export default buildConfig({
   admin: {
@@ -64,5 +82,5 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  plugins: s3Config ? [s3Config] : [],
 })
