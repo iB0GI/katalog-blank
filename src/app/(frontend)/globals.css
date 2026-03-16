@@ -172,6 +172,12 @@ body {
   }
 }
 
+/* Header transparent on home when at top */
+[data-header-transparent='true'] nav,
+[data-header-transparent='true'] nav > div {
+  background-color: transparent !important;
+}
+
 @layer components {
   .skip-link {
     position: absolute;
@@ -191,6 +197,13 @@ body {
   .skip-link:focus-visible {
     transform: translateY(0);
     outline: none;
+  }
+
+  .header-transparent nav,
+  .header-transparent nav > div {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
   }
 
   .rich-text-content h1 {
@@ -253,7 +266,7 @@ body {
   }
   .grid {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important; /* Forces 2 columns */
+    grid-template-columns: repeat(2, 1fr) !important;
     gap: 1rem !important;
   }
 }
@@ -292,4 +305,11 @@ body {
 
 @utility paragraph-12 {
   @apply text-xs;
+}
+
+.header-transparent nav,
+.header-transparent nav > div {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
 }

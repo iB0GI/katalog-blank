@@ -24,10 +24,10 @@ export async function Header({ className, ...props }: React.ComponentProps<'nav'
     <HeaderScrollWrapper>
       <nav
         aria-label="Zaglavlje"
-        className={`bg-katalog-white sticky top-0 z-50 ${className}`}
+        className={`bg-katalog-white sticky top-0 z-50 transition-colors duration-300 ${className}`}
         {...props}
       >
-        <div className="bg-katalog-white mx-auto max-w-[1440px] px-5 py-4 sm:px-6 lg:px-16 lg:py-4">
+        <div className="bg-katalog-white mx-auto max-w-[1440px] px-5 py-4 transition-colors duration-300 sm:px-6 lg:px-16 lg:py-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <NavMenu

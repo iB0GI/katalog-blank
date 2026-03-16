@@ -40,10 +40,9 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero section */}
       <section
         aria-label="Početna – katalog prava i usluga"
-        className="from-katalog-gradient to-katalog-gradient-to relative flex h-[550px] w-full bg-linear-to-t bg-cover bg-center bg-no-repeat"
+        className="from-katalog-gradient to-katalog-gradient-to relative -mt-20 flex h-[550px] w-full bg-cover bg-center bg-no-repeat pt-20"
         style={{
           backgroundImage: `linear-gradient(to top, var(--tw-gradient-from), var(--tw-gradient-to)), url('/background.png')`,
         }}
