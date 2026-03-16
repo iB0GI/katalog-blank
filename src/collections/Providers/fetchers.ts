@@ -41,16 +41,18 @@ export async function getProvidersBySearch(
         pr.institucija,
         pr.uvjeti_pruzanja_usluge,
         pr.uvjeti_search,
+        pr.mjesto,
         t.slug AS tekst_slug,
         k.slug AS kategorija_slug
       FROM pruzatelji pr
-      LEFT JOIN pruzatelji_rels prel ON pr.id = prel.parent_id AND prel.path = 'tekstovi'
-      LEFT JOIN tekst t ON prel.tekst_id = t.id
+      INNER JOIN pruzatelji_rels prel ON pr.id = prel.parent_id AND prel.path = 'tekstovi'
+      INNER JOIN tekst t ON prel.tekst_id = t.id
       LEFT JOIN prava_usluge pu ON t.prava_i_usluge_id = pu.id
       LEFT JOIN kategorija k ON pu.kategorija_id = k.id
       WHERE 
-        pr.institucija ILIKE ${searchTerm}
+        (pr.institucija ILIKE ${searchTerm}
         OR COALESCE(pr.uvjeti_search, '') ILIKE ${searchTerm}
+        OR pr.mjesto ILIKE ${searchTerm})
       ORDER BY pr.institucija ASC
       LIMIT ${limit}
       OFFSET ${offset}
@@ -59,9 +61,12 @@ export async function getProvidersBySearch(
     const countQuery = db.execute(sql`
       SELECT COUNT(DISTINCT pr.id) as count 
       FROM pruzatelji pr
+      INNER JOIN pruzatelji_rels prel ON pr.id = prel.parent_id AND prel.path = 'tekstovi'
+      INNER JOIN tekst t ON prel.tekst_id = t.id
       WHERE 
-        pr.institucija ILIKE ${searchTerm}
+        (pr.institucija ILIKE ${searchTerm}
         OR COALESCE(pr.uvjeti_search, '') ILIKE ${searchTerm}
+        OR pr.mjesto ILIKE ${searchTerm})
     `)
 
     const [dataResult, countResult] = await Promise.all([dataQuery, countQuery])
