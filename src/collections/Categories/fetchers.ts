@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { getPayloadClient } from '@/lib/payload/client'
 import type { CategoryWithGroup, CategoryWithServiceCount } from './types'
 import { Kategorija } from '@/payload-types'
@@ -66,7 +67,7 @@ export async function getSingleCategory(category: string): Promise<CategoryWithG
   }
 }
 
-export async function getCategoriesWithServiceCount(): Promise<CategoryWithServiceCount[]> {
+async function fetchCategoriesWithServiceCount(): Promise<CategoryWithServiceCount[]> {
   const payload = await getPayloadClient()
   const db = payload.db.drizzle
 
@@ -107,6 +108,12 @@ export async function getCategoriesWithServiceCount(): Promise<CategoryWithServi
     return []
   }
 }
+
+export const getCategoriesWithServiceCount = unstable_cache(
+  fetchCategoriesWithServiceCount,
+  ['categories-with-service-count'],
+  { revalidate: 60 },
+)
 
 export async function filterCategories(
   personStatus?: string,
