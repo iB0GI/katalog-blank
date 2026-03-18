@@ -8,7 +8,6 @@ import { FiltersSelect } from '@/components/filters-select'
 import { SearchGroup } from '@/components/search-group'
 import { GROUP_SLUGS } from '@/collections/Groups/constants'
 import Link from 'next/link'
-import { FilterIcon } from '@/components/icons/filter'
 
 export default async function HomePage({
   searchParams,
@@ -42,7 +41,7 @@ export default async function HomePage({
     <>
       <section
         aria-label="Početna – katalog prava i usluga"
-        className="relative -mt-20 flex h-[548px] w-full pt-20"
+        className="relative -mt-20 flex min-h-[548px] w-full pt-20"
         style={{
           backgroundImage: `url('/bg-wrap.png')`,
         }}

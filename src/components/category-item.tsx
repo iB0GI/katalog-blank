@@ -24,7 +24,7 @@ export function CategoryItem({
     <Button
       asChild
       variant="outline"
-      className={`group h-full max-h-[90px] w-full rounded-[24px] py-4 shadow-none! border-none! transition-all duration-300 lg:max-h-[80px] lg:max-w-[436px] ${groupHoverColor} hover:bg-opacity-90 border-none bg-white`}
+      className={`group h-full! min-h-[80px] w-full rounded-[24px] border-none! py-4 shadow-none! transition-all duration-300 lg:min-h-[80px] lg:max-w-[436px] ${groupHoverColor} border-none bg-white`}
     >
       <Link
         href={`/${category.slug}`}
@@ -38,7 +38,7 @@ export function CategoryItem({
           <span
             className={`${
               isUdruge ? 'paragraph-14 lg:paragraph-16' : 'paragraph-16 lg:paragraph-18'
-            } text-katalog-black line-clamp-2 text-left font-bold whitespace-normal`}
+            } text-katalog-black text-left font-bold whitespace-normal`}
           >
             {category.naziv}
           </span>

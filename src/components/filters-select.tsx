@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { ChevronDownIcon } from '@/components/icons/chevron-down'
+import { XIcon } from '@/components/icons/x'
 import { LOCATIONS, DISABILITY_TYPES } from '@/lib/constants'
 import { z } from 'zod'
 
@@ -45,12 +46,12 @@ export function FiltersSelect() {
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="flex-1">
+        <div className="flex flex-1 items-center gap-1">
           <Select value={currentStatus} onValueChange={(val) => handleUpdate('status', val)}>
             <SelectTrigger
               aria-label="Filtriraj po statusu osobe"
               className={cn(
-                'paragraph-14! group flex h-10! w-full items-center justify-between',
+                'paragraph-14! group flex h-10! flex-1 items-center justify-between',
                 'rounded-[12px] border-none border-none! p-3 font-medium shadow-none! transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
                 currentStatus
@@ -61,7 +62,7 @@ export function FiltersSelect() {
               <SelectValue placeholder="Status osobe" />
               <ChevronDownIcon
                 className={cn(
-                  'size-2 transition-all duration-300 lg:size-3',
+                  'size-2 transition-all duration-200 lg:size-3',
                   'group-data-[state=open]:rotate-180',
                   currentStatus
                     ? 'fill-white text-white'
@@ -97,14 +98,24 @@ export function FiltersSelect() {
               ))}
             </SelectContent>
           </Select>
+          {currentStatus && (
+            <button
+              type="button"
+              aria-label="Očisti status"
+              onClick={() => handleUpdate('status', 'reset')}
+              className="bg-katalog-gray lg:bg-katalog-white text-katalog-black/70 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[12px] transition-opacity hover:opacity-80"
+            >
+              <XIcon className="size-2.5 lg:size-3" />
+            </button>
+          )}
         </div>
 
-        <div className="flex-1">
+        <div className="flex flex-1 items-center gap-1">
           <Select value={currentLocation} onValueChange={(val) => handleUpdate('location', val)}>
             <SelectTrigger
               aria-label="Filtriraj po mjestu prebivališta"
               className={cn(
-                'paragraph-14! group flex h-10! w-full items-center justify-between',
+                'paragraph-14! group flex h-10! flex-1 items-center justify-between',
                 'rounded-[12px] border-none border-none! p-3 font-medium shadow-none! transition-colors focus:ring-0',
                 'lg:paragraph-18! lg:px-4 lg:py-2 lg:font-bold',
                 currentLocation
@@ -115,7 +126,7 @@ export function FiltersSelect() {
               <SelectValue placeholder="Mjesto prebivališta" />
               <ChevronDownIcon
                 className={cn(
-                  'size-2 transition-all duration-300 lg:size-3',
+                  'size-2 transition-all duration-200 lg:size-3',
                   'group-data-[state=open]:rotate-180',
                   currentLocation
                     ? 'fill-white text-white'
@@ -151,6 +162,16 @@ export function FiltersSelect() {
               ))}
             </SelectContent>
           </Select>
+          {currentLocation && (
+            <button
+              type="button"
+              aria-label="Očisti prebivalište"
+              onClick={() => handleUpdate('location', 'reset')}
+              className="bg-katalog-gray lg:bg-katalog-white text-katalog-black/70 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[12px] transition-opacity hover:opacity-80"
+            >
+              <XIcon className="size-2.5 lg:size-3" />
+            </button>
+          )}
         </div>
       </div>
     </div>
