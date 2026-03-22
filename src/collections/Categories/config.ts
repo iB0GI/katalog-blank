@@ -38,7 +38,8 @@ export const Categories: CollectionConfig = {
         beforeValidate: [generateSlugHook],
       },
       admin: {
-        description: 'Nije potrebno unijeti, generira se automatski.',
+        readOnly: true,
+        hidden: true,
       },
     },
     {

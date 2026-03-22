@@ -43,6 +43,10 @@ export const Texts: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      admin: {
+        readOnly: true,
+        hidden: true,
+      },
     },
     {
       name: 'tekst',
@@ -52,6 +56,7 @@ export const Texts: CollectionConfig = {
       name: 'tekstSearch',
       type: 'text',
       admin: {
+        hidden: true,
         description:
           'Auto-generated plain text version of tekst for searching. Do not edit manually.',
       },

@@ -32,6 +32,10 @@ export const Services: CollectionConfig = {
       hooks: {
         beforeValidate: [generateSlugHook],
       },
+      admin: {
+        readOnly: true,
+        hidden: true,
+      },
     },
     {
       name: 'kategorija',

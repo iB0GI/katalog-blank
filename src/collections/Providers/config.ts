@@ -65,6 +65,7 @@ export const Providers: CollectionConfig = {
       name: 'uvjeti-search',
       type: 'text',
       admin: {
+        hidden: true,
         description:
           'Auto-generated plain text version of uvjeti-pruzanja-usluge for searching. Do not edit manually.',
       },
