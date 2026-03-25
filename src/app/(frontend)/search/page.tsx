@@ -15,9 +15,21 @@ import { SearchPageItem } from '@/components/search-page-item'
 import { getCategories } from '@/collections/Categories/fetchers'
 import { getProvidersBySearch } from '@/collections/Providers/fetchers'
 import { getTextsBySearch } from '@/collections/Texts/fetchers'
+import type { ProviderSearchResult } from '@/collections/Providers/types'
+import type { TekstSearchResult } from '@/collections/Texts/types'
+import type { Kategorija } from '@/payload-types'
 import { ITEMS_PER_PAGE } from '@/lib/constants'
 import z from 'zod'
 import type { Metadata } from 'next'
+
+type SearchResultsPayload = {
+  categories: Kategorija[]
+  providers: ProviderSearchResult[]
+  texts: TekstSearchResult[]
+  totalMatches: number
+  providersTotal: number
+  textsTotal: number
+}
 
 const searchParamsSchema = z.object({
   q: z.string().trim().min(2).catch(''),
@@ -27,6 +39,7 @@ const searchParamsSchema = z.object({
 interface SearchPageParams {
   searchParams: Promise<{
     q?: string
+    page?: string
   }>
 }
 
@@ -55,9 +68,18 @@ function highlightSearchText(lexicalText: unknown, query: string) {
   return highlightSearchQuery(contextText, query)
 }
 
-async function getSearchResults(query: string, page: number) {
+const emptySearchResults: SearchResultsPayload = {
+  categories: [],
+  providers: [],
+  texts: [],
+  totalMatches: 0,
+  providersTotal: 0,
+  textsTotal: 0,
+}
+
+async function getSearchResults(query: string, page: number): Promise<SearchResultsPayload> {
   if (!query || query.length < 2) {
-    return { categories: [], providers: [], texts: [], totalMatches: 0 }
+    return emptySearchResults
   }
 
   try {
@@ -72,17 +94,21 @@ async function getSearchResults(query: string, page: number) {
       textField: 'opis',
     })
 
-    const totalMatches = categories.length + allProviders.total + allTexts.total
+    const providersTotal = allProviders.total
+    const textsTotal = allTexts.total
+    const totalMatches = categories.length + providersTotal + textsTotal
 
     return {
-      categories: page === 1 ? categories : [],
+      categories,
       providers: allProviders.items || [],
       texts: allTexts.items || [],
       totalMatches,
+      providersTotal,
+      textsTotal,
     }
   } catch (error) {
     console.error('Search error:', error)
-    return { categories: [], providers: [], texts: [], totalMatches: 0 }
+    return emptySearchResults
   }
 }
 
@@ -95,7 +121,11 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
 
   const results = await getSearchResults(query, currentPage)
 
-  const totalPages = Math.ceil(results.totalMatches / (ITEMS_PER_PAGE + results.categories.length))
+  const totalPages = Math.max(
+    1,
+    Math.ceil(results.providersTotal / ITEMS_PER_PAGE),
+    Math.ceil(results.textsTotal / ITEMS_PER_PAGE),
+  )
 
   return (
     <div className="bg-katalog-white pb-20">
