@@ -27,9 +27,11 @@ export const Providers: CollectionConfig = {
       name: 'naziv',
       type: 'text',
       maxLength: 255,
+      required: true,
+      unique: true,
       admin: {
         description:
-          'Razlikovanje istih pružatelja. Naziv koji se puni u slučaju da pružatelj ima različite uvjete za različite usluge.',
+          'Razlikovanje istih pružatelja. Ako isti pružatelj ima različite uvjete za različite usluge, naziv se mora razlikovati. Npr: "Hrvatski zavod za mirovinsko osiguranje - usluga Profesionalna rehabilitacija  invalida rada" i "Hrvatski zavod za mirovinsko osiguranje - usluge Naknada za tjelesno oštećenje"',
       },
     },
     {

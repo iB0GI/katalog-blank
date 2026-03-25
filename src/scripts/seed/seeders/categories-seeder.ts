@@ -1,48 +1,8 @@
-import path from 'path'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { slugify } from '@/utils/slugify'
 import { isDuplicateError } from '../lib/is-duplicate-error'
 import { createLexicalFromText } from '../lib/lexical'
-
-/** Path to folder containing category icon SVGs (e.g. C:\\Users\\marko\\Desktop\\icons) */
-const ICONS_PATH = process.env.ICONS_SEED_PATH ?? 'C:\\Users\\marko\\Desktop\\icons'
-
-/** Category naziv -> icon filename. Icons from ICONS_PATH. */
-const CATEGORY_ICON_MAP: Record<string, string> = {
-  // Grupa 1 — Institucionalna prava
-  'Izvanredne situacije i katastrofe': 'bell.svg',
-  'Mobilnost i pristupačnost': 'human.svg',
-  'Mirovinsko osiguranje': 'oldman.svg',
-  'Odgoj i obrazovanje': 'graduation_cap.svg',
-  'Porezne olakšice': 'money_sack.svg',
-  'Pravna zaštita': 'legal.svg',
-  'Rad i zapošljavanje': 'briefcase.svg',
-  'Socijalna skrb': 'hand_heart.svg',
-  Zdravstvo: 'health.svg',
-  // Grupa 2 — Zajednica
-  Kultura: 'mask.svg',
-  'Sport i rekreacija': 'ball.svg',
-  Turizam: 'umbrella.svg',
-  'Život u zajednici': 'community.svg',
-  // Grupa 3 — Udruge
-  'Atletski klub osoba s invaliditetom Karlovac': 'ball.svg',
-  'Društvo multiple skleroze Karlovačke županije': 'disability_chair.svg',
-  'Karlovačka udruga spinalno ozlijeđenih KaSpin': 'disability_chair.svg',
-  'Klub viseće kuglane osoba s invaliditetom Karlovac': 'disability_chair.svg',
-  'Rajska ptica - Udruga za pomoć osobama s intelektualnim teškoćama': 'disability_chair.svg',
-  'Sportsko društvo slijepih 4 rijeke Karlovac': 'ball.svg',
-  'Sportsko društvo slijepih Karlovac': 'ball.svg',
-  'Sportsko rekreativni centar LABRADOR': 'ball.svg',
-  'Stolnoteniski klub osoba s invaliditetom Karlovac': 'ball.svg',
-  'Udruga za djecu s teškoćama u razvoju Zvončići': 'star.svg',
-  'Udruga Frendofon': 'star.svg',
-  'Udruga gluhih i nagluhih Karlovačke županije': 'disability_chair.svg',
-  'Udruga invalida rada grada Karlovca': 'disability_chair.svg',
-  'Udruga invalida rada i ostalih osoba s invaliditetom grada Duga Rese': 'disability_chair.svg',
-  'Udruga invalida rada Karlovačke županije': 'disability_chair.svg',
-  'Udruga osoba s invaliditetom Karlovačke županije': 'disability_chair.svg',
-}
 
 /** Category naziv -> opis (short description). */
 const CATEGORY_OPIS_MAP: Record<string, string> = {
@@ -79,36 +39,6 @@ const CATEGORY_OPIS_MAP: Record<string, string> = {
     'Potpora invalidima rada u Dugi Resi.',
   'Udruga invalida rada Karlovačke županije': 'Potpora invalidima rada u županiji.',
   'Udruga osoba s invaliditetom Karlovačke županije': 'Udruga osoba s invaliditetom Karlovačke županije.',
-}
-
-async function getOrCreateIconMedia(
-  payload: Awaited<ReturnType<typeof getPayload>>,
-  iconFilename: string,
-  altText: string,
-): Promise<number | null> {
-  const localPath = path.join(ICONS_PATH, iconFilename)
-
-  const existing = await payload.find({
-    collection: 'media',
-    where: { filename: { equals: iconFilename } },
-    limit: 1,
-  })
-
-  if (existing.docs[0]) {
-    return typeof existing.docs[0].id === 'number' ? existing.docs[0].id : null
-  }
-
-  try {
-    const media = await payload.create({
-      collection: 'media',
-      data: { alt: altText },
-      filePath: localPath,
-    })
-    return typeof media.id === 'number' ? media.id : null
-  } catch (e) {
-    console.warn('Could not create media for', iconFilename, String(e))
-    return null
-  }
 }
 
 export async function seedCategories() {
@@ -240,17 +170,11 @@ export async function seedCategories() {
 
       const groupId = group.docs[0].id
 
-      const iconFilename = CATEGORY_ICON_MAP[cat.naziv]
-      const iconId = iconFilename
-        ? await getOrCreateIconMedia(payload, iconFilename, `Ikona: ${cat.naziv}`)
-        : null
-
       const opisText = CATEGORY_OPIS_MAP[cat.naziv]
       const categoryData = {
         naziv: cat.naziv,
         slug: slugify(cat.naziv),
         grupacija: groupId,
-        ...(iconId != null && { icon: iconId }),
         ...(opisText && { opis: createLexicalFromText(opisText) }),
       }
 
@@ -268,7 +192,7 @@ export async function seedCategories() {
           id: existing.docs[0].id,
           data: categoryData,
         })
-        console.log('Updated category (icon):', cat.naziv)
+        console.log('Updated category:', cat.naziv)
       } else {
         await payload.create({
           collection: 'kategorija',

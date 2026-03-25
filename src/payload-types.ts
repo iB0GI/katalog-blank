@@ -180,9 +180,6 @@ export interface Kategorija {
   id: number;
   naziv: string;
   icon?: (number | null) | Media;
-  /**
-   * Nije potrebno unijeti, generira se automatski.
-   */
   slug: string;
   opis?: {
     root: {
@@ -231,9 +228,9 @@ export interface StatusOsobe {
 export interface Pruzatelji {
   id: number;
   /**
-   * Razlikovanje istih pružatelja. Naziv koji se puni u slučaju da pružatelj ima različite uvjete za različite usluge.
+   * Razlikovanje istih pružatelja. Ako isti pružatelj ima različite uvjete za različite usluge, naziv se mora razlikovati. Npr: "Hrvatski zavod za mirovinsko osiguranje - usluga Profesionalna rehabilitacija  invalida rada" i "Hrvatski zavod za mirovinsko osiguranje - usluge Naknada za tjelesno oštećenje"
    */
-  naziv?: string | null;
+  naziv: string;
   institucija: string;
   adresa?: string | null;
   mjesto?: string | null;
@@ -289,6 +286,7 @@ export interface Pruzatelji {
  */
 export interface Tekst {
   id: number;
+  kategorija: number | Kategorija;
   'prava-i-usluge': number | PravaUsluge;
   /**
    * Nije potrebno unijeti, generira se automatski. Smije se izmijeniti kasnije.
@@ -572,6 +570,7 @@ export interface PravaUslugeSelect<T extends boolean = true> {
  * via the `definition` "tekst_select".
  */
 export interface TekstSelect<T extends boolean = true> {
+  kategorija?: T;
   'prava-i-usluge'?: T;
   naslov?: T;
   slug?: T;

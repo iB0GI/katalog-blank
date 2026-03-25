@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Where } from 'payload'
 
 import { anyone } from '@/access/anyone'
 import { authenticated } from '@/access/authenticated'
@@ -21,13 +21,35 @@ export const Texts: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'naslov',
+    defaultColumns: ['kategorija', 'prava-i-usluge', 'naslov', 'pruzatelji'],
+    listSearchableFields: ['naslov', 'tekstSearch'],
   },
   fields: [
+    {
+      name: 'kategorija',
+      type: 'relationship',
+      relationTo: 'kategorija',
+      required: true,
+    },
     {
       name: 'prava-i-usluge',
       type: 'relationship',
       relationTo: 'prava-usluge',
       required: true,
+      filterOptions: ({ siblingData }): boolean | Where => {
+        if (!siblingData || typeof siblingData !== 'object') {
+          return true
+        }
+        const categoryId = (siblingData as { kategorija?: number | string | null }).kategorija
+        if (categoryId == null || categoryId === '') {
+          return true
+        }
+        return {
+          kategorija: {
+            equals: categoryId,
+          },
+        }
+      },
     },
     {
       name: 'naslov',
