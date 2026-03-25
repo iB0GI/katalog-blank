@@ -181,7 +181,9 @@ export default async function SearchPage({ searchParams }: SearchPageParams) {
                         <PaginationLink
                           href={`?q=${query}&page=${page}`}
                           isActive={currentPage === page}
-                          aria-label={currentPage === page ? `Trenutna stranica ${page}` : `Stranica ${page}`}
+                          aria-label={
+                            currentPage === page ? `Trenutna stranica ${page}` : `Stranica ${page}`
+                          }
                         >
                           {page}
                         </PaginationLink>

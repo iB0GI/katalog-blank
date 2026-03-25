@@ -95,7 +95,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </div>
             </div>
             <div className="flex flex-col gap-2">
-              {services.length > 0 ? (
+              {services.length > 0 &&
                 services.map((item) => (
                   <Link
                     key={item.slug}
@@ -105,12 +105,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     <ArrowRightIcon className="size-2.5 lg:size-3" />
                     {item.naziv}
                   </Link>
-                ))
-              ) : (
-                <p className="text-katalog-black/70 paragraph-20 font-medium">
-                  Trenutno nema dostupnih prava i usluga u ovoj kategoriji.
-                </p>
-              )}
+                ))}
             </div>
           </div>
         </div>
