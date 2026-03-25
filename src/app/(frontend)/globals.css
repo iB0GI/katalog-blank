@@ -227,6 +227,10 @@ body {
   .rich-text-content li {
     @apply paragraph-14 lg:paragraph-16 mb-2;
   }
+
+  .rich-text-content a {
+    @apply hover:text-katalog-black/80 underline;
+  }
   .rich-text-content strong {
     @apply font-bold;
   }
