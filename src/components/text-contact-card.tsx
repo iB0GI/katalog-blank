@@ -10,6 +10,7 @@ import { PrinterIcon } from '@/components/icons/printer'
 import { MailIcon } from '@/components/icons/mail'
 import { UserIcon } from '@/components/icons/user'
 import { cn } from '@/lib/utils'
+import { extractTextFromLexical } from '@/utils/extract-from-lexical'
 
 interface TextContactCardProps {
   institucija?: string | null
@@ -45,6 +46,11 @@ export function TextContactCard({
   const fullAddress = [adresa, postanskiBroj, mjesto]
     .filter((val): val is string => Boolean(val))
     .join(', ')
+
+  const hasUvjeti =
+    uvjetiPružanjaUsluge != null && extractTextFromLexical(uvjetiPružanjaUsluge).trim() !== ''
+  const hasRadnoVrijeme =
+    radnoVrijemeTekst != null && extractTextFromLexical(radnoVrijemeTekst).trim() !== ''
 
   return (
     <TooltipProvider>
@@ -131,13 +137,13 @@ export function TextContactCard({
           )}
         </div>
 
-        {uvjetiPružanjaUsluge && (
+        {hasUvjeti && uvjetiPružanjaUsluge && (
           <div className="flex flex-col gap-2.5">
             <span className="text-katalog-black/70 paragraph-16 font-bold">Uvjeti:</span>
             <RichText lexicalData={uvjetiPružanjaUsluge} />
           </div>
         )}
-        {radnoVrijemeTekst && (
+        {hasRadnoVrijeme && radnoVrijemeTekst && (
           <div className="flex flex-col gap-2.5">
             <span className="text-katalog-black/70 paragraph-16 font-bold">Radno vrijeme:</span>
             <RichText lexicalData={radnoVrijemeTekst} />
