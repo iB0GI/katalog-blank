@@ -43,7 +43,7 @@ export default async function HomePage({
         aria-label="Početna – katalog prava i usluga"
         className="relative -mt-20 flex min-h-[548px] w-full pt-20"
         style={{
-          backgroundImage: `url('/bg-wrap.png')`,
+          backgroundImage: `url('/bg-wrap.webp')`,
         }}
       >
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 sm:px-6 lg:px-16 lg:pt-12.5">
