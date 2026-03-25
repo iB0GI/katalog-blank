@@ -11,6 +11,9 @@ import { MapPinIcon } from '@/components/icons/map-pin'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
+const MAP_EMBED_SRC =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d697.3159874747859!2d15.5560823!3d45.494309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47643c30547d2b79%3A0xd1c3e8aa95bd288f!2sUdruga%20invalida%20rada%20grada%20Karlovca!5e0!3m2!1shr!2shr!4v1730851200000!5m2!1shr!2shr'
+
 export const metadata: Metadata = {
   title: 'Kontakt',
   description: 'Kontakt informacije Saveza udruga osoba s invaliditetom Karlovačke županije.',
@@ -93,8 +96,8 @@ export default function ContactPage() {
               <div className="embed-map-container">
                 <iframe
                   className="embed-map-frame"
-                  title="Karta - Savez udruga osoba s invaliditetom Karlovačke županije"
-                  src="https://maps.google.com/maps?width=560&height=466&hl=en&q=Banjav%C4%8Di%C4%87eva%2020%2C%2047000%20Karlovac&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+                  title="Karta - Udruga invalida rada grada Karlovca"
+                  src={MAP_EMBED_SRC}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
