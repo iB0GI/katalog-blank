@@ -1,9 +1,8 @@
-import React from 'react'
-import Image from 'next/image'
-import { notFound } from 'next/navigation'
 import { getLegalContent } from '@/collections/Legal/fetchers'
 import { RichText } from '@/lib/payload/components/rich-text'
 import type { Metadata } from 'next'
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getLegalContent('about')
@@ -33,7 +32,7 @@ export default async function AboutPage() {
         <div className="flex flex-col-reverse gap-12 lg:flex-row lg:px-12 xl:gap-32 xl:px-16">
           {/* LEFT */}
           <div className="flex w-full flex-1 flex-col gap-6 lg:max-w-[528px]">
-            <h1 className="h2 lg:h1">O Katalogu</h1>
+            <h1 className="h2 lg:h1">O katalogu</h1>
 
             {content.tekst && <RichText lexicalData={content.tekst} />}
           </div>
@@ -41,7 +40,7 @@ export default async function AboutPage() {
           {/* RIGHT */}
           <div className="flex flex-1 overflow-hidden rounded-[16px]">
             <Image
-              src="/o_nama.jpg"
+              src="/o-katalogu-slika.webp"
               alt="Ilustracija – Katalog prava i usluga za osobe s invaliditetom"
               width={529}
               height={634}
