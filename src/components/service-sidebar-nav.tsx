@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { ArrowRightIcon } from '@/components/icons/arrow-right'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 
 interface Service {
   slug: string
@@ -42,10 +42,10 @@ export function ServiceSidebarNav({
             >
               {isActive ? (
                 <div className={`${groupColor} rounded-full p-1`}>
-                  <ArrowRightIcon className="size-3" />
+                  <ArrowRightIcon className="size-3 shrink-0" />
                 </div>
               ) : (
-                <ArrowRightIcon className="size-3" />
+                <ArrowRightIcon className="size-3 shrink-0" />
               )}
 
               {item.naziv}
