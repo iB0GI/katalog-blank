@@ -29,6 +29,7 @@ export const Services: CollectionConfig = {
       name: 'slug',
       type: 'text',
       required: true,
+      unique: true,
       hooks: {
         beforeValidate: [generateSlugHook],
       },
