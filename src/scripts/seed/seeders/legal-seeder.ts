@@ -1,12 +1,12 @@
-import { getPayload } from 'payload'
 import config from '@/payload.config'
+import { getPayload } from 'payload'
 import { isDuplicateError } from '../lib/is-duplicate-error'
 import { createLexicalFromParagraphs } from '../lib/lexical'
 
 const LEGAL_ITEMS = [
   {
     type: 'about' as const,
-    naziv: 'O nama',
+    naziv: 'O katalogu',
     paragraphs: [
       'Izrada Kataloga prava i usluga za osobe s invaliditetom potaknuta je našim dugogodišnjim iskustvom pružanja usluga osobama s invaliditetom kao i iskustvom suradnje sa brojnim pružateljima usluga različitih sektora. Katalog sadrži popis prava i usluga koje osobe s invaliditetom mogu ostvariti na temelju svoga invaliditeta, a koje im omogućuju propisi sa lokalne razine kao i propisi doneseni na državnoj razini.',
       'Katalog sadrži podatke o vrsti i sadržaju prava/usluge ,uvjetima i načinu ostvarenja prava/usluge te o pružateljima usluga koji su podijeljeni po različitim tematskim područjima.',
