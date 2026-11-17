@@ -1,15 +1,14 @@
-import React from 'react'
-import { TooltipProvider } from '@/components/ui/tooltip'
 import { ContactItem } from '@/components/contact-item'
-import { Button } from '@/components/ui/button'
-import { ExternalLinkIcon } from '@/components/icons/external-link'
 import { ClockIcon } from '@/components/icons/clock'
-import { PrinterIcon } from '@/components/icons/printer'
+import { ExternalLinkIcon } from '@/components/icons/external-link'
 import { MailIcon } from '@/components/icons/mail'
-import { PhoneIcon } from '@/components/icons/phone'
 import { MapPinIcon } from '@/components/icons/map-pin'
-import Link from 'next/link'
+import { PhoneIcon } from '@/components/icons/phone'
+import { PrinterIcon } from '@/components/icons/printer'
+import { Button } from '@/components/ui/button'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 const MAP_EMBED_SRC =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d697.3159874747859!2d15.5560823!3d45.494309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47643c30547d2b79%3A0xd1c3e8aa95bd288f!2sUdruga%20invalida%20rada%20grada%20Karlovca!5e0!3m2!1shr!2shr!4v1730851200000!5m2!1shr!2shr'
@@ -64,7 +63,7 @@ export default function ContactPage() {
                 <div className="text-katalog-black/70 mb-8 space-y-3 font-semibold lg:mb-27">
                   <div className="flex items-center gap-2">
                     <MapPinIcon className="size-3.5" />
-                    <span>Banjavčićeva 20, 47000 Karlovac</span>
+                    <span>Ul. Ivana Banjavčića 20, 47000 Karlovac</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <ClockIcon className="size-3.5" />
