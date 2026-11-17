@@ -1,6 +1,6 @@
-import type { CollectionConfig } from 'payload'
 import { anyone } from '@/access/anyone'
 import { authenticated } from '@/access/authenticated'
+import type { CollectionConfig } from 'payload'
 
 export const Legal: CollectionConfig = {
   slug: 'legal',
@@ -23,7 +23,7 @@ export const Legal: CollectionConfig = {
         { label: 'Politika privatnosti', value: 'privacy' },
         { label: 'Uvjeti korištenja', value: 'terms' },
         { label: 'Politika kolačića', value: 'cookie' },
-        { label: 'O nama', value: 'about' },
+        { label: 'O katalogu', value: 'about' },
       ],
     },
     {
