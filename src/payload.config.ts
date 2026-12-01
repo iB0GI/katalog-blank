@@ -1,38 +1,46 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { s3Storage } from '@payloadcms/storage-s3'
 import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
-import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { fileURLToPath } from 'url'
 
-import { Users } from './collections/Users'
+import { env } from '@/lib/env'
 import { Categories } from './collections/Categories/config'
 import { Groups } from './collections/Groups/config'
+import { Legal } from './collections/Legal/config'
+import { Media } from './collections/Media'
 import { PersonStatuses } from './collections/PersonStatuses'
 import { Providers } from './collections/Providers/config'
 import { Services } from './collections/Services/config'
 import { Texts } from './collections/Texts/config'
-import { Media } from './collections/Media'
-import { Legal } from './collections/Legal/config'
-import { env } from '@/lib/env'
+import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const bucket = process.env.AWS_S3_BUCKET_NAME || process.env.S3_BUCKET || process.env.BUCKET
+const accessKeyId = process.env.AWS_ACCESS_KEY_ID || process.env.S3_ACCESS_KEY_ID
+const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY || process.env.S3_SECRET_ACCESS_KEY
+
 const s3Config =
-  process.env.S3_BUCKET && process.env.S3_ACCESS_KEY_ID && process.env.S3_SECRET_ACCESS_KEY
+  bucket && accessKeyId && secretAccessKey
     ? s3Storage({
         collections: { media: true },
-        bucket: process.env.S3_BUCKET,
+        bucket,
         config: {
           credentials: {
-            accessKeyId: process.env.S3_ACCESS_KEY_ID,
-            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+            accessKeyId,
+            secretAccessKey,
           },
-          region: process.env.S3_REGION || 'auto',
-          endpoint: process.env.S3_ENDPOINT || 'https://storage.railway.app',
-          forcePathStyle: process.env.S3_FORCE_PATH_STYLE === 'true',
+          region: process.env.AWS_DEFAULT_REGION || process.env.S3_REGION || 'auto',
+          endpoint:
+            process.env.AWS_ENDPOINT_URL ||
+            process.env.S3_ENDPOINT ||
+            'https://storage.railway.app',
+          forcePathStyle:
+            process.env.S3_FORCE_PATH_STYLE === 'true' || Boolean(process.env.AWS_ENDPOINT_URL),
         },
       })
     : undefined
